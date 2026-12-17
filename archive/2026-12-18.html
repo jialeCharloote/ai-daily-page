@@ -139,6 +139,37 @@
     .f-brand { font-family: var(--serif); font-size: 14px; font-weight: 600; }
     .f-credit { font-family: var(--mono); font-size: 11px; font-weight: 300; color: var(--muted); }
   .coverage-note{margin:0 0 28px;padding:16px 20px;border:1px solid #c9bfb0;font:14px/1.6 Georgia,serif;color:#544f48;}
+/* Keep the Rationalist layout readable without changing its desktop design. */
+.spot { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+.spot-r { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.spot > *, .spot-r > * { min-width: 0; }
+.si-tag, .hero-tag-cell, .f-credit { overflow-wrap: anywhere; }
+.fi { gap: 20px; }
+@media (max-width: 760px) {
+  :root { --pad: 20px; }
+  .mh { gap: 16px; }
+  .mh-date { font-size: 10px; }
+  .spot { grid-template-columns: minmax(0, 1fr); }
+  .spot-hero { position: static; }
+  .hero-img { height: 220px; }
+  .hero-cap { padding: 22px; }
+  .hero-t { font-size: 26px; }
+  .nav-bar { flex-wrap: wrap; }
+  .sec-toggle, .tab { padding: 10px 12px; }
+  .fi { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .x-row { flex-direction: column; gap: 10px; }
+}
+@media (max-width: 480px) {
+  :root { --pad: 16px; }
+  .spot-r { grid-template-columns: minmax(0, 1fr); }
+  .mh-name { font-size: 24px; }
+  .mh-eye { font-size: 8px; }
+  .sec { font-size: 11px; letter-spacing: 0.03em; }
+  .nav-bar { align-items: stretch; }
+  .sec-toggles { flex: 1 0 100%; border-bottom: 1px solid var(--border); }
+  .lang-toggles { margin-left: auto; }
+}
+
 </style>
 </head>
 <body>
@@ -151,7 +182,7 @@
           <div class="mh-eye">Daily Intelligence</div>
           <h1 class="mh-name">AI Daily</h1>
         </div>
-        <div class="mh-date">December 18, 2026 · Beijing UTC+8<br>issued Dec 17, 12:06 PST PT · Dec 17, 14:06 CST CT</div>
+        <div class="mh-date">December 18, 2026 · Beijing UTC+8<br>issued Dec 17, 12:09 PT · Dec 17, 14:09 CT</div>
       </div>
     </div>
     <hr class="mh-rule">
