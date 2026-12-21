@@ -1,0 +1,12 @@
+{
+  "day": "2026-12-22",
+  "status": "generated",
+  "style": "isometric-minimal",
+  "file": "2026-12-22.png",
+  "sha256": "3d07b85f84b30931c7a441182cde702f74fd96f35593fa0c98154e2e2af329c0",
+  "method": "built-in image_gen",
+  "attempts": 1,
+  "theme": "Advanced AI for research and building interactive 3D worlds",
+  "prompt": "Use case: stylized-concept. Asset type: wide editorial illustration for AI Daily, December 22, 2026. Use the user's established isometric-minimal visual vocabulary: a small floating diorama, soft matte colors on a plain light ground, tiny clean geometry, generous negative space, calm and understated editorial mood. Primary subject: a compact research-and-software workshop where two small human figures use a simple computer workstation to build a miniature interactive landscape with a few geometric trees, stepped terrain and an arch, and a small scientific lattice model beside the workbench. This symbolizes the issue's stories about early access to advanced AI for research and building 3D game prototypes. It is a conceptual illustration, not a product screenshot or factual depiction. Broad horizontal arrangement centered in the middle band; wide landscape about 3:2, readable when cropped to 2.2:1. Use a restrained, softly contrasting palette appropriate to the scene; no fixed blue/gold scheme and no heavy halftone or distressed newsprint. No text, letters, numbers, logos, watermarks, thumbnail captions, photorealistic faces, or humanoid robot mascot. A coherent, thoughtfully arranged scene rather than a busy pile of technology icons.",
+  "generated_at": "2026-12-21T21:38:17.765006+00:00"
+}
