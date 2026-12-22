@@ -170,7 +170,9 @@ def parse_rss_or_atom(xml_bytes, source_name, category, today, yesterday):
             pub_el   = entry.find(f'{ns}published')
             if pub_el is None:
                 pub_el = entry.find(f'{ns}updated')
-            sum_el   = entry.find(f'{ns}summary') or entry.find(f'{ns}content')
+            sum_el   = entry.find(f'{ns}summary')
+            if sum_el is None:
+                sum_el = entry.find(f'{ns}content')
             title = strip_html(title_el.text if title_el is not None else '')
             link  = (link_el.get('href', '') if link_el is not None else '').strip()
             pub   = parse_date(pub_el.text if pub_el is not None else '')
