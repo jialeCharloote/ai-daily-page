@@ -1,0 +1,103 @@
+name: Publish AI Daily
+on:
+  schedule:
+    - cron: '23 8 * * *'
+      timezone: America/Los_Angeles
+  workflow_dispatch:
+    inputs:
+      retry_failed:
+        description: 'Retry previously failed paid calls for today (successful calls are reused)'
+        type: boolean
+        required: false
+        default: false
+concurrency:
+  group: ai-daily-publication
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Test publication safeguards
+        run: python -m unittest discover -s automation -p 'test_*.py'
+      - name: Collect, edit and generate two section covers
+        id: daily
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          RETRY_FAILED: ${{ inputs.retry_failed }}
+        run: |
+          args=()
+          if [ "$RETRY_FAILED" = "true" ]; then args+=(--retry-failed); fi
+          python automation/cloud_daily.py "${args[@]}"
+      - name: Persist completed work and call checkpoints
+        if: always() && steps.daily.outcome != 'skipped'
+        env:
+          DAILY_OUTCOME: ${{ steps.daily.outcome }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          # Preserve completed paid calls on failure. Do not commit incomplete pages.
+          for path in covers editions automation/styles.json; do
+            if [ -e "$path" ]; then git add -- "$path"; fi
+          done
+          if [ "$DAILY_OUTCOME" = "success" ]; then
+            git add -- index.html archive publication-status.json
+          fi
+          if ! git diff --cached --quiet; then
+            git commit -m 'Publish daily cloud edition and generation checkpoints'
+            git push origin HEAD:main
+          fi
+      - name: Validate generated edition
+        run: python automation/cloud_daily.py --verify
+      - name: Prepare public site artifact
+        run: |
+          mkdir -p _site
+          cp index.html publication-status.json _site/
+          cp -R archive covers _site/
+          for image in spotlight.jpg youtubepicks.jpg; do
+            if [ -f "$image" ]; then cp "$image" _site/; fi
+          done
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with:
+          path: _site
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+      - name: Verify live date and both image hashes
+        env:
+          SITE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: python automation/verify_live.py
+      - name: Record result
+        if: always()
+        env:
+          DAILY_OUTCOME: ${{ steps.daily.outcome }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          lines = ['## AI Daily cloud publication', '', 'Generation: '+os.environ['DAILY_OUTCOME']]
+          p=Path('publication-status.json')
+          if p.exists():
+              s=json.loads(p.read_text())
+              lines += ['Edition: '+s['day'], 'Sources: '+json.dumps(s.get('sources',{}))]
+              lines += [role+': '+v['file']+' / '+v['style'] for role,v in s.get('covers',{}).items()]
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: f.write('\n\n'.join(lines)+'\n')
+          PY

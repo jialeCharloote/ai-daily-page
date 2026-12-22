@@ -1,1 +1,4 @@
 accounts.db
+__pycache__/
+*.pyc
+_site/

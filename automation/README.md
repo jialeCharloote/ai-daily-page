@@ -1,20 +1,61 @@
-# Daily publication and cover images
+# AI Daily cloud publication
 
-These scripts back the existing local launchd publisher. `publish-daily.sh` runs at 08:23 local time after source collection. The Mac must be awake and online. It composes the normal edition or a labeled source-list fallback, then finalizes one dated cover independently of the editorial model.
+The active publisher is [Publish AI Daily](../.github/workflows/publish-daily.yml).
+It runs in GitHub Actions every day at **08:23 America/Los_Angeles**, including
+Pacific daylight-saving changes. Dates on the edition remain **Beijing UTC+8**.
+GitHub scheduling may run late; it is not an exact-time delivery guarantee.
+No Mac, Claude desktop session, local Python environment or login cookies are needed.
 
-`daily-cover.py` derives the image theme from the published edition's hero titles, requires today's Beijing edition, and invokes the existing `gen-hero.py` using the enabled style library at `~/.claude/ai-daily/styles/styles.json`. Styles rotate by least recent use; colors and textures are not fixed. `gen-hero.py` uses the configured OpenAI image API with `gpt-image-2`, medium quality, one image. Credentials stay outside this repository.
+## Pipeline
 
-Images and generation metadata are saved as `covers/YYYY-MM-DD.{jpg,png,json}`. Both language panels and the dated archive use the same edition asset. Historical images are not overwritten. Repeated runs reuse a successful image. A failed or interrupted generation records its status and does not make another automatic API attempt that day; the text remains published and the job reports partial failure. Runtime status lives in `~/.claude/ai-daily/covers/` and `last-cover-success.json`.
+1. Fetch dated public news and YouTube RSS feeds (today/yesterday Beijing, at most
+   48 hours old), deduplicate, cap each source, prioritize Greg Isenberg when fresh.
+2. Generate English and Chinese briefs with one structured `gpt-5.4-mini` API call.
+   The model receives only source titles/excerpts, cannot add URLs or IDs, and must
+   disclose title-only leads. Videos are not represented as transcript reviews.
+3. Generate **two separate `gpt-image-2` illustrations**: Spotlight follows its news
+   lead; YouTube follows its video lead. Each uses a different least-recently-used
+   enabled style from the original 12-style `styles.json` library. No fixed daily palette.
+4. Keep the Rationalist layout, language switching, archive and original navigation.
+   Save immutable dated section filenames and hashes. An existing published edition
+   is reused on rerun, so its images and text are not regenerated or overwritten.
+5. Commit generated files, deploy an explicit Pages artifact, and verify live HTML,
+   publication metadata and the exact bytes of each image.
 
-The publisher sets `AI_DAILY_DATED_COVERS=1` so `build-site.sh` does not overwrite shared legacy images. The finalizer verifies both live pages and the image's SHA-256 digest before reporting success. It never forces Git history or publishes unrelated changes.
+**X is not configured** in the cloud. The page says so. No account database or cookies
+are copied to GitHub. Feed failures are marked partial/unavailable rather than quiet.
+A failed generation leaves the last successful live edition in place and fails the run.
 
-Install the runtime scripts together under `~/.claude/ai-daily/`, retaining the existing venv, source collectors, style library and credentials. Keep local backups before replacing scripts. The existing launchd entrypoint does not change. Run with the configured venv:
+## Credentials and operation
 
+Repository Actions secret: **OPENAI_API_KEY**. It is passed only to the generation
+step and never stored in code, generated metadata, Pages artifacts or log messages.
+API usage is billed to the associated API account. Normal editions use one text call
+and up to two image calls; an ordinary rerun uses completed daily checkpoints.
+
+Run manually with the workflow's **Run workflow** button. Leave `retry_failed` off
+unless a previous paid call failed. Turning it on retries only unfinished calls;
+successful images and editorial output remain cached. Check `editions/YYYY-MM-DD.json`
+and the run logs first: a timed-out API call may have been billed even without a result.
+Daily checkpoints are committed even on normal handled failures. A runner termination
+before the checkpoint commit can lose that day's progress; inspect before rerunning.
+
+Pages must use **GitHub Actions** as its build source. The workflow uses its scoped
+`GITHUB_TOKEN` to commit and the Pages deployment token; no personal access token is
+stored as a repository secret. Official Actions are pinned to commit SHAs.
+
+The legacy shell scripts in this directory document the former local installation.
+Once the first cloud run is verified, disable both Mac launchd jobs (`com.charlotte.ai-daily`
+and `com.charlotte.ai-daily-publish`) to avoid two publishers. Keep their plist backups
+for rollback. Use only one scheduler at a time.
+
+## Validation
+
+```sh
+python3 -m unittest discover -s automation -p 'test_*.py'
+python3 automation/cloud_daily.py --verify
+SITE_URL=https://jialecharloote.github.io/ai-daily-page/ python3 automation/verify_live.py
 ```
-~/.claude/ai-daily/publish-daily.sh
-~/.claude/ai-daily/venv/bin/python ~/.claude/ai-daily/daily-cover.py --publish
-```
 
-The December 22, 2026 image was generated with the built-in image tool using the existing isometric-minimal style direction and seeded into the daily cache. Its prompt and provenance are in the dated cover metadata. Subsequent scheduled images use the configured API. The scheduled future generation has not yet occurred.
-
-Validation: 22 unit tests cover source freshness, safe fallback publishing, style rotation, disabled styles, one generation attempt per day, dated image paths, history preservation, and live page checks. Run `python3 -m unittest discover -s automation -p 'test*.py'`.
+The public collectors are adapted from [jazzleg66/AI-Daily](https://github.com/jazzleg66/AI-Daily).
+Their MIT license is preserved in `collectors/LICENSE`.

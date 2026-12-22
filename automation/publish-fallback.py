@@ -95,7 +95,7 @@ def build(root, repo, day, now=None, editorial=None, replace_edited=False):
     listing=listing.replace('<ul class="issues">','<ul class="issues">\n'+row,1)
     total=len(re.findall(r'<li>\s*<a href="\d{4}-\d{2}-\d{2}\.html"',listing))
     listing=re.sub(r'(font-size:10px">)\d+(</span>)',lambda m:m.group(1)+str(total)+m.group(2),listing,count=1)
-    atomic(existing,page.replace('ARCHIVE_LINK','./'))
+    atomic(existing,page.replace('ARCHIVE_LINK','./').replace('src="covers/','src="../covers/'))
     atomic(repo/'index.html',page.replace('ARCHIVE_LINK','archive/'))
     atomic(archive_index,listing)
     atomic(repo/'publication-status.json',json.dumps({'day':day,'mode':mode,'compiled_at':now.isoformat(),'item_count':len(items),'sources':status},indent=2)+'\n')

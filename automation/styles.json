@@ -1,0 +1,112 @@
+{
+  "styles": [
+    {
+      "id": "swiss-editorial-grid",
+      "name": "瑞士编辑网格",
+      "prompt": "Swiss international typographic style illustration, strict modular grid, flat geometric shapes in black and one accent red on off-white, generous negative space, Josef Muller-Brockmann poster aesthetic",
+      "added": "2026-08-07",
+      "enabled": true,
+      "last_used": "2026-10-20",
+      "uses": 3
+    },
+    {
+      "id": "risograph",
+      "name": "Risograph 双色印刷",
+      "prompt": "risograph print illustration, two-ink overprint in warm red and deep blue, visible paper grain, slight misregistration between ink layers, flat organic shapes, zine aesthetic",
+      "added": "2026-08-07",
+      "enabled": true,
+      "last_used": "2026-10-21",
+      "uses": 3
+    },
+    {
+      "id": "cutout-collage",
+      "name": "剪纸拼贴",
+      "prompt": "paper cutout collage illustration, hand-torn cream shapes and one bold ink brush stroke on a muted sage green field, Matisse cutout spirit, minimal and calm",
+      "added": "2026-08-07",
+      "enabled": true,
+      "last_used": "2026-10-22",
+      "uses": 3
+    },
+    {
+      "id": "duotone",
+      "name": "双色调摄影感",
+      "prompt": "duotone graphic composition, deep indigo and warm gold only, strong single silhouette subject, heavy contrast, film grain texture, editorial magazine opener",
+      "added": "2026-08-07",
+      "enabled": true,
+      "last_used": "2026-10-26",
+      "uses": 3
+    },
+    {
+      "id": "blueprint-technical",
+      "name": "蓝图技术制图",
+      "prompt": "technical blueprint drawing, white line work on prussian blue ground, orthographic projections and dimension lines of an abstract machine, drafting paper texture, no lettering",
+      "added": "2026-08-07",
+      "enabled": true,
+      "last_used": "2026-10-27",
+      "uses": 3
+    },
+    {
+      "id": "line-art-editorial",
+      "name": "单线编辑插画",
+      "prompt": "single-weight continuous line illustration, black ink line on warm paper white, one spot color fill in mustard, New Yorker editorial illustration spirit, witty and sparse",
+      "added": "2026-08-07",
+      "enabled": true,
+      "last_used": "2026-10-28",
+      "uses": 3
+    },
+    {
+      "id": "halftone-print",
+      "name": "半调网点印刷",
+      "prompt": "vintage halftone print illustration, visible dot screens in cyan and black over newsprint tone, mid-century newspaper graphic feel, bold simple central figure",
+      "added": "2026-08-07",
+      "enabled": true,
+      "last_used": "2026-10-29",
+      "uses": 3
+    },
+    {
+      "id": "isometric-minimal",
+      "name": "极简等距",
+      "prompt": "minimal isometric illustration, small floating diorama, soft matte colors on plain light ground, tiny clean geometry, lots of empty space, calm techy mood",
+      "added": "2026-08-07",
+      "enabled": true,
+      "last_used": "2026-12-22",
+      "uses": 3
+    },
+    {
+      "id": "gradient-mesh",
+      "name": "柔和渐变场",
+      "prompt": "soft gradient mesh abstract composition, two or three slow blended color fields in dawn tones, one crisp geometric element for focus, contemporary web aesthetic, serene",
+      "added": "2026-08-07",
+      "enabled": true,
+      "last_used": "2026-10-14",
+      "uses": 2
+    },
+    {
+      "id": "memphis-restrained",
+      "name": "克制孟菲斯",
+      "prompt": "restrained Memphis design composition, a few playful geometric shapes with pattern fills, squiggle and grid accents, off-white ground, limited palette of coral teal and black, airy not busy",
+      "added": "2026-08-07",
+      "enabled": true,
+      "last_used": "2026-10-15",
+      "uses": 2
+    },
+    {
+      "id": "pixel-mosaic",
+      "name": "像素马赛克",
+      "prompt": "coarse pixel mosaic illustration, large visible square pixels forming one bold simple subject, limited retro palette on dark ground, early computer graphics dignity",
+      "added": "2026-08-07",
+      "enabled": true,
+      "last_used": "2026-10-18",
+      "uses": 2
+    },
+    {
+      "id": "ink-wash",
+      "name": "水墨写意",
+      "prompt": "Chinese ink wash painting, expressive sumi brush strokes with controlled bleed on rice paper, vast negative space, one small vermilion seal-like accent shape, contemplative shanshui spirit",
+      "added": "2026-08-07",
+      "enabled": true,
+      "last_used": "2026-10-19",
+      "uses": 2
+    }
+  ]
+}

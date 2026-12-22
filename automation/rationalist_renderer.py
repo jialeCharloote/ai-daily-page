@@ -12,17 +12,20 @@ def render(items,status,day,now,editorial=None):
     mode='edited' if editorial else 'source-list'
     groups=[('spotlight',[i for i in items if i['kind']=='news']),('youtube',[i for i in items if i['kind']=='youtube'])]
     groups=[(name,group) for name,group in groups if group]
-    priority=(editorial or {}).get('spotlight_url')
-    if priority:
-        for name,group in groups:
-            if name=='spotlight': group.sort(key=lambda i: i['url']!=priority)
+    for name,group in groups:
+        priority=(editorial or {}).get(name+'_url')
+        if priority: group.sort(key=lambda i: i['url']!=priority)
     nav=''.join(f'<a class="sec-toggle{" on" if n==0 else ""}" id="sec-{name}" data-section="{name}" href="#sec-anchor-{name}-en">{"Spotlight" if name=="spotlight" else "YouTube Picks"}</a>' for n,(name,_) in enumerate(groups))
     panels=[]
     for lang in ['en','cn']:
         key='zh' if lang=='cn' else 'en'
         fallback=not editorial
         note=((editorial or {}).get('coverage_'+key,'') if not fallback else ('The editorial model was unavailable. This edition lists dated original titles and links without generated summaries or analysis; titles remain in their source language.' if lang=='en' else '编辑模型暂不可用。本期仅收录带日期的原始标题与链接，不生成摘要或分析，标题保留来源语言。'))
-        note+=' '+('Videos are title-only; transcripts were not reviewed. Decorative illustrations are reused from the archive.' if lang=='en' else '视频仅依据标题收录，未审核字幕。装饰插画沿用存档图片。')
+        note+=' '+('Videos are title-only; transcripts were not reviewed.' if lang=='en' else '视频仅依据标题收录，未审核字幕。')
+        if (editorial or {}).get('covers'):
+            note+=' '+('Each section has its own AI-generated editorial illustration based on its lead story; illustrations are not documentary images.' if lang=='en' else '两个栏目各有基于头条主题的 AI 编辑插画，并非新闻现场图片。')
+        else:
+            note+=' '+('Decorative illustrations are reused from the archive.' if lang=='en' else '装饰插画沿用存档图片。')
         state=' · '.join(f'{k}: {v}' for k,v in status.items())
         compact=(f'{len(items)} sources · News {status.get("news","unknown")} · X not included' if lang=='en' else f'{len(items)} 条来源 · 新闻采集{"不完整" if status.get("news")!="ok" else "正常"} · 本期无 X 内容')
         mode_label=('<span class="source-mode">'+('Source-list edition' if lang=='en' else '来源清单版')+'</span>') if fallback else ''
@@ -40,7 +43,7 @@ def render(items,status,day,now,editorial=None):
                 source=('Source' if lang=='en' else '来源')
                 if n==0:
                     cards.append(f'''<div class="spot-hero {'h-dk' if youtube else 'h-lt'}">
-<img class="hero-img" src="youtubepicks.jpg" alt="" width="1536" height="1024">
+<img class="hero-img" src="{E((editorial or {}).get('covers',{}).get(name,'youtubepicks.jpg'))}" alt="" width="1536" height="1024">
 <div class="hero-cap"><h3 class="hero-t"><a href="{E(item['url'])}">{E(t)}</a></h3>
 <div class="hero-by">{source} <b>{E(item['source'])}</b></div>
 {('<p class="hero-sum">'+E(summary)+'</p>') if summary else ''}
