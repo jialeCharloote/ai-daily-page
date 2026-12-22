@@ -96,8 +96,8 @@
       "prompt": "coarse pixel mosaic illustration, large visible square pixels forming one bold simple subject, limited retro palette on dark ground, early computer graphics dignity",
       "added": "2026-08-07",
       "enabled": true,
-      "last_used": "2026-10-18",
-      "uses": 2
+      "last_used": "2026-12-23",
+      "uses": 3
     },
     {
       "id": "ink-wash",
@@ -105,8 +105,8 @@
       "prompt": "Chinese ink wash painting, expressive sumi brush strokes with controlled bleed on rice paper, vast negative space, one small vermilion seal-like accent shape, contemplative shanshui spirit",
       "added": "2026-08-07",
       "enabled": true,
-      "last_used": "2026-10-19",
-      "uses": 2
+      "last_used": "2026-12-23",
+      "uses": 3
     }
   ]
 }
