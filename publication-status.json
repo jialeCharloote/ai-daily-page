@@ -1,11 +1,36 @@
 {
   "day": "2026-12-22",
   "mode": "edited",
-  "compiled_at": "2026-12-22T05:30:31.801437+08:00",
-  "item_count": 8,
+  "compiled_at": "2026-12-22T10:34:02.310511+08:00",
+  "item_count": 11,
   "sources": {
     "news": "partial",
     "youtube": "ok",
-    "x": "failed"
+    "x": "not-configured"
+  },
+  "publisher": "github-actions",
+  "covers": {
+    "spotlight": {
+      "attempted": true,
+      "status": "generated",
+      "style": "gradient-mesh",
+      "source_url": "https://openai.com/index/next-generation-game-development",
+      "theme": "The next generation of game development",
+      "model": "gpt-image-2",
+      "file": "2026-12-22-spotlight.jpg",
+      "sha256": "4b298a1900703cd725bee0835727c89da9f2af8728549dbbe0a5834e813e5ab6",
+      "generated_at": "2026-12-22T10:33:32.370322+08:00"
+    },
+    "youtube": {
+      "attempted": true,
+      "status": "generated",
+      "style": "memphis-restrained",
+      "source_url": "https://www.youtube.com/watch?v=JUw0z5xuh14",
+      "theme": "Most Valuable Skill of 2027: Using GitHub + AI Agents",
+      "model": "gpt-image-2",
+      "file": "2026-12-22-youtube.jpg",
+      "sha256": "b09c9aa1a8e89a0959b61d58755fe5c8957bb2217f097909088b98730a95769b",
+      "generated_at": "2026-12-22T10:34:02.309025+08:00"
+    }
   }
 }

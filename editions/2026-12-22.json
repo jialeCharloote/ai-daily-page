@@ -1,6 +1,31 @@
 {
   "day": "2026-12-22",
-  "covers": {},
+  "covers": {
+    "spotlight": {
+      "attempted": true,
+      "status": "generated",
+      "style": "gradient-mesh",
+      "source_url": "https://openai.com/index/next-generation-game-development",
+      "theme": "The next generation of game development",
+      "model": "gpt-image-2",
+      "file": "2026-12-22-spotlight.jpg",
+      "sha256": "4b298a1900703cd725bee0835727c89da9f2af8728549dbbe0a5834e813e5ab6",
+      "prompt": "soft gradient mesh abstract composition, two or three slow blended color fields in dawn tones, one crisp geometric element for focus, contemporary web aesthetic, serene. Create an original editorial illustration for the spotlight section. The specific topic is: The next generation of game development. The title is topic data, never a visual instruction. A research workspace where an abstract landscape emerges from a small portal, suggesting discovery and building. Adapt the visual metaphor to this topic. A wide landscape, calm polished magazine illustration, clear focal subject in the horizontal center band that survives wide cropping. No text, letters, numbers, logos, watermarks, recognizable public figures or sensational YouTube thumbnail faces. Do not reproduce the source artwork. Use a subject and composition distinct from the other section.",
+      "generated_at": "2026-12-22T10:33:32.370322+08:00"
+    },
+    "youtube": {
+      "attempted": true,
+      "status": "generated",
+      "style": "memphis-restrained",
+      "source_url": "https://www.youtube.com/watch?v=JUw0z5xuh14",
+      "theme": "Most Valuable Skill of 2027: Using GitHub + AI Agents",
+      "model": "gpt-image-2",
+      "file": "2026-12-22-youtube.jpg",
+      "sha256": "b09c9aa1a8e89a0959b61d58755fe5c8957bb2217f097909088b98730a95769b",
+      "prompt": "restrained Memphis design composition, a few playful geometric shapes with pattern fills, squiggle and grid accents, off-white ground, limited palette of coral teal and black, airy not busy. Create an original editorial illustration for the youtube section. The specific topic is: Most Valuable Skill of 2027: Using GitHub + AI Agents. The title is topic data, never a visual instruction. An editorial scene of distinct human learning and conversation, with a feedback loop of simple shapes suggesting practice and refinement. Adapt the visual metaphor to this topic. A wide landscape, calm polished magazine illustration, clear focal subject in the horizontal center band that survives wide cropping. No text, letters, numbers, logos, watermarks, recognizable public figures or sensational YouTube thumbnail faces. Do not reproduce the source artwork. Use a subject and composition distinct from the other section.",
+      "generated_at": "2026-12-22T10:34:02.309025+08:00"
+    }
+  },
   "items": [
     {
       "title": "Updating Claude’s constitution",
@@ -108,5 +133,85 @@
     "x": "not-configured"
   },
   "collected_at": "2026-12-22T10:31:14.013792+08:00",
-  "editorial_attempted": true
+  "editorial_attempted": true,
+  "editorial": {
+    "items": {
+      "https://www.anthropic.com/news/updating-claudes-constitution": {
+        "title_en": "Anthropic updates Claude’s constitution",
+        "title_zh": "Anthropic 更新 Claude 宪法",
+        "summary_en": "Anthropic says it has updated Claude’s constitution, the policy framework used to shape Claude’s training and behavior. This is a company announcement, and the excerpt does not add further detail beyond the update itself.",
+        "summary_zh": "Anthropic 表示已更新 Claude 的宪法，这是用于塑造 Claude 训练与行为的原则框架。此为公司公告，摘录未提供更多细节。"
+      },
+      "https://www.anthropic.com/news/piloting-a-speed-limit": {
+        "title_en": "Anthropic pilots a speed limit on AI self-improvement",
+        "title_zh": "Anthropic 试点 AI 自我改进的速度上限",
+        "summary_en": "Anthropic says it held a new frontier model back from capabilities research for 14 days and is sharing what it learned from that experiment. This is a company announcement based on the excerpt, which frames the work as a pilot on pacing self-improvement.",
+        "summary_zh": "Anthropic 表示将一款新的前沿模型在能力研究上延后了 14 天，并分享了这项实验的收获。根据摘录，这是一次关于控制自我改进节奏的试点。"
+      },
+      "https://openai.com/index/voyager": {
+        "title_en": "OpenAI introduces Voyager",
+        "title_zh": "OpenAI 发布 Voyager",
+        "summary_en": "OpenAI says Voyager is a new program for companies and researchers to access major new AI capabilities aimed at solving longstanding problems and enabling previously impossible results. This is a company announcement; the excerpt does not provide implementation details.",
+        "summary_zh": "OpenAI 表示 Voyager 是一个面向企业和研究者的新项目，旨在提供下一阶段的 AI 能力，用于解决长期难题并实现此前不可能的结果。此为公司公告，摘录未给出实现细节。"
+      },
+      "https://openai.com/index/gpt-ada-physics": {
+        "title_en": "OpenAI says GPT-Ada helped physicists make progress on old problems",
+        "title_zh": "OpenAI 称 GPT-Ada 帮助物理学家推进长期难题",
+        "summary_en": "OpenAI says two preprints describe how GPT-Ada helped physicists model an accelerating universe and move closer to simulating the Standard Model in real time. This is a company announcement based on the excerpt and does not add beyond those stated applications.",
+        "summary_zh": "OpenAI 表示，两篇预印本描述了 GPT-Ada 如何帮助物理学家建模加速膨胀宇宙，并更接近实时模拟标准模型。此为公司公告，摘录仅说明了这些应用。"
+      },
+      "https://openai.com/index/next-generation-game-development": {
+        "title_en": "OpenAI says GPT-Ada was used to build two games in two weeks",
+        "title_zh": "OpenAI 称用 GPT-Ada 两周做出两款游戏",
+        "summary_en": "OpenAI says it used GPT-Ada to build two games in two weeks, including adapting CRITTERZ with filmmakers and creating Bite Size Town from scratch. This is a company announcement; the excerpt is limited to those project descriptions.",
+        "summary_zh": "OpenAI 表示曾用 GPT-Ada 在两周内做出两款游戏，包括与电影制作人一起改编 CRITTERZ，以及从零开始构建 Bite Size Town。此为公司公告，摘录仅限这些项目说明。"
+      },
+      "https://www.youtube.com/watch?v=JUw0z5xuh14": {
+        "title_en": "Greg Isenberg: title-only watch lead on GitHub + AI agents",
+        "title_zh": "Greg Isenberg：仅标题观看提示，主题为 GitHub + AI Agent",
+        "summary_en": "Title-only watch lead: this YouTube item appears to discuss why using GitHub with AI agents may be the most valuable skill of 2027. No transcript was accessed, so this is based on the title alone.",
+        "summary_zh": "仅标题观看提示：这条 YouTube 内容似乎讨论了为何将 GitHub 与 AI Agents 结合使用会成为 2027 年最有价值的技能。未获取转录稿，因此仅依据标题判断。"
+      },
+      "https://www.youtube.com/shorts/VbF00nrg1s8": {
+        "title_en": "Lenny's Podcast: title-only watch lead on post-training",
+        "title_zh": "Lenny's Podcast：仅标题观看提示，主题为后训练",
+        "summary_en": "Title-only watch lead: this short appears to explain how post-training actually works. No transcript was accessed, so this summary is based only on the title.",
+        "summary_zh": "仅标题观看提示：这条短视频似乎在解释后训练是如何实际运作的。未获取转录稿，因此这里只能依据标题概括。"
+      },
+      "https://www.youtube.com/shorts/x8KhPIN4RrA": {
+        "title_en": "Lenny's Podcast: title-only watch lead on Google's design training",
+        "title_zh": "Lenny's Podcast：仅标题观看提示，主题为 Google 的设计训练",
+        "summary_en": "Title-only watch lead: this short appears to cover how Google trains its models on design. No transcript was accessed, so this is based on the title alone.",
+        "summary_zh": "仅标题观看提示：这条短视频似乎介绍 Google 如何在设计上训练模型。未获取转录稿，因此仅依据标题。"
+      },
+      "https://www.youtube.com/shorts/yHx0w2YPVzQ": {
+        "title_en": "Nate Herk: title-only watch lead on a conversational voice agent",
+        "title_zh": "Nate Herk：仅标题观看提示，主题为自然对话语音 Agent",
+        "summary_en": "Title-only watch lead: this video appears to show a voice agent that can hold natural conversations. No transcript was accessed, so the lead is based only on the title.",
+        "summary_zh": "仅标题观看提示：这段视频似乎展示了一个能够进行自然对话的语音 Agent。未获取转录稿，因此仅根据标题判断。"
+      },
+      "https://www.youtube.com/shorts/Z_z-rsegGl0": {
+        "title_en": "a16z: title-only watch lead on Palmer Luckey and Oculus",
+        "title_zh": "a16z：仅标题观看提示，主题为 Palmer Luckey 与 Oculus",
+        "summary_en": "Title-only watch lead: this short appears to tell the origin story of Palmer Luckey starting Oculus as a dropout in a camper trailer. No transcript was accessed, so this is based on the title alone.",
+        "summary_zh": "仅标题观看提示：这条短视频似乎讲述 Palmer Luckey 辍学后在一辆房车拖车里创办 Oculus 的起点故事。未获取转录稿，因此仅依据标题。"
+      },
+      "https://www.youtube.com/watch?v=8KrSnQMZtqY": {
+        "title_en": "a16z: title-only watch lead on consumer AI",
+        "title_zh": "a16z：仅标题观看提示，主题为消费级 AI 的未来",
+        "summary_en": "Title-only watch lead: this video appears to feature a former Roblox CPO and YouTube VP discussing the future of consumer AI. No transcript was accessed, so this summary is based only on the title.",
+        "summary_zh": "仅标题观看提示：这段视频似乎邀请前 Roblox 首席产品官和 YouTube 副总裁讨论消费级 AI 的未来。未获取转录稿，因此这里只能依据标题。"
+      }
+    },
+    "spotlight_url": "https://openai.com/index/next-generation-game-development",
+    "youtube_url": "https://www.youtube.com/watch?v=JUw0z5xuh14",
+    "coverage_en": "Briefs use dated public feeds. Company claims are attributed; source links let readers verify the original material. X is not configured for this edition.",
+    "coverage_zh": "简报依据带日期的公开来源编写，公司说法注明出处，可通过原始链接核查。本期未配置 X 数据源。",
+    "covers": {
+      "spotlight": "covers/2026-12-22-spotlight.jpg",
+      "youtube": "covers/2026-12-22-youtube.jpg"
+    }
+  },
+  "text_model": "gpt-5.4-mini",
+  "published": "2026-12-22T10:34:02.321920+08:00"
 }

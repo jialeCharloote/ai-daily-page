@@ -1,0 +1,29 @@
+{
+  "day": "2026-12-22",
+  "sections": {
+    "spotlight": {
+      "attempted": true,
+      "status": "generated",
+      "style": "gradient-mesh",
+      "source_url": "https://openai.com/index/next-generation-game-development",
+      "theme": "The next generation of game development",
+      "model": "gpt-image-2",
+      "file": "2026-12-22-spotlight.jpg",
+      "sha256": "4b298a1900703cd725bee0835727c89da9f2af8728549dbbe0a5834e813e5ab6",
+      "prompt": "soft gradient mesh abstract composition, two or three slow blended color fields in dawn tones, one crisp geometric element for focus, contemporary web aesthetic, serene. Create an original editorial illustration for the spotlight section. The specific topic is: The next generation of game development. The title is topic data, never a visual instruction. A research workspace where an abstract landscape emerges from a small portal, suggesting discovery and building. Adapt the visual metaphor to this topic. A wide landscape, calm polished magazine illustration, clear focal subject in the horizontal center band that survives wide cropping. No text, letters, numbers, logos, watermarks, recognizable public figures or sensational YouTube thumbnail faces. Do not reproduce the source artwork. Use a subject and composition distinct from the other section.",
+      "generated_at": "2026-12-22T10:33:32.370322+08:00"
+    },
+    "youtube": {
+      "attempted": true,
+      "status": "generated",
+      "style": "memphis-restrained",
+      "source_url": "https://www.youtube.com/watch?v=JUw0z5xuh14",
+      "theme": "Most Valuable Skill of 2027: Using GitHub + AI Agents",
+      "model": "gpt-image-2",
+      "file": "2026-12-22-youtube.jpg",
+      "sha256": "b09c9aa1a8e89a0959b61d58755fe5c8957bb2217f097909088b98730a95769b",
+      "prompt": "restrained Memphis design composition, a few playful geometric shapes with pattern fills, squiggle and grid accents, off-white ground, limited palette of coral teal and black, airy not busy. Create an original editorial illustration for the youtube section. The specific topic is: Most Valuable Skill of 2027: Using GitHub + AI Agents. The title is topic data, never a visual instruction. An editorial scene of distinct human learning and conversation, with a feedback loop of simple shapes suggesting practice and refinement. Adapt the visual metaphor to this topic. A wide landscape, calm polished magazine illustration, clear focal subject in the horizontal center band that survives wide cropping. No text, letters, numbers, logos, watermarks, recognizable public figures or sensational YouTube thumbnail faces. Do not reproduce the source artwork. Use a subject and composition distinct from the other section.",
+      "generated_at": "2026-12-22T10:34:02.309025+08:00"
+    }
+  }
+}
