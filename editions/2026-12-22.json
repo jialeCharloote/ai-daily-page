@@ -1,0 +1,112 @@
+{
+  "day": "2026-12-22",
+  "covers": {},
+  "items": [
+    {
+      "title": "Updating Claude’s constitution",
+      "source": "Anthropic",
+      "date": "Dec 21, 2026",
+      "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+      "kind": "news",
+      "id": "0",
+      "feed_excerpt": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude."
+    },
+    {
+      "title": "Piloting a speed limit on AI self-improvement",
+      "source": "Anthropic",
+      "date": "Dec 21, 2026",
+      "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+      "kind": "news",
+      "id": "1",
+      "feed_excerpt": "What we learned from holding a new frontier model back from capabilities research for 14 days."
+    },
+    {
+      "title": "Introducing OpenAI Voyager",
+      "source": "OpenAI",
+      "date": "Dec 21, 2026",
+      "url": "https://openai.com/index/voyager",
+      "kind": "news",
+      "id": "2",
+      "feed_excerpt": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results."
+    },
+    {
+      "title": "GPT-Ada helps physicists make progress on decades-old problems",
+      "source": "OpenAI",
+      "date": "Dec 21, 2026",
+      "url": "https://openai.com/index/gpt-ada-physics",
+      "kind": "news",
+      "id": "3",
+      "feed_excerpt": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time."
+    },
+    {
+      "title": "The next generation of game development",
+      "source": "OpenAI",
+      "date": "Dec 21, 2026",
+      "url": "https://openai.com/index/next-generation-game-development",
+      "kind": "news",
+      "id": "4",
+      "feed_excerpt": "OpenAI used GPT-Ada to build two games in two weeks. We adapted CRITTERZ with the filmmakers and built Bite Size Town from scratch."
+    },
+    {
+      "title": "Most Valuable Skill of 2027: Using GitHub + AI Agents",
+      "source": "Greg Isenberg",
+      "date": "2026-12-22 05:21",
+      "url": "https://www.youtube.com/watch?v=JUw0z5xuh14",
+      "kind": "youtube",
+      "id": "5",
+      "feed_excerpt": ""
+    },
+    {
+      "title": "How Post-Training Actually Works",
+      "source": "Lenny's Podcast",
+      "date": "2026-12-21 23:00",
+      "url": "https://www.youtube.com/shorts/VbF00nrg1s8",
+      "kind": "youtube",
+      "id": "6",
+      "feed_excerpt": ""
+    },
+    {
+      "title": "How Google Trains Their Models On Design",
+      "source": "Lenny's Podcast",
+      "date": "2026-12-21 00:00",
+      "url": "https://www.youtube.com/shorts/x8KhPIN4RrA",
+      "kind": "youtube",
+      "id": "7",
+      "feed_excerpt": ""
+    },
+    {
+      "title": "This Voice Agent Can Have Natural Conversations (See Why)",
+      "source": "Nate Herk",
+      "date": "2026-12-22 00:26",
+      "url": "https://www.youtube.com/shorts/yHx0w2YPVzQ",
+      "kind": "youtube",
+      "id": "8",
+      "feed_excerpt": ""
+    },
+    {
+      "title": "Palmer Luckey started Oculus as a dropout in a camper trailer",
+      "source": "a16z",
+      "date": "2026-12-21 23:30",
+      "url": "https://www.youtube.com/shorts/Z_z-rsegGl0",
+      "kind": "youtube",
+      "id": "9",
+      "feed_excerpt": ""
+    },
+    {
+      "title": "Former Roblox CPO and YouTube VP on the Future of Consumer AI",
+      "source": "a16z",
+      "date": "2026-12-21 23:30",
+      "url": "https://www.youtube.com/watch?v=8KrSnQMZtqY",
+      "kind": "youtube",
+      "id": "10",
+      "feed_excerpt": ""
+    }
+  ],
+  "sources": {
+    "news": "partial",
+    "youtube": "ok",
+    "x": "not-configured"
+  },
+  "collected_at": "2026-12-22T10:31:14.013792+08:00",
+  "editorial_attempted": true
+}
