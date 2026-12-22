@@ -36,6 +36,12 @@ class CloudTests(unittest.TestCase):
               'sources':self.sources,'covers':{}})
     def cover(self,key,style,lead,role):
         return b'\xff\xd8\xff'+(role.encode()*300),'test prompt'
+    def test_schema_requires_every_source_and_section_specific_leads(self):
+        schema=m.editorial_schema(self.items)
+        self.assertEqual(schema['properties']['items']['required'],['0','1'])
+        self.assertFalse(schema['properties']['items']['additionalProperties'])
+        self.assertEqual(schema['properties']['spotlight_id']['enum'],['0'])
+        self.assertEqual(schema['properties']['youtube_id']['enum'],['1'])
     def test_unknown_id_rejected(self):
         self.result['items'][0]['id']='invented'
         with self.assertRaises(ValueError): m.validate_editorial(self.result,self.items)

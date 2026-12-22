@@ -90,12 +90,18 @@ def collect_inputs(runtime, day, now):
     return bounded,status
 
 
-def editorial_schema():
-    fields = {name:{'type':'string'} for name in ('id','title_en','title_zh','summary_en','summary_zh')}
+def editorial_schema(items):
+    # Fixed object keys make source completeness a schema guarantee, not merely
+    # an instruction the model can omit when producing an arbitrary-length list.
+    fields = {name:{'type':'string'} for name in ('title_en','title_zh','summary_en','summary_zh')}
+    brief = {'type':'object','properties':fields,'required':list(fields),'additionalProperties':False}
+    ids = [row['id'] for row in items]
+    leads = {}
+    for role,kind in (('spotlight','news'),('youtube','youtube')):
+        leads[role+'_id'] = {'type':'string','enum':[row['id'] for row in items if row['kind']==kind] or ['']}
     return {'type':'object','properties':{
-        'items': {'type':'array','items':{'type':'object','properties':fields,
-                  'required':list(fields),'additionalProperties':False}},
-        'spotlight_id':{'type':'string'},'youtube_id':{'type':'string'}},
+        'items': {'type':'object','properties':{key:brief for key in ids},
+                  'required':ids,'additionalProperties':False},**leads},
         'required':['items','spotlight_id','youtube_id'],'additionalProperties':False}
 
 
@@ -142,12 +148,14 @@ if available. Output only the requested schema. Never change or invent IDs.'''
         'reasoning':{'effort':'none'},'max_output_tokens':6500,
         'instructions':instruction,'input':json.dumps(items,ensure_ascii=False),
         'text':{'format':{'type':'json_schema','name':'daily_editorial',
-                         'strict':True,'schema':editorial_schema()}}},key)
+                         'strict':True,'schema':editorial_schema(items)}}},key)
     if result.get('status')!='completed':
         raise ValueError('Editorial response did not complete')
     chunks = [part['text'] for block in result.get('output',[]) if block.get('type')=='message'
               for part in block.get('content',[]) if part.get('type')=='output_text']
-    return validate_editorial(json.loads(''.join(chunks)),items)
+    parsed = json.loads(''.join(chunks))
+    parsed['items'] = [dict(value,id=key) for key,value in parsed['items'].items()]
+    return validate_editorial(parsed,items)
 
 
 def pick_style(styles, used):
