@@ -2,9 +2,19 @@
 
 The active publisher is [Publish AI Daily](../.github/workflows/publish-daily.yml).
 It runs in GitHub Actions every day at **08:23 America/Los_Angeles**, including
-Pacific daylight-saving changes. Dates on the edition remain **Beijing UTC+8**.
+Pacific daylight-saving changes. Reader-facing edition dates, archive labels and
+video timestamps use **Pacific Time (PST/PDT)**. Date-only news records retain
+their recorded dates because an exact publication time is not available.
 GitHub scheduling may run late; it is not an exact-time delivery guarantee.
 No Mac, Claude desktop session, local Python environment or login cookies are needed.
+
+Existing edition/cache keys and archive/cover filenames keep their historical
+Beijing-based identifiers to preserve URLs and paid-call checkpoints. They are
+identifiers, not the displayed publication date. `publication-status.json` adds
+`display_day` and `display_timezone`; `compiled_at` retains the same instant with
+its Pacific offset. The collectors' freshness window is unchanged. Run
+`python3 automation/publication_time.py` to refresh existing display metadata
+offline, without generating content or images.
 
 ## Pipeline
 

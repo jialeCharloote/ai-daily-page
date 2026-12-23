@@ -1,7 +1,7 @@
 {
   "day": "2026-12-23",
   "mode": "edited",
-  "compiled_at": "2026-12-23T05:36:18.693054+08:00",
+  "compiled_at": "2026-12-22T13:36:18.693054-08:00",
   "item_count": 9,
   "sources": {
     "news": "partial",
@@ -32,5 +32,7 @@
       "sha256": "0e7d58003e7023bc99d2a247ee8b653bd7682fcbe5ac70ee0a2e6eadc8976d40",
       "generated_at": "2026-12-23T05:36:18.691035+08:00"
     }
-  }
+  },
+  "display_day": "2026-12-22",
+  "display_timezone": "America/Los_Angeles"
 }

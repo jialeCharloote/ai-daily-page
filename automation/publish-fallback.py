@@ -18,6 +18,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from rationalist_renderer import render
+from publication_time import local_time
 
 BJ = ZoneInfo('Asia/Shanghai')
 E = lambda x: html.escape(str(x), quote=True)
@@ -89,7 +90,8 @@ def build(root, repo, day, now=None, editorial=None, replace_edited=False):
     archive_index=repo/'archive/index.html'
     listing=archive_index.read_text()
     listing=re.sub(r'<li>\s*<a href="'+re.escape(day)+r'\.html".*?</li>','',listing,flags=re.S)
-    row=f'<li><a href="{day}.html"><span class="issue-date">{day}</span><span class="issue-lead">{E(items[0]["title"])} · {"Edited brief" if editorial else "Source list"}</span><span class="issue-counts">{len(items)} sources · X not included</span></a></li>'
+    display_day=local_time(now).strftime('%Y-%m-%d')
+    row=f'<li><a href="{day}.html"><span class="issue-date">{display_day}</span><span class="issue-lead">{E(items[0]["title"])} · {"Edited brief" if editorial else "Source list"}</span><span class="issue-counts">{len(items)} sources · X not included</span></a></li>'
     if '<ul class="issues">' not in listing:
         raise ValueError('Archive index structure changed; refusing to overwrite')
     listing=listing.replace('<ul class="issues">','<ul class="issues">\n'+row,1)
@@ -98,7 +100,7 @@ def build(root, repo, day, now=None, editorial=None, replace_edited=False):
     atomic(existing,page.replace('ARCHIVE_LINK','./').replace('src="covers/','src="../covers/'))
     atomic(repo/'index.html',page.replace('ARCHIVE_LINK','archive/'))
     atomic(archive_index,listing)
-    atomic(repo/'publication-status.json',json.dumps({'day':day,'mode':mode,'compiled_at':now.isoformat(),'item_count':len(items),'sources':status},indent=2)+'\n')
+    atomic(repo/'publication-status.json',json.dumps({'day':day,'display_day':display_day,'display_timezone':'America/Los_Angeles','mode':mode,'compiled_at':local_time(now).isoformat(),'item_count':len(items),'sources':status},indent=2)+'\n')
     return ['index.html','archive/'+day+'.html','archive/index.html','publication-status.json']
 
 def sync_repo(repo):

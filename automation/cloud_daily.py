@@ -25,6 +25,7 @@ HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location('fallback', HERE / 'publish-fallback.py')
 fallback = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(fallback)
+from publication_time import refresh_display, local_time
 BJ = ZoneInfo('Asia/Shanghai')
 ROLES = ('spotlight', 'youtube')
 TEXT_MODEL = 'gpt-5.4-mini'
@@ -196,6 +197,9 @@ def generate(repo, retry_failed=False):
     key = os.environ.get('OPENAI_API_KEY','').strip()
     if not key: raise ValueError('OPENAI_API_KEY secret is missing')
     if state.get('published'):
+        status = json.loads((repo/'publication-status.json').read_text())
+        if status.get('display_timezone') != 'America/Los_Angeles':
+            refresh_display(repo)
         verify(repo)
         print('Edition already published; no additional model or image calls.')
         return
@@ -270,6 +274,13 @@ def generate(repo, retry_failed=False):
 def verify(repo):
     status = json.loads((repo/'publication-status.json').read_text())
     day = status['day']
+    if status.get('display_timezone') == 'America/Los_Angeles':
+        expected = local_time(datetime.fromisoformat(status['compiled_at'])).strftime('%Y-%m-%d')
+        if status.get('display_day') != expected:
+            raise ValueError('Pacific display date does not match publication time')
+        for filename in ('index.html', 'archive/'+day+'.html'):
+            if 'data-display-day="'+expected+'"' not in (repo/filename).read_text():
+                raise ValueError('Missing Pacific display date in '+filename)
     if not status.get('covers'): raise ValueError('Missing per-section cover metadata')
     hashes = []
     for role,record in status['covers'].items():
