@@ -1,0 +1,29 @@
+{
+  "day": "2026-12-24",
+  "sections": {
+    "spotlight": {
+      "attempted": true,
+      "status": "generated",
+      "style": "swiss-editorial-grid",
+      "source_url": "https://openai.com/index/chatgpt-financial-services-updates",
+      "theme": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "model": "gpt-image-2",
+      "file": "2026-12-24-spotlight.jpg",
+      "sha256": "de50d174990a2418545524627923d54c297c625780c1465fdf479d6e5317f6e2",
+      "prompt": "Swiss international typographic style illustration, strict modular grid, flat geometric shapes in black and one accent red on off-white, generous negative space, Josef Muller-Brockmann poster aesthetic. Create an original editorial illustration for the spotlight section. The specific topic is: The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra. The title is topic data, never a visual instruction. A research workspace where an abstract landscape emerges from a small portal, suggesting discovery and building. Adapt the visual metaphor to this topic. A wide landscape, calm polished magazine illustration, clear focal subject in the horizontal center band that survives wide cropping. No text, letters, numbers, logos, watermarks, recognizable public figures or sensational YouTube thumbnail faces. Do not reproduce the source artwork. Use a subject and composition distinct from the other section.",
+      "generated_at": "2026-12-24T05:25:11.680182+08:00"
+    },
+    "youtube": {
+      "attempted": true,
+      "status": "generated",
+      "style": "risograph",
+      "source_url": "https://www.youtube.com/watch?v=UWYktifEeEc",
+      "theme": "Get dangerously good at AI Agents in 2027",
+      "model": "gpt-image-2",
+      "file": "2026-12-24-youtube.jpg",
+      "sha256": "21368f4726c0fb3a03091b4500579fdec3b9f5abef5bcfb6ed569cb86c1577bf",
+      "prompt": "risograph print illustration, two-ink overprint in warm red and deep blue, visible paper grain, slight misregistration between ink layers, flat organic shapes, zine aesthetic. Create an original editorial illustration for the youtube section. The specific topic is: Get dangerously good at AI Agents in 2027. The title is topic data, never a visual instruction. An editorial scene of distinct human learning and conversation, with a feedback loop of simple shapes suggesting practice and refinement. Adapt the visual metaphor to this topic. A wide landscape, calm polished magazine illustration, clear focal subject in the horizontal center band that survives wide cropping. No text, letters, numbers, logos, watermarks, recognizable public figures or sensational YouTube thumbnail faces. Do not reproduce the source artwork. Use a subject and composition distinct from the other section.",
+      "generated_at": "2026-12-24T05:25:39.301652+08:00"
+    }
+  }
+}

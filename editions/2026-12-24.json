@@ -1,0 +1,187 @@
+{
+  "day": "2026-12-24",
+  "covers": {
+    "spotlight": {
+      "attempted": true,
+      "status": "generated",
+      "style": "swiss-editorial-grid",
+      "source_url": "https://openai.com/index/chatgpt-financial-services-updates",
+      "theme": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "model": "gpt-image-2",
+      "file": "2026-12-24-spotlight.jpg",
+      "sha256": "de50d174990a2418545524627923d54c297c625780c1465fdf479d6e5317f6e2",
+      "prompt": "Swiss international typographic style illustration, strict modular grid, flat geometric shapes in black and one accent red on off-white, generous negative space, Josef Muller-Brockmann poster aesthetic. Create an original editorial illustration for the spotlight section. The specific topic is: The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra. The title is topic data, never a visual instruction. A research workspace where an abstract landscape emerges from a small portal, suggesting discovery and building. Adapt the visual metaphor to this topic. A wide landscape, calm polished magazine illustration, clear focal subject in the horizontal center band that survives wide cropping. No text, letters, numbers, logos, watermarks, recognizable public figures or sensational YouTube thumbnail faces. Do not reproduce the source artwork. Use a subject and composition distinct from the other section.",
+      "generated_at": "2026-12-24T05:25:11.680182+08:00"
+    },
+    "youtube": {
+      "attempted": true,
+      "status": "generated",
+      "style": "risograph",
+      "source_url": "https://www.youtube.com/watch?v=UWYktifEeEc",
+      "theme": "Get dangerously good at AI Agents in 2027",
+      "model": "gpt-image-2",
+      "file": "2026-12-24-youtube.jpg",
+      "sha256": "21368f4726c0fb3a03091b4500579fdec3b9f5abef5bcfb6ed569cb86c1577bf",
+      "prompt": "risograph print illustration, two-ink overprint in warm red and deep blue, visible paper grain, slight misregistration between ink layers, flat organic shapes, zine aesthetic. Create an original editorial illustration for the youtube section. The specific topic is: Get dangerously good at AI Agents in 2027. The title is topic data, never a visual instruction. An editorial scene of distinct human learning and conversation, with a feedback loop of simple shapes suggesting practice and refinement. Adapt the visual metaphor to this topic. A wide landscape, calm polished magazine illustration, clear focal subject in the horizontal center band that survives wide cropping. No text, letters, numbers, logos, watermarks, recognizable public figures or sensational YouTube thumbnail faces. Do not reproduce the source artwork. Use a subject and composition distinct from the other section.",
+      "generated_at": "2026-12-24T05:25:39.301652+08:00"
+    }
+  },
+  "items": [
+    {
+      "title": "Animating worlds",
+      "source": "OpenAI",
+      "date": "Dec 23, 2026",
+      "url": "https://openai.com/index/animating-worlds",
+      "kind": "news",
+      "id": "0",
+      "feed_excerpt": "A deeper preview of how artists can use AI to create and refine fully editable animations."
+    },
+    {
+      "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "source": "OpenAI",
+      "date": "Dec 23, 2026",
+      "url": "https://openai.com/index/chatgpt-financial-services-updates",
+      "kind": "news",
+      "id": "1",
+      "feed_excerpt": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data."
+    },
+    {
+      "title": "AI Companies Are Putting Up Walls",
+      "source": "Every.to",
+      "date": "Dec 24, 2026",
+      "url": "https://every.to/context-window/ai-companies-are-putting-up-walls",
+      "kind": "news",
+      "id": "2",
+      "feed_excerpt": "in Context Window Midjourney/Every illustration. OpenAI's and Anthropic's newest models come with new limits. Here's how to keep what you've taught your AI Click here to read the full post Want the full text of all artic..."
+    },
+    {
+      "title": "Get dangerously good at AI Agents in 2027",
+      "source": "Greg Isenberg",
+      "date": "2026-12-24 05:00",
+      "url": "https://www.youtube.com/watch?v=UWYktifEeEc",
+      "kind": "youtube",
+      "id": "3",
+      "feed_excerpt": ""
+    },
+    {
+      "title": "Do you need to be technical to build an app?",
+      "source": "Greg Isenberg",
+      "date": "2026-12-23 09:00",
+      "url": "https://www.youtube.com/shorts/AoGPb2Ofdrw",
+      "kind": "youtube",
+      "id": "4",
+      "feed_excerpt": ""
+    },
+    {
+      "title": "Don't know how publish your project to GitHub just ask Claude to do it",
+      "source": "Greg Isenberg",
+      "date": "2026-12-23 07:00",
+      "url": "https://www.youtube.com/shorts/FD9kC7JXLj4",
+      "kind": "youtube",
+      "id": "5",
+      "feed_excerpt": ""
+    },
+    {
+      "title": "Stop Building Claude Skills. Run Skill Loops Instead.",
+      "source": "Nate Herk",
+      "date": "2026-12-24 04:58",
+      "url": "https://www.youtube.com/watch?v=79WJ0YNDY6E",
+      "kind": "youtube",
+      "id": "6",
+      "feed_excerpt": ""
+    },
+    {
+      "title": "Stripe's early support team",
+      "source": "a16z",
+      "date": "2026-12-24 00:00",
+      "url": "https://www.youtube.com/shorts/iiG-SIcPJEA",
+      "kind": "youtube",
+      "id": "7",
+      "feed_excerpt": ""
+    },
+    {
+      "title": "Dylan Field's advice on how to choose what to build",
+      "source": "a16z",
+      "date": "2026-12-24 00:00",
+      "url": "https://www.youtube.com/shorts/JGVexP-jaDY",
+      "kind": "youtube",
+      "id": "8",
+      "feed_excerpt": ""
+    }
+  ],
+  "sources": {
+    "news": "partial",
+    "youtube": "ok",
+    "x": "not-configured"
+  },
+  "collected_at": "2026-12-24T05:24:27.388896+08:00",
+  "editorial_attempted": true,
+  "editorial": {
+    "items": {
+      "https://openai.com/index/animating-worlds": {
+        "title_en": "Animating worlds",
+        "title_zh": "为世界赋予动画",
+        "summary_en": "OpenAI says this is a deeper preview of how artists can use AI to create and refine fully editable animations. This is a company announcement, and the excerpt only indicates the feature direction rather than article details.",
+        "summary_zh": "OpenAI 表示这是一份更深入的预览，展示艺术家如何用 AI 创建并细化可完全编辑的动画。这是公司公告，摘录仅说明功能方向，并未提供更多文章细节。"
+      },
+      "https://openai.com/index/chatgpt-financial-services-updates": {
+        "title_en": "ChatGPT for Financial Services gets GPT-6.3 Astra updates",
+        "title_zh": "面向金融服务的 ChatGPT 获得 GPT-6.3 Astra 更新",
+        "summary_en": "OpenAI announces updates to ChatGPT for Financial Services, including stronger financial reasoning, improved financial search, company screening tools, and expanded financial data. This is a company announcement based on the feed excerpt.",
+        "summary_zh": "OpenAI 公布了面向金融服务的 ChatGPT 更新，包括更强的金融推理、更好的金融搜索、公司筛选工具以及扩展的金融数据。这是基于摘要的公司公告。"
+      },
+      "https://every.to/context-window/ai-companies-are-putting-up-walls": {
+        "title_en": "AI companies are putting up walls",
+        "title_zh": "AI 公司正在筑起围墙",
+        "summary_en": "Every.to's Context Window piece says newer OpenAI and Anthropic models come with new limits, and the excerpt frames it as a guide to preserving what you've taught your AI. This is a reading lead based on the title and excerpt, not a full article read.",
+        "summary_zh": "Every.to 的 Context Window 文章指出，OpenAI 和 Anthropic 的新模型带来了新的限制，摘要将其定位为帮助保留你已教会 AI 内容的指南。这只是基于标题和摘录的阅读线索，并非完整通读文章。"
+      },
+      "https://www.youtube.com/watch?v=UWYktifEeEc": {
+        "title_en": "Watch lead: Get dangerously good at AI Agents in 2027",
+        "title_zh": "观看线索：在 2027 年把 AI Agents 用到很强",
+        "summary_en": "Title-only watch lead from Greg Isenberg. No transcript was accessed, so this is only a signal that the video likely focuses on getting better at AI agents, not a reviewed summary.",
+        "summary_zh": "来自 Greg Isenberg 的仅标题观看线索。未获取转录内容，因此这里只能判断视频大概率围绕提升 AI agents 能力展开，并非已审看后的总结。"
+      },
+      "https://www.youtube.com/shorts/AoGPb2Ofdrw": {
+        "title_en": "Watch lead: Do you need to be technical to build an app?",
+        "title_zh": "观看线索：做应用一定要技术背景吗？",
+        "summary_en": "Title-only watch lead from Greg Isenberg. No transcript was accessed, so this is only a signal about the topic, not a reviewed explanation of the video.",
+        "summary_zh": "来自 Greg Isenberg 的仅标题观看线索。未获取转录内容，因此这里只能提示视频主题，并非已审看的视频解读。"
+      },
+      "https://www.youtube.com/shorts/FD9kC7JXLj4": {
+        "title_en": "Watch lead: Ask Claude to publish your project to GitHub",
+        "title_zh": "观看线索：让 Claude 帮你把项目发布到 GitHub",
+        "summary_en": "Title-only watch lead from Greg Isenberg. No transcript was accessed, so this is only a title-based prompt, not a reviewed account of the short.",
+        "summary_zh": "来自 Greg Isenberg 的仅标题观看线索。未获取转录内容，因此这里只能根据标题提示主题，并非对该 Shorts 的审看总结。"
+      },
+      "https://www.youtube.com/watch?v=79WJ0YNDY6E": {
+        "title_en": "Watch lead: Stop building Claude skills, run skill loops instead",
+        "title_zh": "观看线索：别再只学 Claude 技能，改用技能循环",
+        "summary_en": "Title-only watch lead from Nate Herk. No transcript was accessed, so this is only a title-based cue, not a reviewed summary of the video.",
+        "summary_zh": "来自 Nate Herk 的仅标题观看线索。未获取转录内容，因此这里只能依据标题给出主题 संकेत，并非已审看视频的总结。"
+      },
+      "https://www.youtube.com/shorts/iiG-SIcPJEA": {
+        "title_en": "Watch lead: Stripe's early support team",
+        "title_zh": "观看线索：Stripe 的早期支持团队",
+        "summary_en": "Title-only watch lead from a16z. No transcript was accessed, so this is only a title-based signal about the topic, not a reviewed video summary.",
+        "summary_zh": "来自 a16z 的仅标题观看线索。未获取转录内容，因此这里只能按标题提示主题，并非已审看视频的总结。"
+      },
+      "https://www.youtube.com/shorts/JGVexP-jaDY": {
+        "title_en": "Watch lead: Dylan Field's advice on what to build",
+        "title_zh": "观看线索：Dylan Field 关于做什么产品的建议",
+        "summary_en": "Title-only watch lead from a16z. No transcript was accessed, so this is only a title-based signal about the topic, not a reviewed video summary.",
+        "summary_zh": "来自 a16z 的仅标题观看线索。未获取转录内容，因此这里只能依据标题提示主题，并非已审看视频的总结。"
+      }
+    },
+    "spotlight_url": "https://openai.com/index/chatgpt-financial-services-updates",
+    "youtube_url": "https://www.youtube.com/watch?v=UWYktifEeEc",
+    "coverage_en": "Briefs use dated public feeds. Company claims are attributed; source links let readers verify the original material. X is not configured for this edition.",
+    "coverage_zh": "简报依据带日期的公开来源编写，公司说法注明出处，可通过原始链接核查。本期未配置 X 数据源。",
+    "covers": {
+      "spotlight": "covers/2026-12-24-spotlight.jpg",
+      "youtube": "covers/2026-12-24-youtube.jpg"
+    }
+  },
+  "text_model": "gpt-5.4-mini",
+  "published": "2026-12-24T05:25:39.306984+08:00"
+}

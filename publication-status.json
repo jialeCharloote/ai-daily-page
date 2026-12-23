@@ -1,7 +1,9 @@
 {
-  "day": "2026-12-23",
+  "day": "2026-12-24",
+  "display_day": "2026-12-23",
+  "display_timezone": "America/Los_Angeles",
   "mode": "edited",
-  "compiled_at": "2026-12-22T13:36:18.693054-08:00",
+  "compiled_at": "2026-12-23T13:25:39.303187-08:00",
   "item_count": 9,
   "sources": {
     "news": "partial",
@@ -13,26 +15,24 @@
     "spotlight": {
       "attempted": true,
       "status": "generated",
-      "style": "pixel-mosaic",
+      "style": "swiss-editorial-grid",
       "source_url": "https://openai.com/index/chatgpt-financial-services-updates",
       "theme": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
       "model": "gpt-image-2",
-      "file": "2026-12-23-spotlight.jpg",
-      "sha256": "d5e83c234c65f1c52c062c9b304e88704d372d2b441e9d2a60090a337dd1f1d6",
-      "generated_at": "2026-12-23T05:35:50.105837+08:00"
+      "file": "2026-12-24-spotlight.jpg",
+      "sha256": "de50d174990a2418545524627923d54c297c625780c1465fdf479d6e5317f6e2",
+      "generated_at": "2026-12-24T05:25:11.680182+08:00"
     },
     "youtube": {
       "attempted": true,
       "status": "generated",
-      "style": "ink-wash",
-      "source_url": "https://www.youtube.com/shorts/SPEqYSJbp8s",
-      "theme": "Want to use a GitHub repo but don't know how? just ask claude",
+      "style": "risograph",
+      "source_url": "https://www.youtube.com/watch?v=UWYktifEeEc",
+      "theme": "Get dangerously good at AI Agents in 2027",
       "model": "gpt-image-2",
-      "file": "2026-12-23-youtube.jpg",
-      "sha256": "0e7d58003e7023bc99d2a247ee8b653bd7682fcbe5ac70ee0a2e6eadc8976d40",
-      "generated_at": "2026-12-23T05:36:18.691035+08:00"
+      "file": "2026-12-24-youtube.jpg",
+      "sha256": "21368f4726c0fb3a03091b4500579fdec3b9f5abef5bcfb6ed569cb86c1577bf",
+      "generated_at": "2026-12-24T05:25:39.301652+08:00"
     }
-  },
-  "display_day": "2026-12-22",
-  "display_timezone": "America/Los_Angeles"
+  }
 }
