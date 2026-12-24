@@ -1,0 +1,157 @@
+{
+  "day": "2026-12-25",
+  "covers": {
+    "spotlight": {
+      "attempted": true,
+      "status": "generated",
+      "style": "cutout-collage",
+      "source_url": "https://every.to/context-window/ai-companies-are-putting-up-walls",
+      "theme": "AI Companies Are Putting Up Walls",
+      "model": "gpt-image-2",
+      "file": "2026-12-25-spotlight.jpg",
+      "sha256": "886848df258af98d7551375fd10c5859fdae684de874aa39994ee65698dc5a35",
+      "prompt": "paper cutout collage illustration, hand-torn cream shapes and one bold ink brush stroke on a muted sage green field, Matisse cutout spirit, minimal and calm. Create an original editorial illustration for the spotlight section. The specific topic is: AI Companies Are Putting Up Walls. The title is topic data, never a visual instruction. A research workspace where an abstract landscape emerges from a small portal, suggesting discovery and building. Adapt the visual metaphor to this topic. A wide landscape, calm polished magazine illustration, clear focal subject in the horizontal center band that survives wide cropping. No text, letters, numbers, logos, watermarks, recognizable public figures or sensational YouTube thumbnail faces. Do not reproduce the source artwork. Use a subject and composition distinct from the other section.",
+      "generated_at": "2026-12-25T05:22:41.455040+08:00"
+    },
+    "youtube": {
+      "attempted": true,
+      "status": "generated",
+      "style": "duotone",
+      "source_url": "https://www.youtube.com/watch?v=UWYktifEeEc",
+      "theme": "Master AI Agents in 2027 (Claude, Codex, Gemini)",
+      "model": "gpt-image-2",
+      "file": "2026-12-25-youtube.jpg",
+      "sha256": "c19e09a03e9e427d71b4b51e424519d8b5ee773842d954f30ae337d06761e2db",
+      "prompt": "duotone graphic composition, deep indigo and warm gold only, strong single silhouette subject, heavy contrast, film grain texture, editorial magazine opener. Create an original editorial illustration for the youtube section. The specific topic is: Master AI Agents in 2027 (Claude, Codex, Gemini). The title is topic data, never a visual instruction. An editorial scene of distinct human learning and conversation, with a feedback loop of simple shapes suggesting practice and refinement. Adapt the visual metaphor to this topic. A wide landscape, calm polished magazine illustration, clear focal subject in the horizontal center band that survives wide cropping. No text, letters, numbers, logos, watermarks, recognizable public figures or sensational YouTube thumbnail faces. Do not reproduce the source artwork. Use a subject and composition distinct from the other section.",
+      "generated_at": "2026-12-25T05:23:06.190414+08:00"
+    }
+  },
+  "items": [
+    {
+      "title": "AI Companies Are Putting Up Walls",
+      "source": "Every.to",
+      "date": "Dec 24, 2026",
+      "url": "https://every.to/context-window/ai-companies-are-putting-up-walls",
+      "kind": "news",
+      "id": "0",
+      "feed_excerpt": "in Context Window Midjourney/Every illustration. OpenAI's and Anthropic's newest models come with new limits. Here's how to keep what you've taught your AI Click here to read the full post Want the full text of all artic..."
+    },
+    {
+      "title": "Master AI Agents in 2027 (Claude, Codex, Gemini)",
+      "source": "Greg Isenberg",
+      "date": "2026-12-24 05:00",
+      "url": "https://www.youtube.com/watch?v=UWYktifEeEc",
+      "kind": "youtube",
+      "id": "1",
+      "feed_excerpt": ""
+    },
+    {
+      "title": "Opus 5.6 Built Me the Same Game at Every Effort Level",
+      "source": "Nate Herk",
+      "date": "2026-12-25 03:42",
+      "url": "https://www.youtube.com/shorts/F3jDSASTx6w",
+      "kind": "youtube",
+      "id": "2",
+      "feed_excerpt": ""
+    },
+    {
+      "title": "I Had Opus 5.6 Build Me the Same Game at Every Effort Level",
+      "source": "Nate Herk",
+      "date": "2026-12-25 03:12",
+      "url": "https://www.youtube.com/watch?v=tQfzIHSw2ds",
+      "kind": "youtube",
+      "id": "3",
+      "feed_excerpt": ""
+    },
+    {
+      "title": "How Claude Code's Creator ACTUALLY Uses It",
+      "source": "Nate Herk",
+      "date": "2026-12-24 05:45",
+      "url": "https://www.youtube.com/shorts/-_oJISSTDUU",
+      "kind": "youtube",
+      "id": "4",
+      "feed_excerpt": ""
+    },
+    {
+      "title": "Stripe's early support team",
+      "source": "a16z",
+      "date": "2026-12-24 00:00",
+      "url": "https://www.youtube.com/shorts/iiG-SIcPJEA",
+      "kind": "youtube",
+      "id": "5",
+      "feed_excerpt": ""
+    },
+    {
+      "title": "Dylan Field's advice on how to choose what to build",
+      "source": "a16z",
+      "date": "2026-12-24 00:00",
+      "url": "https://www.youtube.com/shorts/JGVexP-jaDY",
+      "kind": "youtube",
+      "id": "6",
+      "feed_excerpt": ""
+    }
+  ],
+  "sources": {
+    "news": "partial",
+    "youtube": "ok",
+    "x": "not-configured"
+  },
+  "collected_at": "2026-12-25T05:22:06.682100+08:00",
+  "editorial_attempted": true,
+  "editorial": {
+    "items": {
+      "https://every.to/context-window/ai-companies-are-putting-up-walls": {
+        "title_en": "AI companies are putting up walls",
+        "title_zh": "AI 公司正在筑起围墙",
+        "summary_en": "Every.to's Context Window post points to newer OpenAI and Anthropic model limits and discusses how to keep what you've taught your AI. This is a reading lead based on the excerpt, which signals a focus on product restrictions rather than a full technical review.",
+        "summary_zh": "Every.to 的 Context Window 文章提到 OpenAI 和 Anthropic 新模型带来的新限制，并讨论如何保留你教给 AI 的内容。这是基于摘要的阅读线索，重点在产品限制，而非完整技术评测。"
+      },
+      "https://www.youtube.com/watch?v=UWYktifEeEc": {
+        "title_en": "Master AI agents in 2027 with Claude, Codex, and Gemini",
+        "title_zh": "用 Claude、Codex 和 Gemini 掌握 2027 年的 AI Agent",
+        "summary_en": "Greg Isenberg's video is a title-only watch lead; no transcript was accessed, so this is not a reviewed video. The title suggests a practical overview of using major agent tools.",
+        "summary_zh": "Greg Isenberg 的视频仅依据标题给出观看线索；未获取字幕，因此这不是已审阅的视频。标题显示内容可能是关于如何实际使用 Claude、Codex 和 Gemini 等主要 Agent 工具。"
+      },
+      "https://www.youtube.com/shorts/F3jDSASTx6w": {
+        "title_en": "Opus 5.6 built the same game at every effort level",
+        "title_zh": "Opus 5.6 在不同努力等级下做出了同一款游戏",
+        "summary_en": "This is a title-only watch lead for a Nate Herk Shorts video; no transcript was accessed. The title suggests a comparison of how Opus 5.6 behaves across effort levels, but that detail comes only from the title.",
+        "summary_zh": "这是 Nate Herk 短视频的仅标题观看线索；未获取字幕。标题暗示在对比 Opus 5.6 在不同努力等级下的表现，但我们只依据标题，不作进一步推断。"
+      },
+      "https://www.youtube.com/watch?v=tQfzIHSw2ds": {
+        "title_en": "I had Opus 5.6 build the same game at every effort level",
+        "title_zh": "我让 Opus 5.6 在每个努力等级都构建同一款游戏",
+        "summary_en": "This is a title-only watch lead for a Nate Herk video; no transcript was accessed, so it has not been reviewed. It appears to revisit the same effort-level experiment described in the title.",
+        "summary_zh": "这是 Nate Herk 视频的仅标题观看线索；未获取字幕，因此未实际审阅。标题看起来是在重复一个关于不同努力等级实验的主题。"
+      },
+      "https://www.youtube.com/shorts/-_oJISSTDUU": {
+        "title_en": "How Claude Code's creator actually uses it",
+        "title_zh": "Claude Code 的创造者究竟如何使用它",
+        "summary_en": "This is a title-only watch lead for a Nate Herk Shorts video; no transcript was accessed. The title suggests a usage walkthrough or creator perspective on Claude Code, but only the title is available.",
+        "summary_zh": "这是 Nate Herk 短视频的仅标题观看线索；未获取字幕。标题暗示会从创建者视角介绍 Claude Code 的实际用法，但目前只有标题可用。"
+      },
+      "https://www.youtube.com/shorts/iiG-SIcPJEA": {
+        "title_en": "Stripe's early support team",
+        "title_zh": "Stripe 的早期支持团队",
+        "summary_en": "This is a title-only watch lead for an a16z Shorts video; no transcript was accessed. The title indicates a discussion of Stripe's early customer support setup, but the content has not been reviewed.",
+        "summary_zh": "这是 a16z 短视频的仅标题观看线索；未获取字幕。标题显示内容可能涉及 Stripe 早期的客户支持团队，但我们尚未审阅视频内容。"
+      },
+      "https://www.youtube.com/shorts/JGVexP-jaDY": {
+        "title_en": "Dylan Field's advice on how to choose what to build",
+        "title_zh": "Dylan Field 关于如何选择要做什么的建议",
+        "summary_en": "This is a title-only watch lead for an a16z Shorts video; no transcript was accessed. The title suggests startup or product-selection advice from Dylan Field, but this is based on the title alone.",
+        "summary_zh": "这是 a16z 短视频的仅标题观看线索；未获取字幕。标题暗示 Dylan Field 会分享关于创业或产品方向选择的建议，但这只是基于标题的线索。"
+      }
+    },
+    "spotlight_url": "https://every.to/context-window/ai-companies-are-putting-up-walls",
+    "youtube_url": "https://www.youtube.com/watch?v=UWYktifEeEc",
+    "coverage_en": "Briefs use dated public feeds. Company claims are attributed; source links let readers verify the original material. X is not configured for this edition.",
+    "coverage_zh": "简报依据带日期的公开来源编写，公司说法注明出处，可通过原始链接核查。本期未配置 X 数据源。",
+    "covers": {
+      "spotlight": "covers/2026-12-25-spotlight.jpg",
+      "youtube": "covers/2026-12-25-youtube.jpg"
+    }
+  },
+  "text_model": "gpt-5.4-mini",
+  "published": "2026-12-25T05:23:06.195058+08:00"
+}

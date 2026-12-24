@@ -1,10 +1,10 @@
 {
-  "day": "2026-12-24",
-  "display_day": "2026-12-23",
+  "day": "2026-12-25",
+  "display_day": "2026-12-24",
   "display_timezone": "America/Los_Angeles",
   "mode": "edited",
-  "compiled_at": "2026-12-23T13:25:39.303187-08:00",
-  "item_count": 9,
+  "compiled_at": "2026-12-24T13:23:06.191671-08:00",
+  "item_count": 7,
   "sources": {
     "news": "partial",
     "youtube": "ok",
@@ -15,24 +15,24 @@
     "spotlight": {
       "attempted": true,
       "status": "generated",
-      "style": "swiss-editorial-grid",
-      "source_url": "https://openai.com/index/chatgpt-financial-services-updates",
-      "theme": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "style": "cutout-collage",
+      "source_url": "https://every.to/context-window/ai-companies-are-putting-up-walls",
+      "theme": "AI Companies Are Putting Up Walls",
       "model": "gpt-image-2",
-      "file": "2026-12-24-spotlight.jpg",
-      "sha256": "de50d174990a2418545524627923d54c297c625780c1465fdf479d6e5317f6e2",
-      "generated_at": "2026-12-24T05:25:11.680182+08:00"
+      "file": "2026-12-25-spotlight.jpg",
+      "sha256": "886848df258af98d7551375fd10c5859fdae684de874aa39994ee65698dc5a35",
+      "generated_at": "2026-12-25T05:22:41.455040+08:00"
     },
     "youtube": {
       "attempted": true,
       "status": "generated",
-      "style": "risograph",
+      "style": "duotone",
       "source_url": "https://www.youtube.com/watch?v=UWYktifEeEc",
-      "theme": "Get dangerously good at AI Agents in 2027",
+      "theme": "Master AI Agents in 2027 (Claude, Codex, Gemini)",
       "model": "gpt-image-2",
-      "file": "2026-12-24-youtube.jpg",
-      "sha256": "21368f4726c0fb3a03091b4500579fdec3b9f5abef5bcfb6ed569cb86c1577bf",
-      "generated_at": "2026-12-24T05:25:39.301652+08:00"
+      "file": "2026-12-25-youtube.jpg",
+      "sha256": "c19e09a03e9e427d71b4b51e424519d8b5ee773842d954f30ae337d06761e2db",
+      "generated_at": "2026-12-25T05:23:06.190414+08:00"
     }
   }
 }

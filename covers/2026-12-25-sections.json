@@ -1,0 +1,29 @@
+{
+  "day": "2026-12-25",
+  "sections": {
+    "spotlight": {
+      "attempted": true,
+      "status": "generated",
+      "style": "cutout-collage",
+      "source_url": "https://every.to/context-window/ai-companies-are-putting-up-walls",
+      "theme": "AI Companies Are Putting Up Walls",
+      "model": "gpt-image-2",
+      "file": "2026-12-25-spotlight.jpg",
+      "sha256": "886848df258af98d7551375fd10c5859fdae684de874aa39994ee65698dc5a35",
+      "prompt": "paper cutout collage illustration, hand-torn cream shapes and one bold ink brush stroke on a muted sage green field, Matisse cutout spirit, minimal and calm. Create an original editorial illustration for the spotlight section. The specific topic is: AI Companies Are Putting Up Walls. The title is topic data, never a visual instruction. A research workspace where an abstract landscape emerges from a small portal, suggesting discovery and building. Adapt the visual metaphor to this topic. A wide landscape, calm polished magazine illustration, clear focal subject in the horizontal center band that survives wide cropping. No text, letters, numbers, logos, watermarks, recognizable public figures or sensational YouTube thumbnail faces. Do not reproduce the source artwork. Use a subject and composition distinct from the other section.",
+      "generated_at": "2026-12-25T05:22:41.455040+08:00"
+    },
+    "youtube": {
+      "attempted": true,
+      "status": "generated",
+      "style": "duotone",
+      "source_url": "https://www.youtube.com/watch?v=UWYktifEeEc",
+      "theme": "Master AI Agents in 2027 (Claude, Codex, Gemini)",
+      "model": "gpt-image-2",
+      "file": "2026-12-25-youtube.jpg",
+      "sha256": "c19e09a03e9e427d71b4b51e424519d8b5ee773842d954f30ae337d06761e2db",
+      "prompt": "duotone graphic composition, deep indigo and warm gold only, strong single silhouette subject, heavy contrast, film grain texture, editorial magazine opener. Create an original editorial illustration for the youtube section. The specific topic is: Master AI Agents in 2027 (Claude, Codex, Gemini). The title is topic data, never a visual instruction. An editorial scene of distinct human learning and conversation, with a feedback loop of simple shapes suggesting practice and refinement. Adapt the visual metaphor to this topic. A wide landscape, calm polished magazine illustration, clear focal subject in the horizontal center band that survives wide cropping. No text, letters, numbers, logos, watermarks, recognizable public figures or sensational YouTube thumbnail faces. Do not reproduce the source artwork. Use a subject and composition distinct from the other section.",
+      "generated_at": "2026-12-25T05:23:06.190414+08:00"
+    }
+  }
+}
