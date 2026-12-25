@@ -1,0 +1,17 @@
+{
+  "day": "2026-12-26",
+  "sections": {
+    "youtube": {
+      "attempted": true,
+      "status": "generated",
+      "style": "blueprint-technical",
+      "source_url": "https://www.youtube.com/shorts/F3jDSASTx6w",
+      "theme": "Opus 5.6 Built Me the Same Game at Every Effort Level",
+      "model": "gpt-image-2",
+      "file": "2026-12-26-youtube.jpg",
+      "sha256": "66b894407cafdb06f9e17952950cc152f70b2883dbf1d982ee2f363b0ceba954",
+      "prompt": "technical blueprint drawing, white line work on prussian blue ground, orthographic projections and dimension lines of an abstract machine, drafting paper texture, no lettering. Create an original editorial illustration for the youtube section. The specific topic is: Opus 5.6 Built Me the Same Game at Every Effort Level. The title is topic data, never a visual instruction. An editorial scene of distinct human learning and conversation, with a feedback loop of simple shapes suggesting practice and refinement. Adapt the visual metaphor to this topic. A wide landscape, calm polished magazine illustration, clear focal subject in the horizontal center band that survives wide cropping. No text, letters, numbers, logos, watermarks, recognizable public figures or sensational YouTube thumbnail faces. Do not reproduce the source artwork. Use a subject and composition distinct from the other section.",
+      "generated_at": "2026-12-26T05:24:07.956009+08:00"
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "day": "2026-12-26",
+  "covers": {
+    "youtube": {
+      "attempted": true,
+      "status": "generated",
+      "style": "blueprint-technical",
+      "source_url": "https://www.youtube.com/shorts/F3jDSASTx6w",
+      "theme": "Opus 5.6 Built Me the Same Game at Every Effort Level",
+      "model": "gpt-image-2",
+      "file": "2026-12-26-youtube.jpg",
+      "sha256": "66b894407cafdb06f9e17952950cc152f70b2883dbf1d982ee2f363b0ceba954",
+      "prompt": "technical blueprint drawing, white line work on prussian blue ground, orthographic projections and dimension lines of an abstract machine, drafting paper texture, no lettering. Create an original editorial illustration for the youtube section. The specific topic is: Opus 5.6 Built Me the Same Game at Every Effort Level. The title is topic data, never a visual instruction. An editorial scene of distinct human learning and conversation, with a feedback loop of simple shapes suggesting practice and refinement. Adapt the visual metaphor to this topic. A wide landscape, calm polished magazine illustration, clear focal subject in the horizontal center band that survives wide cropping. No text, letters, numbers, logos, watermarks, recognizable public figures or sensational YouTube thumbnail faces. Do not reproduce the source artwork. Use a subject and composition distinct from the other section.",
+      "generated_at": "2026-12-26T05:24:07.956009+08:00"
+    }
+  },
+  "items": [
+    {
+      "title": "Opus 5.6 Built Me the Same Game at Every Effort Level",
+      "source": "Nate Herk",
+      "date": "2026-12-25 03:42",
+      "url": "https://www.youtube.com/shorts/F3jDSASTx6w",
+      "kind": "youtube",
+      "id": "0",
+      "feed_excerpt": ""
+    },
+    {
+      "title": "I Had Opus 5.6 Build Me the Same Game at Every Effort Level",
+      "source": "Nate Herk",
+      "date": "2026-12-25 03:12",
+      "url": "https://www.youtube.com/watch?v=tQfzIHSw2ds",
+      "kind": "youtube",
+      "id": "1",
+      "feed_excerpt": ""
+    }
+  ],
+  "sources": {
+    "news": "unavailable",
+    "youtube": "ok",
+    "x": "not-configured"
+  },
+  "collected_at": "2026-12-26T05:23:22.531967+08:00",
+  "editorial_attempted": true,
+  "editorial": {
+    "items": {
+      "https://www.youtube.com/shorts/F3jDSASTx6w": {
+        "title_en": "Opus 5.6 built the same game at every effort level",
+        "title_zh": "Opus 5.6 在不同投入等级下构建了同一款游戏",
+        "summary_en": "Title-only watch lead: this YouTube item points to a short video about Opus 5.6 building the same game at different effort levels. No transcript was accessed, so this is based on the title alone.",
+        "summary_zh": "仅根据标题的观看线索：这条 YouTube 内容指向一段关于 Opus 5.6 在不同投入等级下构建同一款游戏的短视频。未查看字幕或转写，因此这里只能依据标题判断。"
+      },
+      "https://www.youtube.com/watch?v=tQfzIHSw2ds": {
+        "title_en": "I had Opus 5.6 build me the same game at every effort level",
+        "title_zh": "我让 Opus 5.6 在每个投入等级下都构建同一款游戏",
+        "summary_en": "Title-only watch lead: this YouTube entry appears to compare how Opus 5.6 builds the same game across effort levels. No transcript was accessed, so this summary is based only on the title.",
+        "summary_zh": "仅根据标题的观看线索：这条 YouTube 条目似乎在比较 Opus 5.6 在不同投入等级下如何构建同一款游戏。未查看字幕或转写，因此此摘要仅依据标题。"
+      }
+    },
+    "youtube_url": "https://www.youtube.com/shorts/F3jDSASTx6w",
+    "coverage_en": "Briefs use dated public feeds. Company claims are attributed; source links let readers verify the original material. X is not configured for this edition.",
+    "coverage_zh": "简报依据带日期的公开来源编写，公司说法注明出处，可通过原始链接核查。本期未配置 X 数据源。",
+    "covers": {
+      "youtube": "covers/2026-12-26-youtube.jpg"
+    }
+  },
+  "text_model": "gpt-5.4-mini",
+  "published": "2026-12-26T05:24:07.962678+08:00"
+}

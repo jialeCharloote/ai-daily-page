@@ -1,38 +1,27 @@
 {
-  "day": "2026-12-25",
-  "display_day": "2026-12-24",
+  "day": "2026-12-26",
+  "display_day": "2026-12-25",
   "display_timezone": "America/Los_Angeles",
   "mode": "edited",
-  "compiled_at": "2026-12-24T13:23:06.191671-08:00",
-  "item_count": 7,
+  "compiled_at": "2026-12-25T13:24:07.958006-08:00",
+  "item_count": 2,
   "sources": {
-    "news": "partial",
+    "news": "unavailable",
     "youtube": "ok",
     "x": "not-configured"
   },
   "publisher": "github-actions",
   "covers": {
-    "spotlight": {
-      "attempted": true,
-      "status": "generated",
-      "style": "cutout-collage",
-      "source_url": "https://every.to/context-window/ai-companies-are-putting-up-walls",
-      "theme": "AI Companies Are Putting Up Walls",
-      "model": "gpt-image-2",
-      "file": "2026-12-25-spotlight.jpg",
-      "sha256": "886848df258af98d7551375fd10c5859fdae684de874aa39994ee65698dc5a35",
-      "generated_at": "2026-12-25T05:22:41.455040+08:00"
-    },
     "youtube": {
       "attempted": true,
       "status": "generated",
-      "style": "duotone",
-      "source_url": "https://www.youtube.com/watch?v=UWYktifEeEc",
-      "theme": "Master AI Agents in 2027 (Claude, Codex, Gemini)",
+      "style": "blueprint-technical",
+      "source_url": "https://www.youtube.com/shorts/F3jDSASTx6w",
+      "theme": "Opus 5.6 Built Me the Same Game at Every Effort Level",
       "model": "gpt-image-2",
-      "file": "2026-12-25-youtube.jpg",
-      "sha256": "c19e09a03e9e427d71b4b51e424519d8b5ee773842d954f30ae337d06761e2db",
-      "generated_at": "2026-12-25T05:23:06.190414+08:00"
+      "file": "2026-12-26-youtube.jpg",
+      "sha256": "66b894407cafdb06f9e17952950cc152f70b2883dbf1d982ee2f363b0ceba954",
+      "generated_at": "2026-12-26T05:24:07.956009+08:00"
     }
   }
 }
