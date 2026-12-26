@@ -1,0 +1,17 @@
+{
+  "day": "2026-12-27",
+  "sections": {
+    "youtube": {
+      "attempted": true,
+      "status": "generated",
+      "style": "line-art-editorial",
+      "source_url": "https://www.youtube.com/watch?v=WAgDpy3XecM",
+      "theme": "Claude Engineering Lead Explains: How the Top 1% Use Claude",
+      "model": "gpt-image-2",
+      "file": "2026-12-27-youtube.jpg",
+      "sha256": "83d8219877c5aa89dcbbc503174599377e3f12132bfaea052b5476cbea74dbce",
+      "prompt": "single-weight continuous line illustration, black ink line on warm paper white, one spot color fill in mustard, New Yorker editorial illustration spirit, witty and sparse. Create an original editorial illustration for the youtube section. The specific topic is: Claude Engineering Lead Explains: How the Top 1% Use Claude. The title is topic data, never a visual instruction. An editorial scene of distinct human learning and conversation, with a feedback loop of simple shapes suggesting practice and refinement. Adapt the visual metaphor to this topic. A wide landscape, calm polished magazine illustration, clear focal subject in the horizontal center band that survives wide cropping. No text, letters, numbers, logos, watermarks, recognizable public figures or sensational YouTube thumbnail faces. Do not reproduce the source artwork. Use a subject and composition distinct from the other section.",
+      "generated_at": "2026-12-27T04:13:17.743290+08:00"
+    }
+  }
+}

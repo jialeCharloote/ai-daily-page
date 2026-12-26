@@ -1,10 +1,10 @@
 {
-  "day": "2026-12-26",
-  "display_day": "2026-12-25",
+  "day": "2026-12-27",
+  "display_day": "2026-12-26",
   "display_timezone": "America/Los_Angeles",
   "mode": "edited",
-  "compiled_at": "2026-12-25T13:24:07.958006-08:00",
-  "item_count": 2,
+  "compiled_at": "2026-12-26T12:13:17.745032-08:00",
+  "item_count": 3,
   "sources": {
     "news": "unavailable",
     "youtube": "ok",
@@ -15,13 +15,13 @@
     "youtube": {
       "attempted": true,
       "status": "generated",
-      "style": "blueprint-technical",
-      "source_url": "https://www.youtube.com/shorts/F3jDSASTx6w",
-      "theme": "Opus 5.6 Built Me the Same Game at Every Effort Level",
+      "style": "line-art-editorial",
+      "source_url": "https://www.youtube.com/watch?v=WAgDpy3XecM",
+      "theme": "Claude Engineering Lead Explains: How the Top 1% Use Claude",
       "model": "gpt-image-2",
-      "file": "2026-12-26-youtube.jpg",
-      "sha256": "66b894407cafdb06f9e17952950cc152f70b2883dbf1d982ee2f363b0ceba954",
-      "generated_at": "2026-12-26T05:24:07.956009+08:00"
+      "file": "2026-12-27-youtube.jpg",
+      "sha256": "83d8219877c5aa89dcbbc503174599377e3f12132bfaea052b5476cbea74dbce",
+      "generated_at": "2026-12-27T04:13:17.743290+08:00"
     }
   }
 }
