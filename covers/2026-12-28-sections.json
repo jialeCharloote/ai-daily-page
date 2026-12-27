@@ -1,0 +1,29 @@
+{
+  "day": "2026-12-28",
+  "sections": {
+    "spotlight": {
+      "attempted": true,
+      "status": "generated",
+      "style": "halftone-print",
+      "source_url": "https://every.to/context-window/claude-wrote-most-of-an-irs-app",
+      "theme": "Claude Wrote Most of an IRS App",
+      "model": "gpt-image-2",
+      "file": "2026-12-28-spotlight.jpg",
+      "sha256": "f8542e9d8f43db0179738d277902cdc9afc0fc33e28d51a8627dd89ee12954d0",
+      "prompt": "vintage halftone print illustration, visible dot screens in cyan and black over newsprint tone, mid-century newspaper graphic feel, bold simple central figure. Create an original editorial illustration for the spotlight section. The specific topic is: Claude Wrote Most of an IRS App. The title is topic data, never a visual instruction. A research workspace where an abstract landscape emerges from a small portal, suggesting discovery and building. Adapt the visual metaphor to this topic. A wide landscape, calm polished magazine illustration, clear focal subject in the horizontal center band that survives wide cropping. No text, letters, numbers, logos, watermarks, recognizable public figures or sensational YouTube thumbnail faces. Do not reproduce the source artwork. Use a subject and composition distinct from the other section.",
+      "generated_at": "2026-12-28T04:48:42.563038+08:00"
+    },
+    "youtube": {
+      "attempted": true,
+      "status": "generated",
+      "style": "isometric-minimal",
+      "source_url": "https://www.youtube.com/watch?v=Y3W1Es5xiMo",
+      "theme": "Claude 3D Builds Will Create 1,000 Millionaires",
+      "model": "gpt-image-2",
+      "file": "2026-12-28-youtube.jpg",
+      "sha256": "be6d338d107d238e816afd10e5c2230d667bb9ab617d62ac157107949e1058ee",
+      "prompt": "minimal isometric illustration, small floating diorama, soft matte colors on plain light ground, tiny clean geometry, lots of empty space, calm techy mood. Create an original editorial illustration for the youtube section. The specific topic is: Claude 3D Builds Will Create 1,000 Millionaires. The title is topic data, never a visual instruction. An editorial scene of distinct human learning and conversation, with a feedback loop of simple shapes suggesting practice and refinement. Adapt the visual metaphor to this topic. A wide landscape, calm polished magazine illustration, clear focal subject in the horizontal center band that survives wide cropping. No text, letters, numbers, logos, watermarks, recognizable public figures or sensational YouTube thumbnail faces. Do not reproduce the source artwork. Use a subject and composition distinct from the other section.",
+      "generated_at": "2026-12-28T04:49:06.290686+08:00"
+    }
+  }
+}

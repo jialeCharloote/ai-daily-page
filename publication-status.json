@@ -1,27 +1,38 @@
 {
-  "day": "2026-12-27",
-  "display_day": "2026-12-26",
+  "day": "2026-12-28",
+  "display_day": "2026-12-27",
   "display_timezone": "America/Los_Angeles",
   "mode": "edited",
-  "compiled_at": "2026-12-26T12:13:17.745032-08:00",
-  "item_count": 3,
+  "compiled_at": "2026-12-27T12:49:06.291945-08:00",
+  "item_count": 4,
   "sources": {
-    "news": "unavailable",
+    "news": "partial",
     "youtube": "ok",
     "x": "not-configured"
   },
   "publisher": "github-actions",
   "covers": {
+    "spotlight": {
+      "attempted": true,
+      "status": "generated",
+      "style": "halftone-print",
+      "source_url": "https://every.to/context-window/claude-wrote-most-of-an-irs-app",
+      "theme": "Claude Wrote Most of an IRS App",
+      "model": "gpt-image-2",
+      "file": "2026-12-28-spotlight.jpg",
+      "sha256": "f8542e9d8f43db0179738d277902cdc9afc0fc33e28d51a8627dd89ee12954d0",
+      "generated_at": "2026-12-28T04:48:42.563038+08:00"
+    },
     "youtube": {
       "attempted": true,
       "status": "generated",
-      "style": "line-art-editorial",
-      "source_url": "https://www.youtube.com/watch?v=WAgDpy3XecM",
-      "theme": "Claude Engineering Lead Explains: How the Top 1% Use Claude",
+      "style": "isometric-minimal",
+      "source_url": "https://www.youtube.com/watch?v=Y3W1Es5xiMo",
+      "theme": "Claude 3D Builds Will Create 1,000 Millionaires",
       "model": "gpt-image-2",
-      "file": "2026-12-27-youtube.jpg",
-      "sha256": "83d8219877c5aa89dcbbc503174599377e3f12132bfaea052b5476cbea74dbce",
-      "generated_at": "2026-12-27T04:13:17.743290+08:00"
+      "file": "2026-12-28-youtube.jpg",
+      "sha256": "be6d338d107d238e816afd10e5c2230d667bb9ab617d62ac157107949e1058ee",
+      "generated_at": "2026-12-28T04:49:06.290686+08:00"
     }
   }
 }
