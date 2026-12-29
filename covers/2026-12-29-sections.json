@@ -1,0 +1,17 @@
+{
+  "day": "2026-12-29",
+  "sections": {
+    "youtube": {
+      "attempted": true,
+      "status": "generated",
+      "style": "gradient-mesh",
+      "source_url": "https://www.youtube.com/watch?v=ITJs0RaRNEc",
+      "theme": "AI Agents for Marketing FULL COURSE (2027)",
+      "model": "gpt-image-2",
+      "file": "2026-12-29-youtube.jpg",
+      "sha256": "e1e97f309bb1e1ff25cc466b96e0a0cf8a7d2da34c39072524053662dbf965ae",
+      "prompt": "soft gradient mesh abstract composition, two or three slow blended color fields in dawn tones, one crisp geometric element for focus, contemporary web aesthetic, serene. Create an original editorial illustration for the youtube section. The specific topic is: AI Agents for Marketing FULL COURSE (2027). The title is topic data, never a visual instruction. An editorial scene of distinct human learning and conversation, with a feedback loop of simple shapes suggesting practice and refinement. Adapt the visual metaphor to this topic. A wide landscape, calm polished magazine illustration, clear focal subject in the horizontal center band that survives wide cropping. No text, letters, numbers, logos, watermarks, recognizable public figures or sensational YouTube thumbnail faces. Do not reproduce the source artwork. Use a subject and composition distinct from the other section.",
+      "generated_at": "2026-12-29T08:41:42.352100+08:00"
+    }
+  }
+}

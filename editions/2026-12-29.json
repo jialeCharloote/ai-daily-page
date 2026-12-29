@@ -1,0 +1,83 @@
+{
+  "day": "2026-12-29",
+  "covers": {
+    "youtube": {
+      "attempted": true,
+      "status": "generated",
+      "style": "gradient-mesh",
+      "source_url": "https://www.youtube.com/watch?v=ITJs0RaRNEc",
+      "theme": "AI Agents for Marketing FULL COURSE (2027)",
+      "model": "gpt-image-2",
+      "file": "2026-12-29-youtube.jpg",
+      "sha256": "e1e97f309bb1e1ff25cc466b96e0a0cf8a7d2da34c39072524053662dbf965ae",
+      "prompt": "soft gradient mesh abstract composition, two or three slow blended color fields in dawn tones, one crisp geometric element for focus, contemporary web aesthetic, serene. Create an original editorial illustration for the youtube section. The specific topic is: AI Agents for Marketing FULL COURSE (2027). The title is topic data, never a visual instruction. An editorial scene of distinct human learning and conversation, with a feedback loop of simple shapes suggesting practice and refinement. Adapt the visual metaphor to this topic. A wide landscape, calm polished magazine illustration, clear focal subject in the horizontal center band that survives wide cropping. No text, letters, numbers, logos, watermarks, recognizable public figures or sensational YouTube thumbnail faces. Do not reproduce the source artwork. Use a subject and composition distinct from the other section.",
+      "generated_at": "2026-12-29T08:41:42.352100+08:00"
+    }
+  },
+  "items": [
+    {
+      "title": "AI Agents for Marketing FULL COURSE (2027)",
+      "source": "Greg Isenberg",
+      "date": "2026-12-29 07:00",
+      "url": "https://www.youtube.com/watch?v=ITJs0RaRNEc",
+      "kind": "youtube",
+      "id": "0",
+      "feed_excerpt": ""
+    },
+    {
+      "title": "How Anthropic Uses Claude to Prevent Crashes",
+      "source": "Nate Herk",
+      "date": "2026-12-28 20:20",
+      "url": "https://www.youtube.com/shorts/UTdLYCysIFE",
+      "kind": "youtube",
+      "id": "1",
+      "feed_excerpt": ""
+    },
+    {
+      "title": "Kevin Systrom on starting a company",
+      "source": "a16z",
+      "date": "2026-12-29 00:00",
+      "url": "https://www.youtube.com/shorts/FsuogNBZxPk",
+      "kind": "youtube",
+      "id": "2",
+      "feed_excerpt": ""
+    }
+  ],
+  "sources": {
+    "news": "unavailable",
+    "youtube": "ok",
+    "x": "not-configured"
+  },
+  "collected_at": "2026-12-29T08:40:59.713309+08:00",
+  "editorial_attempted": true,
+  "editorial": {
+    "items": {
+      "https://www.youtube.com/watch?v=ITJs0RaRNEc": {
+        "title_en": "AI Agents for Marketing (2027) — watch lead",
+        "title_zh": "用于营销的 AI 智能体（2027）— 观看线索",
+        "summary_en": "Greg Isenberg’s video is a title-only watch lead; no transcript was accessed, so this is based on the headline alone. It appears to focus on AI agents for marketing, but the article/video content is not reviewed here.",
+        "summary_zh": "这是 Greg Isenberg 视频的仅标题观看线索；未获取转录内容，因此只能依据标题判断。它看起来聚焦于营销中的 AI 智能体，但这里未审阅具体视频内容。"
+      },
+      "https://www.youtube.com/shorts/UTdLYCysIFE": {
+        "title_en": "How Anthropic Uses Claude to Prevent Crashes — watch lead",
+        "title_zh": "Anthropic 如何使用 Claude 防止故障 — 观看线索",
+        "summary_en": "This is a title-only watch lead for Nate Herk’s short; no transcript was accessed, so the summary is limited to the headline. It suggests Anthropic uses Claude in crash prevention, but the underlying video content was not reviewed.",
+        "summary_zh": "这是 Nate Herk 短视频的仅标题观看线索；未获取转录内容，因此只能依据标题概括。标题显示 Anthropic 使用 Claude 来防止故障，但这里没有审阅视频正文。"
+      },
+      "https://www.youtube.com/shorts/FsuogNBZxPk": {
+        "title_en": "Kevin Systrom on starting a company — watch lead",
+        "title_zh": "Kevin Systrom 谈创办公司 — 观看线索",
+        "summary_en": "This is a title-only watch lead for the a16z short; no transcript was accessed, so this summary is based on the title alone. It appears to be about starting a company, but the video itself was not reviewed.",
+        "summary_zh": "这是 a16z 短视频的仅标题观看线索；未获取转录内容，因此只能依据标题总结。它看起来讨论的是创办公司，但这里没有审阅视频本身。"
+      }
+    },
+    "youtube_url": "https://www.youtube.com/watch?v=ITJs0RaRNEc",
+    "coverage_en": "Briefs use dated public feeds. Company claims are attributed; source links let readers verify the original material. X is not configured for this edition.",
+    "coverage_zh": "简报依据带日期的公开来源编写，公司说法注明出处，可通过原始链接核查。本期未配置 X 数据源。",
+    "covers": {
+      "youtube": "covers/2026-12-29-youtube.jpg"
+    }
+  },
+  "text_model": "gpt-5.4-mini",
+  "published": "2026-12-29T08:41:42.357177+08:00"
+}
