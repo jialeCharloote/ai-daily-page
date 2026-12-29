@@ -1,0 +1,17 @@
+{
+  "day": "2026-12-30",
+  "sections": {
+    "youtube": {
+      "attempted": true,
+      "status": "generated",
+      "style": "memphis-restrained",
+      "source_url": "https://www.youtube.com/shorts/WT8ZdDHtS_8",
+      "theme": "Start this agency in 2027",
+      "model": "gpt-image-2",
+      "file": "2026-12-30-youtube.jpg",
+      "sha256": "9424b0c9b1ff1184bdefc3166160fe6dfb2b7eab08d54700af172142ac2ed945",
+      "prompt": "restrained Memphis design composition, a few playful geometric shapes with pattern fills, squiggle and grid accents, off-white ground, limited palette of coral teal and black, airy not busy. Create an original editorial illustration for the youtube section. The specific topic is: Start this agency in 2027. The title is topic data, never a visual instruction. An editorial scene of distinct human learning and conversation, with a feedback loop of simple shapes suggesting practice and refinement. Adapt the visual metaphor to this topic. A wide landscape, calm polished magazine illustration, clear focal subject in the horizontal center band that survives wide cropping. No text, letters, numbers, logos, watermarks, recognizable public figures or sensational YouTube thumbnail faces. Do not reproduce the source artwork. Use a subject and composition distinct from the other section.",
+      "generated_at": "2026-12-30T06:17:40.957931+08:00"
+    }
+  }
+}

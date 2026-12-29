@@ -1,10 +1,10 @@
 {
-  "day": "2026-12-29",
-  "display_day": "2026-12-28",
+  "day": "2026-12-30",
+  "display_day": "2026-12-29",
   "display_timezone": "America/Los_Angeles",
   "mode": "edited",
-  "compiled_at": "2026-12-28T16:41:42.353569-08:00",
-  "item_count": 3,
+  "compiled_at": "2026-12-29T14:17:40.959590-08:00",
+  "item_count": 6,
   "sources": {
     "news": "unavailable",
     "youtube": "ok",
@@ -15,13 +15,13 @@
     "youtube": {
       "attempted": true,
       "status": "generated",
-      "style": "gradient-mesh",
-      "source_url": "https://www.youtube.com/watch?v=ITJs0RaRNEc",
-      "theme": "AI Agents for Marketing FULL COURSE (2027)",
+      "style": "memphis-restrained",
+      "source_url": "https://www.youtube.com/shorts/WT8ZdDHtS_8",
+      "theme": "Start this agency in 2027",
       "model": "gpt-image-2",
-      "file": "2026-12-29-youtube.jpg",
-      "sha256": "e1e97f309bb1e1ff25cc466b96e0a0cf8a7d2da34c39072524053662dbf965ae",
-      "generated_at": "2026-12-29T08:41:42.352100+08:00"
+      "file": "2026-12-30-youtube.jpg",
+      "sha256": "9424b0c9b1ff1184bdefc3166160fe6dfb2b7eab08d54700af172142ac2ed945",
+      "generated_at": "2026-12-30T06:17:40.957931+08:00"
     }
   }
 }
