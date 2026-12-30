@@ -1,0 +1,113 @@
+{
+  "day": "2026-12-31",
+  "covers": {
+    "youtube": {
+      "attempted": true,
+      "status": "generated",
+      "style": "pixel-mosaic",
+      "source_url": "https://www.youtube.com/watch?v=HXrD7kddf9A",
+      "theme": "The 4 Best AI Startup Ideas to Make $2,740/day in 2027",
+      "model": "gpt-image-2",
+      "file": "2026-12-31-youtube.jpg",
+      "sha256": "8d285c032f3cdc3981d178170173f228ab7359ce598fa2522f93813d76673bb8",
+      "prompt": "coarse pixel mosaic illustration, large visible square pixels forming one bold simple subject, limited retro palette on dark ground, early computer graphics dignity. Create an original editorial illustration for the youtube section. The specific topic is: The 4 Best AI Startup Ideas to Make $2,740/day in 2027. The title is topic data, never a visual instruction. An editorial scene of distinct human learning and conversation, with a feedback loop of simple shapes suggesting practice and refinement. Adapt the visual metaphor to this topic. A wide landscape, calm polished magazine illustration, clear focal subject in the horizontal center band that survives wide cropping. No text, letters, numbers, logos, watermarks, recognizable public figures or sensational YouTube thumbnail faces. Do not reproduce the source artwork. Use a subject and composition distinct from the other section.",
+      "generated_at": "2026-12-31T07:46:09.974895+08:00"
+    }
+  },
+  "items": [
+    {
+      "title": "The 4 Best AI Startup Ideas to Make $2,740/day in 2027",
+      "source": "Greg Isenberg",
+      "date": "2026-12-31 07:00",
+      "url": "https://www.youtube.com/watch?v=HXrD7kddf9A",
+      "kind": "youtube",
+      "id": "0",
+      "feed_excerpt": ""
+    },
+    {
+      "title": "Best thing we've done is adding our agent to slack",
+      "source": "Greg Isenberg",
+      "date": "2026-12-30 11:00",
+      "url": "https://www.youtube.com/shorts/EuJ8WNFwaXE",
+      "kind": "youtube",
+      "id": "1",
+      "feed_excerpt": ""
+    },
+    {
+      "title": "My AI Agent runs my Google Search Ads",
+      "source": "Greg Isenberg",
+      "date": "2026-12-30 10:00",
+      "url": "https://www.youtube.com/shorts/eX_L63VC_-M",
+      "kind": "youtube",
+      "id": "2",
+      "feed_excerpt": ""
+    },
+    {
+      "title": "Stop Settling for Annoying Problems That AI Can Fix",
+      "source": "Nate Herk",
+      "date": "2026-12-31 04:49",
+      "url": "https://www.youtube.com/shorts/xvAwwZyyz0A",
+      "kind": "youtube",
+      "id": "3",
+      "feed_excerpt": ""
+    },
+    {
+      "title": "These 5 Claude Skills Are the New SEO",
+      "source": "Nate Herk",
+      "date": "2026-12-30 01:55",
+      "url": "https://www.youtube.com/watch?v=koGxM6asj0U",
+      "kind": "youtube",
+      "id": "4",
+      "feed_excerpt": ""
+    }
+  ],
+  "sources": {
+    "news": "unavailable",
+    "youtube": "ok",
+    "x": "not-configured"
+  },
+  "collected_at": "2026-12-31T07:45:23.784020+08:00",
+  "editorial_attempted": true,
+  "editorial": {
+    "items": {
+      "https://www.youtube.com/watch?v=HXrD7kddf9A": {
+        "title_en": "The 4 Best AI Startup Ideas to Make $2,740/day in 2027",
+        "title_zh": "2027 年每天赚 2,740 美元的 4 个最佳 AI 创业点子",
+        "summary_en": "Greg Isenberg shares a title-only watch lead about AI startup ideas. No transcript was accessed, so this is just a lead based on the title, not a reviewed video.",
+        "summary_zh": "Greg Isenberg 的标题级观看线索，主题是 AI 创业点子。未获取视频字幕，因此这里只能根据标题给出线索，不能视为已审看内容。"
+      },
+      "https://www.youtube.com/shorts/EuJ8WNFwaXE": {
+        "title_en": "Best thing we've done is adding our agent to slack",
+        "title_zh": "我们做过最好的事：把代理接入 Slack",
+        "summary_en": "Greg Isenberg has a title-only watch lead about adding an agent to Slack. No transcript was accessed, so this is only a lead based on the title, not a reviewed video.",
+        "summary_zh": "Greg Isenberg 的标题级观看线索，讨论把代理接入 Slack。未获取视频字幕，因此这里只能根据标题给出线索，不能视为已审看内容。"
+      },
+      "https://www.youtube.com/shorts/eX_L63VC_-M": {
+        "title_en": "My AI Agent runs my Google Search Ads",
+        "title_zh": "我的 AI 代理在运行我的 Google 搜索广告",
+        "summary_en": "Greg Isenberg shares a title-only watch lead on an AI agent managing Google Search Ads. No transcript was accessed, so this is only a lead based on the title, not a reviewed video.",
+        "summary_zh": "Greg Isenberg 的标题级观看线索，内容是让 AI 代理管理 Google 搜索广告。未获取视频字幕，因此这里只能根据标题给出线索，不能视为已审看内容。"
+      },
+      "https://www.youtube.com/shorts/xvAwwZyyz0A": {
+        "title_en": "Stop Settling for Annoying Problems That AI Can Fix",
+        "title_zh": "别再忍受 AI 本可以解决的烦人问题",
+        "summary_en": "Nate Herk presents a title-only watch lead about problems AI can solve. No transcript was accessed, so this is only a lead based on the title, not a reviewed video.",
+        "summary_zh": "Nate Herk 的标题级观看线索，主题是 AI 可以解决的烦人问题。未获取视频字幕，因此这里只能根据标题给出线索，不能视为已审看内容。"
+      },
+      "https://www.youtube.com/watch?v=koGxM6asj0U": {
+        "title_en": "These 5 Claude Skills Are the New SEO",
+        "title_zh": "这 5 个 Claude 技能就是新的 SEO",
+        "summary_en": "Nate Herk offers a title-only watch lead about Claude skills and SEO. No transcript was accessed, so this is only a lead based on the title, not a reviewed video.",
+        "summary_zh": "Nate Herk 的标题级观看线索，主题是 Claude 技能与 SEO。未获取视频字幕，因此这里只能根据标题给出线索，不能视为已审看内容。"
+      }
+    },
+    "youtube_url": "https://www.youtube.com/watch?v=HXrD7kddf9A",
+    "coverage_en": "Briefs use dated public feeds. Company claims are attributed; source links let readers verify the original material. X is not configured for this edition.",
+    "coverage_zh": "简报依据带日期的公开来源编写，公司说法注明出处，可通过原始链接核查。本期未配置 X 数据源。",
+    "covers": {
+      "youtube": "covers/2026-12-31-youtube.jpg"
+    }
+  },
+  "text_model": "gpt-5.4-mini",
+  "published": "2026-12-31T07:46:09.981348+08:00"
+}

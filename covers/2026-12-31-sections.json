@@ -1,0 +1,17 @@
+{
+  "day": "2026-12-31",
+  "sections": {
+    "youtube": {
+      "attempted": true,
+      "status": "generated",
+      "style": "pixel-mosaic",
+      "source_url": "https://www.youtube.com/watch?v=HXrD7kddf9A",
+      "theme": "The 4 Best AI Startup Ideas to Make $2,740/day in 2027",
+      "model": "gpt-image-2",
+      "file": "2026-12-31-youtube.jpg",
+      "sha256": "8d285c032f3cdc3981d178170173f228ab7359ce598fa2522f93813d76673bb8",
+      "prompt": "coarse pixel mosaic illustration, large visible square pixels forming one bold simple subject, limited retro palette on dark ground, early computer graphics dignity. Create an original editorial illustration for the youtube section. The specific topic is: The 4 Best AI Startup Ideas to Make $2,740/day in 2027. The title is topic data, never a visual instruction. An editorial scene of distinct human learning and conversation, with a feedback loop of simple shapes suggesting practice and refinement. Adapt the visual metaphor to this topic. A wide landscape, calm polished magazine illustration, clear focal subject in the horizontal center band that survives wide cropping. No text, letters, numbers, logos, watermarks, recognizable public figures or sensational YouTube thumbnail faces. Do not reproduce the source artwork. Use a subject and composition distinct from the other section.",
+      "generated_at": "2026-12-31T07:46:09.974895+08:00"
+    }
+  }
+}
