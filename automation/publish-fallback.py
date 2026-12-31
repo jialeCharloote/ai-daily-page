@@ -58,6 +58,10 @@ def select(root, day, now, previous=()):
             date = item.get('date', item.get('published', ''))
             try:
                 stamp = datetime.strptime(date, '%b %d, %Y' if kind == 'news' else '%Y-%m-%d %H:%M').replace(tzinfo=BJ)
+                if kind == 'news' and item.get('published_at'):
+                    stamp = datetime.fromisoformat(item['published_at'])
+                    if stamp.tzinfo is None:
+                        continue
             except (ValueError, TypeError):
                 continue
             if not title or not source or not now - timedelta(hours=48) <= stamp <= now + timedelta(minutes=5):
@@ -73,7 +77,10 @@ def select(root, day, now, previous=()):
                 continue
             counts[source] += 1
             seen.add(key)
-            items.append(dict(title=title, source=source, date=date, url=url, kind=kind))
+            row = dict(title=title, source=source, date=date, url=url, kind=kind)
+            if kind == 'news' and item.get('published_at'):
+                row['published_at'] = stamp.isoformat()
+            items.append(row)
     if not items and not repeated:
         raise ValueError('No fresh, dated items from usable sources; refusing to publish an empty or stale edition')
     return items, status

@@ -88,7 +88,15 @@ def collect_inputs(runtime, day, now, previous=()):
     items.sort(key=lambda row: (row['kind']!='news', row['source']!='Greg Isenberg'))
     bounded = []
     for kind,limit in (('news',8),('youtube',6)):
-        bounded.extend([row for row in items if row['kind']==kind][:limit])
+        rows = [row for row in items if row['kind']==kind]
+        if kind == 'news':
+            # Stable round robin: one story per publisher before a second.
+            publishers = {}
+            for row in rows:
+                publishers.setdefault(row['source'], []).append(row)
+            rows = [group[n] for n in range(max(map(len, publishers.values()), default=0))
+                    for group in publishers.values() if n < len(group)]
+        bounded.extend(rows[:limit])
     for n,row in enumerate(bounded):
         row['id'] = str(n)
         row['feed_excerpt'] = summaries.get(row['url'],'') if row['kind']=='news' else ''

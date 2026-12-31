@@ -46,3 +46,26 @@ class ReaderTests(TestCase):
         self.assertEqual(page.count('观看时留意'), 2)
         self.assertIn('&lt;script&gt;问题', page)
         self.assertNotIn('id="sec-spotlight"', page)
+
+
+class DailyNewsTests(TestCase):
+    def test_new_publishers_retain_precise_time_across_pacific_date_boundary(self):
+        from publication_time import source_date
+        self.assertEqual({s['name'] for s in news.DAILY_NEWS}, {'TechCrunch','TechRadar','The Decoder'})
+        feed = b'<rss><channel><item><title>Release</title><link>https://example.org/a</link><pubDate>Wed, 30 Dec 2026 18:05:00 GMT</pubDate></item></channel></rss>'
+        for src in news.DAILY_NEWS:
+            rows = news.parse_rss_or_atom(feed, src['name'], src['category'], date(2026,12,31), date(2026,12,30))
+            self.assertEqual(source_date(dict(rows[0],kind='news')), 'Dec 30, 10:05 PST')
+
+    def test_distinct_publishers_are_selected_before_second_stories(self):
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        now = datetime.now(cloud_daily.BJ)
+        articles = [dict(title='Report', source=src, date=now.strftime('%b %d, %Y'),
+                         url=f'https://example.org/{src}/{n}', published_at=now.isoformat())
+                    for src in ('A','B','C','D','E') for n in range(3)]
+        with TemporaryDirectory() as tmp, patch.object(cloud_daily, 'collect',
+                side_effect=lambda kind: (articles if kind=='news' else [], 'ok')):
+            items,_ = cloud_daily.collect_inputs(Path(tmp),now.date().isoformat(),now)
+        self.assertEqual([row['source'] for row in items],list('ABCDEABC'))
+        self.assertEqual(items[0]['published_at'],now.isoformat())

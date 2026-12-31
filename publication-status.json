@@ -3,8 +3,8 @@
   "display_day": "2026-12-30",
   "display_timezone": "America/Los_Angeles",
   "mode": "edited",
-  "compiled_at": "2026-12-30T15:46:09.976630-08:00",
-  "item_count": 4,
+  "compiled_at": "2026-12-30T16:18:45.422210-08:00",
+  "item_count": 8,
   "sources": {
     "news": "partial",
     "youtube": "ok",
@@ -22,6 +22,17 @@
       "file": "2026-12-31-youtube.jpg",
       "sha256": "8d285c032f3cdc3981d178170173f228ab7359ce598fa2522f93813d76673bb8",
       "generated_at": "2026-12-31T07:46:09.974895+08:00"
+    },
+    "spotlight": {
+      "attempted": false,
+      "status": "generated",
+      "style": "vector-landscape",
+      "source_url": "https://the-decoder.com/bytedance-launches-seedworld-a-programmable-world-model-for-creating-interactive-4d-worlds/",
+      "theme": "Bytedance launches SeedWorld, a \"programmable world model\" for creating interactive 4D worlds",
+      "file": "2026-12-31-spotlight.jpg",
+      "sha256": "0c35cd1fd5feaeac444197a1efcfa775afbf3203132a09b4ffac81d4a3ee5aac",
+      "generated_at": "2026-12-31T08:18:45.422210+08:00",
+      "method": "Original SVG rendered to JPEG"
     }
   }
 }

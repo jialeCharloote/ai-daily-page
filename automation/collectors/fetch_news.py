@@ -166,6 +166,7 @@ def parse_rss_or_atom(xml_bytes, source_name, category, today, yesterday):
             articles.append({
                 "title": title, "url": link, "source": source_name,
                 "category": category, "date": format_date(pub),
+                **({"published_at": pub.isoformat()} if source_name in DAILY_NAMES else {}),
                 "summary": truncate(desc),
             })
     else:
@@ -189,6 +190,7 @@ def parse_rss_or_atom(xml_bytes, source_name, category, today, yesterday):
             articles.append({
                 "title": title, "url": link, "source": source_name,
                 "category": category, "date": format_date(pub),
+                **({"published_at": pub.isoformat()} if source_name in DAILY_NAMES else {}),
                 "summary": truncate(desc),
             })
     return articles
@@ -241,8 +243,12 @@ def fetch_anthropic(today, yesterday):
         print('[FAIL] Anthropic: no listing or sitemap candidates', file=sys.stderr)
         return []
 
+    deadline = time.monotonic() + 200
     verified_dates = 0
     for url in candidates:
+        if time.monotonic() > deadline:
+            print('[FAIL] Anthropic: article time budget exhausted', file=sys.stderr)
+            break
         try:
             body = fetch(url).decode('utf-8', errors='ignore')
             dt = parse_anthropic_page_date(body)
@@ -285,7 +291,18 @@ def fetch_rss_source(name, category, rss_urls, today, yesterday):
     return []
 
 
-RSS_SOURCES = [
+DAILY_NEWS = [
+    {"name": "TechCrunch", "category": "Independent News",
+     "rss_urls": ["https://techcrunch.com/category/artificial-intelligence/feed/"]},
+    {"name": "TechRadar", "category": "Independent News",
+     "rss_urls": ["https://www.techradar.com/feeds/tag/artificial-intelligence"]},
+    {"name": "The Decoder", "category": "Independent News",
+     "rss_urls": ["https://the-decoder.com/feed/"]},
+]
+
+DAILY_NAMES = {source["name"] for source in DAILY_NEWS}
+
+RSS_SOURCES = DAILY_NEWS + [
     {"name": "Google DeepMind", "category": "Official Update",
      "rss_urls": ["https://deepmind.google/blog/rss.xml"]},
     {"name": "Hugging Face", "category": "Official Update",
@@ -370,15 +387,19 @@ def main():
 
     results = []
 
-    # Sitemap-based sources (parallel-ish via sequential calls — fast enough)
-    results.extend(fetch_anthropic(today, yesterday))
-
-
-    # RSS sources
-    for src in RSS_SOURCES:
-        results.extend(fetch_rss_source(
-            src['name'], src['category'], src['rss_urls'], today, yesterday
-        ))
+    # A slow listing must not exhaust the timeout for healthy feeds.
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        jobs = [(pool.submit(fetch_anthropic, today, yesterday), 'Anthropic')]
+        for src in RSS_SOURCES:
+            job = pool.submit(fetch_rss_source, src['name'], src['category'],
+                              src['rss_urls'], today, yesterday)
+            jobs.append((job, src['name']))
+        for job, name in jobs:
+            try:
+                results.extend(job.result())
+            except Exception as exc:
+                print(f'[FAIL] {name}: {type(exc).__name__}', file=sys.stderr)
 
     # Deduplicate by URL
     seen = set()
@@ -388,9 +409,10 @@ def main():
             seen.add(a['url'])
             deduped.append(a)
 
-    # Sort: Official Updates first, then by source name
+    # Prefer newer items before per-publisher caps. Interleave publishers.
     order = {"Official Update": 0, "Independent News": 1}
-    deduped.sort(key=lambda x: (order.get(x['category'], 9), x['source'], x['date']))
+    deduped.sort(key=lambda row: parse_date(row.get('published_at') or row['date']), reverse=True)
+    deduped.sort(key=lambda row: order.get(row['category'], 9))
 
     sys.stdout.buffer.write(json.dumps(deduped, ensure_ascii=False, indent=2).encode('utf-8'))
     sys.stdout.buffer.write(b'\n')

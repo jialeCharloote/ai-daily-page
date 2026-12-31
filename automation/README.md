@@ -87,3 +87,8 @@ from 1 to 5. The first three picks balance priority with section, publisher and 
 diversity. Fewer items produce a shorter list. Each pick links to its original source.
 The remaining items show their guidance beside the summary. Video-only suggestions
 are based on titles, with no claim of having watched the video.
+
+TechCrunch AI, TechRadar AI and The Decoder are collected on every scheduled run.
+Their RSS timestamps are retained for precise Pacific dates and freshness checks.
+News selection rotates through publishers before choosing a second story from
+the same source. The cap is eight articles. Missing sources are disclosed.

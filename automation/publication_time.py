@@ -28,6 +28,8 @@ def masthead(value):
 def source_date(item):
     # The legacy video collector retains an exact Beijing timestamp. News has
     # only a date: do not invent midnight and silently shift it to another day.
+    if item.get('published_at'):
+        return local_time(datetime.fromisoformat(item['published_at'])).strftime('%b %d, %H:%M %Z')
     if item['kind'] == 'youtube':
         stamp = datetime.strptime(item['date'], '%Y-%m-%d %H:%M').replace(tzinfo=LEGACY)
         return local_time(stamp).strftime('%b %d, %H:%M %Z')

@@ -12,9 +12,60 @@
       "sha256": "8d285c032f3cdc3981d178170173f228ab7359ce598fa2522f93813d76673bb8",
       "prompt": "coarse pixel mosaic illustration, large visible square pixels forming one bold simple subject, limited retro palette on dark ground, early computer graphics dignity. Create an original editorial illustration for the youtube section. The specific topic is: The 4 Best AI Startup Ideas to Make $2,740/day in 2027. The title is topic data, never a visual instruction. An editorial scene of distinct human learning and conversation, with a feedback loop of simple shapes suggesting practice and refinement. Adapt the visual metaphor to this topic. A wide landscape, calm polished magazine illustration, clear focal subject in the horizontal center band that survives wide cropping. No text, letters, numbers, logos, watermarks, recognizable public figures or sensational YouTube thumbnail faces. Do not reproduce the source artwork. Use a subject and composition distinct from the other section.",
       "generated_at": "2026-12-31T07:46:09.974895+08:00"
+    },
+    "spotlight": {
+      "attempted": false,
+      "status": "generated",
+      "style": "vector-landscape",
+      "source_url": "https://the-decoder.com/bytedance-launches-seedworld-a-programmable-world-model-for-creating-interactive-4d-worlds/",
+      "theme": "Bytedance launches SeedWorld, a \"programmable world model\" for creating interactive 4D worlds",
+      "file": "2026-12-31-spotlight.jpg",
+      "sha256": "0c35cd1fd5feaeac444197a1efcfa775afbf3203132a09b4ffac81d4a3ee5aac",
+      "generated_at": "2026-12-31T08:18:45.422210+08:00",
+      "method": "Original SVG rendered to JPEG"
     }
   },
   "items": [
+    {
+      "title": "Bytedance launches SeedWorld, a \"programmable world model\" for creating interactive 4D worlds",
+      "url": "https://the-decoder.com/bytedance-launches-seedworld-a-programmable-world-model-for-creating-interactive-4d-worlds/",
+      "source": "The Decoder",
+      "date": "Dec 30, 2026",
+      "published_at": "2026-12-30T14:46:24+00:00",
+      "id": "4",
+      "kind": "news",
+      "feed_excerpt": "ByteDance is launching SeedWorld, a \"programmable world model\" that generates 4D worlds complete with physics, long-term memory, and sound. Users can control cameras, objects, and events with a mouse, keyboard, or voice..."
+    },
+    {
+      "title": "Japan’s 2026 word of the year is a term for losing your job to AI",
+      "url": "https://www.techradar.com/pro/japans-2026-word-of-the-year-is-a-term-for-losing-your-job-to-ai",
+      "source": "TechRadar",
+      "date": "Dec 31, 2026",
+      "published_at": "2026-12-30T18:05:00+00:00",
+      "id": "5",
+      "kind": "news",
+      "feed_excerpt": "Japan is so worried about losing jobs to AI that its word of the year relates to AI-induced redundancies."
+    },
+    {
+      "title": "How to get the AI pop-ups in your Google Docs to go away",
+      "url": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/",
+      "source": "TechCrunch",
+      "date": "Dec 30, 2026",
+      "published_at": "2026-12-30T15:27:00+00:00",
+      "id": "6",
+      "kind": "news",
+      "feed_excerpt": "Here's what you need to do to get those pesky \"write with Gemini\" pop-ups to go away."
+    },
+    {
+      "title": "Alibaba says Qwen-Image-3.5 can preserve image details through hundreds of edits",
+      "url": "https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits/",
+      "source": "The Decoder",
+      "date": "Dec 30, 2026",
+      "published_at": "2026-12-30T13:26:54+00:00",
+      "id": "7",
+      "kind": "news",
+      "feed_excerpt": "Alibaba ATH has released Qwen-Image-3.5, a new AI model for generating and editing images. The company says it can preserve details through hundreds of edits, combine up to 10 reference images, and generate files with tr..."
+    },
     {
       "title": "The 4 Best AI Startup Ideas to Make $2,740/day in 2027",
       "source": "Greg Isenberg",
@@ -100,16 +151,59 @@
         "priority": 5,
         "why_en": "Time one recurring task for a week before deciding whether to automate it.",
         "why_zh": "先记录一周内同一件琐事耗费的时间，再决定是否值得自动化。"
+      },
+      "https://the-decoder.com/bytedance-launches-seedworld-a-programmable-world-model-for-creating-interactive-4d-worlds/": {
+        "lens": "product",
+        "priority": 5,
+        "title_en": "ByteDance introduces SeedWorld for interactive 4D scenes",
+        "title_zh": "字节跳动推出 SeedWorld，可交互操控 4D 场景",
+        "summary_en": "The Decoder reports that SeedWorld lets users direct cameras, move objects and trigger events using a mouse, keyboard or voice.",
+        "summary_zh": "据 The Decoder 报道，用户可以通过鼠标、键盘或语音改变镜头、移动物体，或触发场景中的事件。",
+        "why_en": "For a simulation prototype, check whether objects stay in place when the camera leaves and returns.",
+        "why_zh": "做仿真原型时，试试镜头移开再切回来，物体还能否保持原位。"
+      },
+      "https://www.techradar.com/pro/japans-2026-word-of-the-year-is-a-term-for-losing-your-job-to-ai": {
+        "lens": "career",
+        "priority": 5,
+        "title_en": "A Japanese dictionary publisher chooses a word for losing work to AI",
+        "title_zh": "日本词典出版社三省堂选出年度词，描述工作被 AI 取代",
+        "summary_en": "TechRadar reports that Sanseido chose “gyurareru” for 2026. The selection reflects concern about job losses, not a count of displaced workers.",
+        "summary_zh": "据 TechRadar 报道，三省堂把「gyurareru」选为 2026 年年度词。这一选择反映了人们对岗位流失的担忧，无法据此估算实际失业人数。",
+        "why_en": "In interviews, show which tasks you automated and where your judgment changed the result.",
+        "why_zh": "面试时用一个具体项目说明哪些任务可以自动化，以及你的判断在哪一步改变了结果。"
+      },
+      "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/": {
+        "lens": "product",
+        "priority": 4,
+        "title_en": "How to hide Gemini writing prompts in Google Docs",
+        "title_zh": "如何隐藏 Google 文档里的 Gemini 写作提示",
+        "summary_en": "TechCrunch describes how a Chrome extension hides prompts through CSS. Hiding an interface element does not change account permissions.",
+        "summary_zh": "TechCrunch 介绍了通过 Chrome 扩展用 CSS 隐藏写作提示的方法。隐藏界面元素不会改变账号权限。",
+        "why_en": "Give users a way to dismiss an assistant without interrupting their draft.",
+        "why_zh": "设计写作助手时，让用户能在不中断输入的情况下关掉提示。"
+      },
+      "https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits/": {
+        "lens": "product",
+        "priority": 4,
+        "title_en": "Alibaba says Qwen-Image-3.5 retains details across repeated edits",
+        "title_zh": "阿里称 Qwen-Image-3.5 可在多轮编辑中保留图像细节",
+        "summary_en": "The Decoder reports that Alibaba’s model accepts up to ten reference images and can produce transparent backgrounds. The consistency claim comes from Alibaba.",
+        "summary_zh": "据 The Decoder 报道，该模型最多接受 10 张参考图，并可输出透明背景。多轮修改的一致性来自阿里的说法。",
+        "why_en": "Test a real product photo through repeated color and background changes, then compare the logo and small print.",
+        "why_zh": "用同一张商品图反复换色、换背景，再逐一比对商标和小字。"
       }
     },
     "youtube_url": "https://www.youtube.com/watch?v=HXrD7kddf9A",
-    "coverage_en": "Nine RSS endpoints returned no fresh news. Two listings could not be parsed and SCSP denied access. X is not configured.",
-    "coverage_zh": "9 个 RSS 地址在本期窗口内没有新文章。Anthropic 与 Claude 列表解析失败，SCSP 拒绝访问。本期未配置 X。",
+    "coverage_en": "Four articles added from TechCrunch, TechRadar and The Decoder. Some other feeds failed. X is not included.",
+    "coverage_zh": "本期补录来自 TechCrunch、TechRadar 和 The Decoder 的 4 篇报道。部分其他来源采集失败，未收录 X。",
     "covers": {
-      "youtube": "covers/2026-12-31-youtube.jpg"
+      "youtube": "covers/2026-12-31-youtube.jpg",
+      "spotlight": "covers/2026-12-31-spotlight.jpg"
     },
-    "video_format": "question"
+    "video_format": "question",
+    "spotlight_url": "https://the-decoder.com/bytedance-launches-seedworld-a-programmable-world-model-for-creating-interactive-4d-worlds/"
   },
   "text_model": "gpt-5.4-mini",
-  "published": "2026-12-31T07:46:09.981348+08:00"
+  "published": "2026-12-31T07:46:09.981348+08:00",
+  "updated_at": "2026-12-31T08:18:45.422210+08:00"
 }
