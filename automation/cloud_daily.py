@@ -304,7 +304,7 @@ def record_checks(state, results, stamp):
         if kind in results:
             state['sources'][kind] = results[kind]
             checks[kind] = local_time(stamp).isoformat()
-            if results[kind] != 'ok':
+            if __name__ == '__main__' and results[kind] != 'ok':
                 print(f"::warning::{kind} collection {results[kind]}")
 
 
