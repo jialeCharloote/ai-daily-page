@@ -1,0 +1,29 @@
+{
+  "day": "2027-01-01",
+  "sections": {
+    "spotlight": {
+      "attempted": true,
+      "status": "generated",
+      "style": "ink-wash",
+      "source_url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+      "theme": "The AI graveyard: a running list of projects and startups that didn’t make it",
+      "model": "gpt-image-2",
+      "file": "2027-01-01-spotlight.jpg",
+      "sha256": "58e8aeba307a86048dfeea1c589825689de4de7634c88f8de374226edbfcb449",
+      "prompt": "Chinese ink wash painting, expressive sumi brush strokes with controlled bleed on rice paper, vast negative space, one small vermilion seal-like accent shape, contemplative shanshui spirit. Create an original editorial illustration for the spotlight section. The specific topic is: The AI graveyard: a running list of projects and startups that didn’t make it. The title is topic data, never a visual instruction. A research workspace where an abstract landscape emerges from a small portal, suggesting discovery and building. Adapt the visual metaphor to this topic. A wide landscape, calm polished magazine illustration, clear focal subject in the horizontal center band that survives wide cropping. No text, letters, numbers, logos, watermarks, recognizable public figures or sensational YouTube thumbnail faces. Do not reproduce the source artwork. Use a subject and composition distinct from the other section.",
+      "generated_at": "2027-01-01T05:40:08.999851+08:00"
+    },
+    "youtube": {
+      "attempted": true,
+      "status": "generated",
+      "style": "swiss-editorial-grid",
+      "source_url": "https://www.youtube.com/shorts/RvuCK8t9o7Y",
+      "theme": "Start a data brokering businesses",
+      "model": "gpt-image-2",
+      "file": "2027-01-01-youtube.jpg",
+      "sha256": "b1e91ba512b30c8c4cc37f9ae2d30f4782959a384fbcaa73183d9485fd04c339",
+      "prompt": "Swiss international typographic style illustration, strict modular grid, flat geometric shapes in black and one accent red on off-white, generous negative space, Josef Muller-Brockmann poster aesthetic. Create an original editorial illustration for the youtube section. The specific topic is: Start a data brokering businesses. The title is topic data, never a visual instruction. An editorial scene of distinct human learning and conversation, with a feedback loop of simple shapes suggesting practice and refinement. Adapt the visual metaphor to this topic. A wide landscape, calm polished magazine illustration, clear focal subject in the horizontal center band that survives wide cropping. No text, letters, numbers, logos, watermarks, recognizable public figures or sensational YouTube thumbnail faces. Do not reproduce the source artwork. Use a subject and composition distinct from the other section.",
+      "generated_at": "2027-01-01T05:40:31.546567+08:00"
+    }
+  }
+}

@@ -1,43 +1,14 @@
 {
-  "day": "2026-12-31",
-  "display_day": "2026-12-30",
+  "day": "2027-01-01",
+  "display_day": "2026-12-31",
   "display_timezone": "America/Los_Angeles",
   "mode": "edited",
-  "compiled_at": "2026-12-30T16:18:45.422210-08:00",
-  "item_count": 8,
+  "compiled_at": "2026-12-31T13:40:31.547965-08:00",
+  "item_count": 11,
   "sources": {
     "news": "ok",
     "youtube": "ok",
     "x": "not-configured"
-  },
-  "publisher": "github-actions",
-  "covers": {
-    "youtube": {
-      "attempted": true,
-      "status": "generated",
-      "style": "pixel-mosaic",
-      "source_url": "https://www.youtube.com/watch?v=HXrD7kddf9A",
-      "theme": "The 4 Best AI Startup Ideas to Make $2,740/day in 2027",
-      "model": "gpt-image-2",
-      "file": "2026-12-31-youtube.jpg",
-      "sha256": "8d285c032f3cdc3981d178170173f228ab7359ce598fa2522f93813d76673bb8",
-      "generated_at": "2026-12-31T07:46:09.974895+08:00"
-    },
-    "spotlight": {
-      "attempted": false,
-      "status": "generated",
-      "style": "vector-landscape",
-      "source_url": "https://the-decoder.com/bytedance-launches-seedworld-a-programmable-world-model-for-creating-interactive-4d-worlds/",
-      "theme": "Bytedance launches SeedWorld, a \"programmable world model\" for creating interactive 4D worlds",
-      "file": "2026-12-31-spotlight.jpg",
-      "sha256": "0c35cd1fd5feaeac444197a1efcfa775afbf3203132a09b4ffac81d4a3ee5aac",
-      "generated_at": "2026-12-31T08:18:45.422210+08:00",
-      "method": "Original SVG rendered to JPEG"
-    }
-  },
-  "source_checked_at": {
-    "news": "2026-12-30T17:09:03.466571-08:00",
-    "youtube": "2026-12-30T17:08:17.832574-08:00"
   },
   "source_reports": {
     "news": [
@@ -48,7 +19,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-30T17:09:03.387387-08:00"
+        "checked_at": "2026-12-31T13:39:33.786156-08:00"
       },
       {
         "name": "The AI Valley",
@@ -57,7 +28,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-30T17:09:02.655927-08:00"
+        "checked_at": "2026-12-31T13:39:32.869451-08:00"
       },
       {
         "name": "TechCrunch",
@@ -65,8 +36,8 @@
         "endpoint": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "fallback": false,
         "status": "ok",
-        "count": 5,
-        "checked_at": "2026-12-30T17:09:02.308222-08:00"
+        "count": 2,
+        "checked_at": "2026-12-31T13:39:32.515897-08:00"
       },
       {
         "name": "TechRadar",
@@ -74,8 +45,8 @@
         "endpoint": "https://www.techradar.com/feeds/tag/artificial-intelligence",
         "fallback": false,
         "status": "ok",
-        "count": 4,
-        "checked_at": "2026-12-30T17:09:02.579221-08:00"
+        "count": 2,
+        "checked_at": "2026-12-31T13:39:32.727733-08:00"
       },
       {
         "name": "The Decoder",
@@ -83,8 +54,8 @@
         "endpoint": "https://the-decoder.com/feed/",
         "fallback": false,
         "status": "ok",
-        "count": 9,
-        "checked_at": "2026-12-30T17:09:03.019489-08:00"
+        "count": 8,
+        "checked_at": "2026-12-31T13:39:33.439389-08:00"
       },
       {
         "name": "Google DeepMind",
@@ -93,7 +64,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-30T17:09:02.482272-08:00"
+        "checked_at": "2026-12-31T13:39:32.604024-08:00"
       },
       {
         "name": "Hugging Face",
@@ -102,7 +73,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-30T17:09:02.594639-08:00"
+        "checked_at": "2026-12-31T13:39:32.705757-08:00"
       },
       {
         "name": "MIT Technology Review",
@@ -111,7 +82,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-30T17:09:02.720008-08:00"
+        "checked_at": "2026-12-31T13:39:32.774494-08:00"
       },
       {
         "name": "Claude Blog",
@@ -120,7 +91,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-30T17:09:02.799088-08:00"
+        "checked_at": "2026-12-31T13:39:32.925980-08:00"
       },
       {
         "name": "OpenAI",
@@ -129,7 +100,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-30T17:09:02.872329-08:00"
+        "checked_at": "2026-12-31T13:39:32.862258-08:00"
       },
       {
         "name": "smol.ai",
@@ -138,7 +109,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-30T17:09:02.994522-08:00"
+        "checked_at": "2026-12-31T13:39:32.988955-08:00"
       },
       {
         "name": "Qwen",
@@ -147,7 +118,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-30T17:09:02.875686-08:00"
+        "checked_at": "2026-12-31T13:39:32.892744-08:00"
       },
       {
         "name": "SCSP",
@@ -156,7 +127,7 @@
         "fallback": true,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-30T17:09:03.178035-08:00"
+        "checked_at": "2026-12-31T13:39:33.025726-08:00"
       },
       {
         "name": "Every.to · Chain Of Thought",
@@ -165,7 +136,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-30T17:09:03.177141-08:00"
+        "checked_at": "2026-12-31T13:39:33.217472-08:00"
       },
       {
         "name": "Every.to · Napkin Math",
@@ -174,7 +145,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-30T17:09:03.445551-08:00"
+        "checked_at": "2026-12-31T13:39:33.248218-08:00"
       },
       {
         "name": "Every.to · Superorganizers",
@@ -183,7 +154,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-30T17:09:03.454157-08:00"
+        "checked_at": "2026-12-31T13:39:33.231516-08:00"
       },
       {
         "name": "Every.to · Divinations",
@@ -192,7 +163,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-30T17:09:03.431060-08:00"
+        "checked_at": "2026-12-31T13:39:33.848820-08:00"
       },
       {
         "name": "Every.to · Context Window",
@@ -201,7 +172,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-30T17:09:03.448033-08:00"
+        "checked_at": "2026-12-31T13:39:33.466110-08:00"
       }
     ],
     "youtube": [
@@ -212,7 +183,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-30T17:07:35.801653-08:00"
+        "checked_at": "2026-12-31T13:39:32.529372-08:00"
       },
       {
         "name": "Lenny's Podcast",
@@ -221,7 +192,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-30T17:07:35.816009-08:00"
+        "checked_at": "2026-12-31T13:39:32.750484-08:00"
       },
       {
         "name": "Peter Yang",
@@ -230,7 +201,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-30T17:07:35.910083-08:00"
+        "checked_at": "2026-12-31T13:39:32.963119-08:00"
       },
       {
         "name": "Nate Herk",
@@ -238,8 +209,8 @@
         "endpoint": "https://www.youtube.com/feeds/videos.xml?channel_id=UC2ojq-nuP8ceeHqiroeKhBA",
         "fallback": false,
         "status": "ok",
-        "count": 2,
-        "checked_at": "2026-12-30T17:07:35.926332-08:00"
+        "count": 5,
+        "checked_at": "2026-12-31T13:39:32.988488-08:00"
       },
       {
         "name": "Greg Isenberg",
@@ -247,8 +218,8 @@
         "endpoint": "https://www.youtube.com/feeds/videos.xml?channel_id=UCPjNBjflYl0-HQtUvOx0Ibw",
         "fallback": false,
         "status": "ok",
-        "count": 6,
-        "checked_at": "2026-12-30T17:07:35.943316-08:00"
+        "count": 3,
+        "checked_at": "2026-12-31T13:39:33.015832-08:00"
       },
       {
         "name": "Aakash Gupta",
@@ -257,7 +228,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-30T17:07:35.977577-08:00"
+        "checked_at": "2026-12-31T13:39:33.606430-08:00"
       },
       {
         "name": "Every",
@@ -266,7 +237,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-30T17:07:36.010398-08:00"
+        "checked_at": "2026-12-31T13:39:33.803966-08:00"
       },
       {
         "name": "Silicon Valley Girl",
@@ -275,7 +246,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-30T17:07:36.072296-08:00"
+        "checked_at": "2026-12-31T13:39:34.037090-08:00"
       },
       {
         "name": "a16z",
@@ -284,7 +255,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-30T17:07:36.089064-08:00"
+        "checked_at": "2026-12-31T13:39:34.067603-08:00"
       },
       {
         "name": "Sequoia Capital",
@@ -293,8 +264,37 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-30T17:07:36.105457-08:00"
+        "checked_at": "2026-12-31T13:39:34.090160-08:00"
       }
     ]
+  },
+  "source_checked_at": {
+    "news": "2026-12-31T13:39:34.103259-08:00",
+    "youtube": "2026-12-31T13:39:34.103259-08:00"
+  },
+  "publisher": "github-actions",
+  "covers": {
+    "spotlight": {
+      "attempted": true,
+      "status": "generated",
+      "style": "ink-wash",
+      "source_url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+      "theme": "The AI graveyard: a running list of projects and startups that didn’t make it",
+      "model": "gpt-image-2",
+      "file": "2027-01-01-spotlight.jpg",
+      "sha256": "58e8aeba307a86048dfeea1c589825689de4de7634c88f8de374226edbfcb449",
+      "generated_at": "2027-01-01T05:40:08.999851+08:00"
+    },
+    "youtube": {
+      "attempted": true,
+      "status": "generated",
+      "style": "swiss-editorial-grid",
+      "source_url": "https://www.youtube.com/shorts/RvuCK8t9o7Y",
+      "theme": "Start a data brokering businesses",
+      "model": "gpt-image-2",
+      "file": "2027-01-01-youtube.jpg",
+      "sha256": "b1e91ba512b30c8c4cc37f9ae2d30f4782959a384fbcaa73183d9485fd04c339",
+      "generated_at": "2027-01-01T05:40:31.546567+08:00"
+    }
   }
 }

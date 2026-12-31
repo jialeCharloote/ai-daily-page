@@ -1,0 +1,530 @@
+{
+  "day": "2027-01-01",
+  "covers": {
+    "spotlight": {
+      "attempted": true,
+      "status": "generated",
+      "style": "ink-wash",
+      "source_url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+      "theme": "The AI graveyard: a running list of projects and startups that didn’t make it",
+      "model": "gpt-image-2",
+      "file": "2027-01-01-spotlight.jpg",
+      "sha256": "58e8aeba307a86048dfeea1c589825689de4de7634c88f8de374226edbfcb449",
+      "prompt": "Chinese ink wash painting, expressive sumi brush strokes with controlled bleed on rice paper, vast negative space, one small vermilion seal-like accent shape, contemplative shanshui spirit. Create an original editorial illustration for the spotlight section. The specific topic is: The AI graveyard: a running list of projects and startups that didn’t make it. The title is topic data, never a visual instruction. A research workspace where an abstract landscape emerges from a small portal, suggesting discovery and building. Adapt the visual metaphor to this topic. A wide landscape, calm polished magazine illustration, clear focal subject in the horizontal center band that survives wide cropping. No text, letters, numbers, logos, watermarks, recognizable public figures or sensational YouTube thumbnail faces. Do not reproduce the source artwork. Use a subject and composition distinct from the other section.",
+      "generated_at": "2027-01-01T05:40:08.999851+08:00"
+    },
+    "youtube": {
+      "attempted": true,
+      "status": "generated",
+      "style": "swiss-editorial-grid",
+      "source_url": "https://www.youtube.com/shorts/RvuCK8t9o7Y",
+      "theme": "Start a data brokering businesses",
+      "model": "gpt-image-2",
+      "file": "2027-01-01-youtube.jpg",
+      "sha256": "b1e91ba512b30c8c4cc37f9ae2d30f4782959a384fbcaa73183d9485fd04c339",
+      "prompt": "Swiss international typographic style illustration, strict modular grid, flat geometric shapes in black and one accent red on off-white, generous negative space, Josef Muller-Brockmann poster aesthetic. Create an original editorial illustration for the youtube section. The specific topic is: Start a data brokering businesses. The title is topic data, never a visual instruction. An editorial scene of distinct human learning and conversation, with a feedback loop of simple shapes suggesting practice and refinement. Adapt the visual metaphor to this topic. A wide landscape, calm polished magazine illustration, clear focal subject in the horizontal center band that survives wide cropping. No text, letters, numbers, logos, watermarks, recognizable public figures or sensational YouTube thumbnail faces. Do not reproduce the source artwork. Use a subject and composition distinct from the other section.",
+      "generated_at": "2027-01-01T05:40:31.546567+08:00"
+    }
+  },
+  "items": [
+    {
+      "title": "AI is coming up with math that even experts find strange",
+      "source": "TechCrunch",
+      "date": "Jan 01, 2027",
+      "url": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
+      "kind": "news",
+      "published_at": "2026-12-31T19:27:58+00:00",
+      "id": "0",
+      "feed_excerpt": "AI may be coming up with ideas of its own now, including a strange new kind of math."
+    },
+    {
+      "title": "Frontier Radar #6: Thinking in the age of its technological reproducibility",
+      "source": "The Decoder",
+      "date": "Dec 31, 2026",
+      "url": "https://the-decoder.com/thinking-in-the-age-of-its-technological-reproducibility/",
+      "kind": "news",
+      "published_at": "2026-12-31T13:59:56+00:00",
+      "id": "1",
+      "feed_excerpt": "Anthropic mathematician Levent Alpöge proved the Riemann hypothesis with Claude, yet he describes the achievement as \"a loss of a principal guiding light.\" After art and code, mathematical proofs are now just a prompt aw..."
+    },
+    {
+      "title": "My top 5 resolutions for AI in 2027",
+      "source": "TechRadar",
+      "date": "Dec 31, 2026",
+      "url": "https://www.techradar.com/ai-platforms-assistants/my-top-5-resolutions-for-ai-in-2027",
+      "kind": "news",
+      "published_at": "2026-12-31T05:00:00+00:00",
+      "id": "2",
+      "feed_excerpt": "My five AI resolutions for 2027"
+    },
+    {
+      "title": "The AI graveyard: a running list of projects and startups that didn’t make it",
+      "source": "TechCrunch",
+      "date": "Jan 01, 2027",
+      "url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+      "kind": "news",
+      "published_at": "2026-12-31T18:30:00+00:00",
+      "id": "3",
+      "feed_excerpt": "From Apple's repeatedly delayed Siri AI to OpenAI's messy \"super app\" launch, here's a look at the AI projects that shut down or missed expectations."
+    },
+    {
+      "title": "Claude made a biology problem more complicated than it needed to be, critics say",
+      "source": "The Decoder",
+      "date": "Dec 31, 2026",
+      "url": "https://the-decoder.com/claude-made-a-biology-problem-more-complicated-than-it-needed-to-be-critics-say/",
+      "kind": "news",
+      "published_at": "2026-12-31T13:31:12+00:00",
+      "id": "4",
+      "feed_excerpt": "Experts are questioning another \"Claude Conjecture,\" an AI-generated hypothesis from a $100 million research funding program. They say Claude ignored biological and spatial constraints and drew on a series of questionabl..."
+    },
+    {
+      "title": "Changing one word flips AI detector Pangram's verdict from 100 percent AI to fully human",
+      "source": "The Decoder",
+      "date": "Dec 31, 2026",
+      "url": "https://the-decoder.com/changing-one-word-flips-ai-detector-pangrams-verdict-from-100-percent-ai-to-fully-human/",
+      "kind": "news",
+      "published_at": "2026-12-31T12:33:29+00:00",
+      "id": "5",
+      "feed_excerpt": "Replacing \"Claude\" with \"Chrome\" in one post flipped AI detector Pangram's verdict from 100 percent AI to 100 percent human. CEO Max Spero says improvements are in the works, but Pangram remains a black box even to its o..."
+    },
+    {
+      "title": "Start a data brokering businesses",
+      "source": "Greg Isenberg",
+      "date": "2027-01-01 03:00",
+      "url": "https://www.youtube.com/shorts/RvuCK8t9o7Y",
+      "kind": "youtube",
+      "id": "6",
+      "feed_excerpt": ""
+    },
+    {
+      "title": "Build apps for normal people",
+      "source": "Greg Isenberg",
+      "date": "2027-01-01 01:31",
+      "url": "https://www.youtube.com/shorts/FmCkfcsKK74",
+      "kind": "youtube",
+      "id": "7",
+      "feed_excerpt": ""
+    },
+    {
+      "title": "Y Combinator CEO Explains: The New Rules of Building a Company",
+      "source": "Nate Herk",
+      "date": "2027-01-01 00:08",
+      "url": "https://www.youtube.com/watch?v=7act2C9Vwm0",
+      "kind": "youtube",
+      "id": "8",
+      "feed_excerpt": ""
+    },
+    {
+      "title": "Anthropic Just Lost $200 Billion in 2 Days",
+      "source": "Nate Herk",
+      "date": "2026-12-31 21:00",
+      "url": "https://www.youtube.com/shorts/3OdBShBpdpE",
+      "kind": "youtube",
+      "id": "9",
+      "feed_excerpt": ""
+    },
+    {
+      "title": "Anthropic Just Hit The Panic Button",
+      "source": "Nate Herk",
+      "date": "2026-12-31 13:06",
+      "url": "https://www.youtube.com/shorts/yqNgV3vsnsY",
+      "kind": "youtube",
+      "id": "10",
+      "feed_excerpt": ""
+    }
+  ],
+  "sources": {
+    "news": "ok",
+    "youtube": "ok",
+    "x": "not-configured"
+  },
+  "source_reports": {
+    "news": [
+      {
+        "name": "Anthropic",
+        "primary": "https://www.anthropic.com/news",
+        "endpoint": "https://www.anthropic.com/news",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-31T13:39:33.786156-08:00"
+      },
+      {
+        "name": "The AI Valley",
+        "primary": "https://www.theaivalley.com/archive",
+        "endpoint": "https://www.theaivalley.com/archive",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-31T13:39:32.869451-08:00"
+      },
+      {
+        "name": "TechCrunch",
+        "primary": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "endpoint": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "fallback": false,
+        "status": "ok",
+        "count": 2,
+        "checked_at": "2026-12-31T13:39:32.515897-08:00"
+      },
+      {
+        "name": "TechRadar",
+        "primary": "https://www.techradar.com/feeds/tag/artificial-intelligence",
+        "endpoint": "https://www.techradar.com/feeds/tag/artificial-intelligence",
+        "fallback": false,
+        "status": "ok",
+        "count": 2,
+        "checked_at": "2026-12-31T13:39:32.727733-08:00"
+      },
+      {
+        "name": "The Decoder",
+        "primary": "https://the-decoder.com/feed/",
+        "endpoint": "https://the-decoder.com/feed/",
+        "fallback": false,
+        "status": "ok",
+        "count": 8,
+        "checked_at": "2026-12-31T13:39:33.439389-08:00"
+      },
+      {
+        "name": "Google DeepMind",
+        "primary": "https://deepmind.google/blog/rss.xml",
+        "endpoint": "https://deepmind.google/blog/rss.xml",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-31T13:39:32.604024-08:00"
+      },
+      {
+        "name": "Hugging Face",
+        "primary": "https://huggingface.co/blog/feed.xml",
+        "endpoint": "https://huggingface.co/blog/feed.xml",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-31T13:39:32.705757-08:00"
+      },
+      {
+        "name": "MIT Technology Review",
+        "primary": "https://www.technologyreview.com/topic/artificial-intelligence/feed/",
+        "endpoint": "https://www.technologyreview.com/topic/artificial-intelligence/feed/",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-31T13:39:32.774494-08:00"
+      },
+      {
+        "name": "Claude Blog",
+        "primary": "https://claude.com/resources/articles/rss.xml",
+        "endpoint": "https://claude.com/resources/articles/rss.xml",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-31T13:39:32.925980-08:00"
+      },
+      {
+        "name": "OpenAI",
+        "primary": "https://openai.com/news/rss.xml",
+        "endpoint": "https://openai.com/news/rss.xml",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-31T13:39:32.862258-08:00"
+      },
+      {
+        "name": "smol.ai",
+        "primary": "https://news.smol.ai/rss.xml",
+        "endpoint": "https://news.smol.ai/rss.xml",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-31T13:39:32.988955-08:00"
+      },
+      {
+        "name": "Qwen",
+        "primary": "https://qwenlm.github.io/blog/index.xml",
+        "endpoint": "https://qwenlm.github.io/blog/index.xml",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-31T13:39:32.892744-08:00"
+      },
+      {
+        "name": "SCSP",
+        "primary": "https://scsp222.substack.com/feed",
+        "endpoint": "https://www.scsp.ai/feed/",
+        "fallback": true,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-31T13:39:33.025726-08:00"
+      },
+      {
+        "name": "Every.to · Chain Of Thought",
+        "primary": "https://every.to/chain-of-thought/feed",
+        "endpoint": "https://every.to/chain-of-thought/feed",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-31T13:39:33.217472-08:00"
+      },
+      {
+        "name": "Every.to · Napkin Math",
+        "primary": "https://every.to/napkin-math/feed",
+        "endpoint": "https://every.to/napkin-math/feed",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-31T13:39:33.248218-08:00"
+      },
+      {
+        "name": "Every.to · Superorganizers",
+        "primary": "https://every.to/superorganizers/feed",
+        "endpoint": "https://every.to/superorganizers/feed",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-31T13:39:33.231516-08:00"
+      },
+      {
+        "name": "Every.to · Divinations",
+        "primary": "https://every.to/divinations/feed",
+        "endpoint": "https://every.to/divinations/feed",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-31T13:39:33.848820-08:00"
+      },
+      {
+        "name": "Every.to · Context Window",
+        "primary": "https://every.to/context-window/feed",
+        "endpoint": "https://every.to/context-window/feed",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-31T13:39:33.466110-08:00"
+      }
+    ],
+    "youtube": [
+      {
+        "name": "Y Combinator",
+        "primary": "https://www.youtube.com/feeds/videos.xml?channel_id=UCxIJaCMEptJjxmmQgGFsnCg",
+        "endpoint": "https://www.youtube.com/feeds/videos.xml?channel_id=UCxIJaCMEptJjxmmQgGFsnCg",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-31T13:39:32.529372-08:00"
+      },
+      {
+        "name": "Lenny's Podcast",
+        "primary": "https://www.youtube.com/feeds/videos.xml?channel_id=UC6t1O76G0jYXOAoYCm153dA",
+        "endpoint": "https://www.youtube.com/feeds/videos.xml?channel_id=UC6t1O76G0jYXOAoYCm153dA",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-31T13:39:32.750484-08:00"
+      },
+      {
+        "name": "Peter Yang",
+        "primary": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7bn50F_ujOrD6UerbAtlXw",
+        "endpoint": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7bn50F_ujOrD6UerbAtlXw",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-31T13:39:32.963119-08:00"
+      },
+      {
+        "name": "Nate Herk",
+        "primary": "https://www.youtube.com/feeds/videos.xml?channel_id=UC2ojq-nuP8ceeHqiroeKhBA",
+        "endpoint": "https://www.youtube.com/feeds/videos.xml?channel_id=UC2ojq-nuP8ceeHqiroeKhBA",
+        "fallback": false,
+        "status": "ok",
+        "count": 5,
+        "checked_at": "2026-12-31T13:39:32.988488-08:00"
+      },
+      {
+        "name": "Greg Isenberg",
+        "primary": "https://www.youtube.com/feeds/videos.xml?channel_id=UCPjNBjflYl0-HQtUvOx0Ibw",
+        "endpoint": "https://www.youtube.com/feeds/videos.xml?channel_id=UCPjNBjflYl0-HQtUvOx0Ibw",
+        "fallback": false,
+        "status": "ok",
+        "count": 3,
+        "checked_at": "2026-12-31T13:39:33.015832-08:00"
+      },
+      {
+        "name": "Aakash Gupta",
+        "primary": "https://www.youtube.com/feeds/videos.xml?channel_id=UCpvbYcuKFwa9YTo8q5L8QXA",
+        "endpoint": "https://www.youtube.com/feeds/videos.xml?channel_id=UCpvbYcuKFwa9YTo8q5L8QXA",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-31T13:39:33.606430-08:00"
+      },
+      {
+        "name": "Every",
+        "primary": "https://www.youtube.com/feeds/videos.xml?channel_id=UCiJEYFVVhn_oKbAdIAWdNpg",
+        "endpoint": "https://www.youtube.com/feeds/videos.xml?channel_id=UCiJEYFVVhn_oKbAdIAWdNpg",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-31T13:39:33.803966-08:00"
+      },
+      {
+        "name": "Silicon Valley Girl",
+        "primary": "https://www.youtube.com/feeds/videos.xml?channel_id=UCOgUsZMGaAly94NDsiwEFww",
+        "endpoint": "https://www.youtube.com/feeds/videos.xml?channel_id=UCOgUsZMGaAly94NDsiwEFww",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-31T13:39:34.037090-08:00"
+      },
+      {
+        "name": "a16z",
+        "primary": "https://www.youtube.com/feeds/videos.xml?channel_id=UC9cn0TuPq4dnbTY-CBsm8XA",
+        "endpoint": "https://www.youtube.com/feeds/videos.xml?channel_id=UC9cn0TuPq4dnbTY-CBsm8XA",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-31T13:39:34.067603-08:00"
+      },
+      {
+        "name": "Sequoia Capital",
+        "primary": "https://www.youtube.com/feeds/videos.xml?channel_id=UCWrF0oN6unbXrWsTN7RctTw",
+        "endpoint": "https://www.youtube.com/feeds/videos.xml?channel_id=UCWrF0oN6unbXrWsTN7RctTw",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-31T13:39:34.090160-08:00"
+      }
+    ]
+  },
+  "collected_at": "2027-01-01T05:39:32.419109+08:00",
+  "source_checked_at": {
+    "news": "2026-12-31T13:39:34.103259-08:00",
+    "youtube": "2026-12-31T13:39:34.103259-08:00"
+  },
+  "editorial_attempted": true,
+  "editorial": {
+    "items": {
+      "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/": {
+        "title_en": "AI is producing strange new math, according to TechCrunch",
+        "title_zh": "TechCrunch：AI 正在生成连专家都觉得奇怪的新数学",
+        "summary_en": "TechCrunch says AI may now be generating ideas of its own, including a strange new kind of math. Read it as a lead on how far model-generated reasoning may be drifting from familiar human patterns.",
+        "summary_zh": "TechCrunch 称，AI 可能已开始自行生成想法，包括一种奇怪的新数学。可把它当作观察模型推理是否正在偏离人类熟悉模式的线索。",
+        "why_en": "Check whether this changes your benchmark for model novelty in research or tool selection.",
+        "why_zh": "检查它是否改变你对模型新颖性的评估标准。",
+        "lens": "product",
+        "priority": 4
+      },
+      "https://the-decoder.com/thinking-in-the-age-of-its-technological-reproducibility/": {
+        "title_en": "Claude-linked proof work raises questions about reproducibility",
+        "title_zh": "Claude 相关证明工作引发可复现性质疑",
+        "summary_en": "The Decoder reports that Anthropic mathematician Levent Alpöge proved the Riemann hypothesis with Claude, but calls the result a loss of a guiding light. The piece frames mathematical proof as another task now being shaped by prompts and model output.",
+        "summary_zh": "The Decoder 报道，Anthropic 数学家 Levent Alpöge 用 Claude 证明了黎曼猜想，但他将其称为“失去了一盏指引明灯”。文章把数学证明也纳入了提示词与模型输出塑造的任务中。",
+        "why_en": "If you hire researchers, ask how they will verify AI-assisted proofs independently.",
+        "why_zh": "招研究员时，问他们如何独立验证 AI 辅助证明。",
+        "lens": "career",
+        "priority": 4
+      },
+      "https://www.techradar.com/ai-platforms-assistants/my-top-5-resolutions-for-ai-in-2027": {
+        "title_en": "TechRadar's five AI resolutions for 2027",
+        "title_zh": "TechRadar 的 2027 年五条 AI 决心",
+        "summary_en": "TechRadar offers the author's five AI resolutions for 2027. This is a reading lead based on the title; check which priorities the writer thinks will matter most next year.",
+        "summary_zh": "TechRadar 给出了作者的 2027 年五条 AI 决心。这是一个基于标题的阅读线索；可看作者认为明年最重要的优先事项。",
+        "why_en": "Use it to compare your 2027 roadmap against someone else's AI priorities.",
+        "why_zh": "用它对照你的 2027 年 AI 路线图。",
+        "lens": "product",
+        "priority": 2
+      },
+      "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/": {
+        "title_en": "TechCrunch lists AI projects that missed expectations or shut down",
+        "title_zh": "TechCrunch 列出那些未达预期或已停摆的 AI 项目",
+        "summary_en": "TechCrunch is running a list of AI projects and startups that didn’t make it, including Apple’s delayed Siri AI and OpenAI’s messy \"super app\" launch. The focus is on visible misses, delays, and shutdowns in the AI market.",
+        "summary_zh": "TechCrunch 正在整理那些未能成功的 AI 项目和初创公司，包括苹果多次延期的 Siri AI 与 OpenAI 颇为混乱的“超级应用”发布。重点是 AI 市场中可见的失败、延误和停摆。",
+        "why_en": "Scan for failure modes that could affect your own product scope or vendor risk.",
+        "why_zh": "看看这些失败模式是否会影响你的产品范围或供应商风险。",
+        "lens": "investing",
+        "priority": 5
+      },
+      "https://the-decoder.com/claude-made-a-biology-problem-more-complicated-than-it-needed-to-be-critics-say/": {
+        "title_en": "Critics say Claude's biology idea ignored constraints",
+        "title_zh": "批评者称 Claude 的生物学想法忽略了约束条件",
+        "summary_en": "The Decoder says experts are questioning another \"Claude Conjecture\" from a $100 million research funding program. They argue Claude ignored biological and spatial constraints and relied on questionable reasoning.",
+        "summary_zh": "The Decoder 称，专家正在质疑又一个来自 1 亿美元研究资助项目的“Claude 猜想”。他们认为 Claude 忽略了生物学和空间约束，并依赖了有问题的推理。",
+        "why_en": "If you build science tools, verify whether model suggestions respect domain constraints before shipping.",
+        "why_zh": "做科研工具时，先确认模型建议是否尊重领域约束。",
+        "lens": "product",
+        "priority": 4
+      },
+      "https://the-decoder.com/changing-one-word-flips-ai-detector-pangrams-verdict-from-100-percent-ai-to-fully-human/": {
+        "title_en": "Pangram's AI detector flips on a one-word change",
+        "title_zh": "Pangram 的 AI 检测器因一个词而翻转判断",
+        "summary_en": "The Decoder reports that changing \"Claude\" to \"Chrome\" in one post changed Pangram's verdict from 100 percent AI to 100 percent human. The CEO says improvements are coming, but the detector remains a black box even to its own team.",
+        "summary_zh": "The Decoder 报道，把一篇帖子里的“Claude”改成“Chrome”，就让 Pangram 的判断从 100% AI 变成 100% 人类。CEO 说会改进，但它对自己的团队来说仍是黑箱。",
+        "why_en": "Treat detector scores as signals to review, not final evidence, when choosing moderation or hiring workflows.",
+        "why_zh": "把检测分数当复核信号，不要当最终证据。",
+        "lens": "product",
+        "priority": 5
+      },
+      "https://www.youtube.com/shorts/RvuCK8t9o7Y": {
+        "title_en": "Greg Isenberg: start a data brokering business",
+        "title_zh": "Greg Isenberg：开始做数据经纪业务",
+        "summary_en": "Greg Isenberg's title suggests starting a data brokering business. What data source, customer, or compliance constraint does he think makes the business workable?",
+        "summary_zh": "Greg Isenberg 的标题是在建议做数据经纪业务。可关注他认为哪类数据源、客户或合规约束让这门生意可行。",
+        "why_en": "Ask whether your data asset has a clear buyer and a defensible compliance path.",
+        "why_zh": "确认你的数据资产是否有买家和合规路径。",
+        "lens": "investing",
+        "priority": 3
+      },
+      "https://www.youtube.com/shorts/FmCkfcsKK74": {
+        "title_en": "Greg Isenberg: build apps for normal people",
+        "title_zh": "Greg Isenberg：给普通人做应用",
+        "summary_en": "Greg Isenberg's title argues for building apps for normal people. A useful question is which everyday workflow he thinks is still underserved by current AI products.",
+        "summary_zh": "Greg Isenberg 的标题主张为普通人做应用。可思考他认为当前 AI 产品还遗漏了哪种日常流程。",
+        "why_en": "Use this to test whether your product targets power users or a broader market.",
+        "why_zh": "用它检验你的产品是面向高手还是更广市场。",
+        "lens": "product",
+        "priority": 4
+      },
+      "https://www.youtube.com/watch?v=7act2C9Vwm0": {
+        "title_en": "Y Combinator CEO on the new rules of building a company",
+        "title_zh": "Y Combinator CEO 讲创业的新规则",
+        "summary_en": "This video is framed as the Y Combinator CEO explaining the new rules of building a company. Since the page is title-only, check which rules he says have changed and which still hold.",
+        "summary_zh": "这条视频以 Y Combinator CEO 解释创业新规则为主题。页面仅有标题；可核对他认为哪些规则变了、哪些仍然适用。",
+        "why_en": "If you're fundraising or hiring, compare his rules with your current company stage.",
+        "why_zh": "若你在融资或招聘，把这些规则和公司阶段对照。",
+        "lens": "career",
+        "priority": 3
+      },
+      "https://www.youtube.com/shorts/3OdBShBpdpE": {
+        "title_en": "Nate Herk: Anthropic lost $200 billion in 2 days",
+        "title_zh": "Nate Herk：Anthropic 两天内损失 2000 亿美元",
+        "summary_en": "Nate Herk's title claims Anthropic lost $200 billion in two days. The video is title-only, so a practical check is what event, valuation basis, or source the creator uses for that figure.",
+        "summary_zh": "Nate Herk 的标题声称 Anthropic 两天内损失了 2000 亿美元。页面仅有标题；可核对创作者用的是哪一事件、估值口径或来源。",
+        "why_en": "Verify the valuation basis before using this claim in an investment memo or market note.",
+        "why_zh": "把估值口径核实后，再写进投资备忘录。",
+        "lens": "investing",
+        "priority": 2
+      },
+      "https://www.youtube.com/shorts/yqNgV3vsnsY": {
+        "title_en": "Nate Herk: Anthropic hit the panic button",
+        "title_zh": "Nate Herk：Anthropic 按下了“紧急按钮”",
+        "summary_en": "Nate Herk's title says Anthropic \"hit the panic button.\" As a title-only lead, the useful check is what concrete incident he points to and whether it's operational or market-related.",
+        "summary_zh": "Nate Herk 的标题称 Anthropic “按下了紧急按钮”。这是标题线索；可核对他指的是哪一具体事件，以及是运营问题还是市场问题。",
+        "why_en": "Check the triggering event before treating this as a signal about product stability or company risk.",
+        "why_zh": "先确认触发事件，再判断是否代表产品或公司风险。",
+        "lens": "investing",
+        "priority": 2
+      }
+    },
+    "video_format": "question",
+    "spotlight_url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+    "youtube_url": "https://www.youtube.com/shorts/RvuCK8t9o7Y",
+    "coverage_en": "Briefs use dated public feeds. Company claims are attributed; source links let readers verify the original material. X is not configured for this edition.",
+    "coverage_zh": "简报依据带日期的公开来源编写，公司说法注明出处，可通过原始链接核查。本期未配置 X 数据源。",
+    "covers": {
+      "spotlight": "covers/2027-01-01-spotlight.jpg",
+      "youtube": "covers/2027-01-01-youtube.jpg"
+    }
+  },
+  "text_model": "gpt-5.4-mini",
+  "published": "2027-01-01T05:40:31.547965+08:00"
+}
