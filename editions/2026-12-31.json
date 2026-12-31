@@ -104,7 +104,7 @@
     }
   ],
   "sources": {
-    "news": "partial",
+    "news": "ok",
     "youtube": "ok",
     "x": "not-configured"
   },
@@ -205,5 +205,8 @@
   },
   "text_model": "gpt-5.4-mini",
   "published": "2026-12-31T07:46:09.981348+08:00",
-  "updated_at": "2026-12-31T08:18:45.422210+08:00"
+  "updated_at": "2026-12-31T08:18:45.422210+08:00",
+  "source_checked_at": {
+    "news": "2026-12-30T16:33:53.521851-08:00"
+  }
 }
