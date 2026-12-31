@@ -128,7 +128,7 @@ class CloudTests(unittest.TestCase):
              patch.object(m,'make_editorial',side_effect=self.afternoon_copy) as edit,patch.object(m,'make_cover') as cover:
             m.generate(self.repo,afternoon=True)
             m.generate(self.repo,afternoon=True)
-            collect.assert_called_once_with('news')
+            self.assertEqual(collect.call_args_list, [unittest.mock.call('news')]*2)
             cover.assert_not_called()
             edit.assert_called_once()
         result=json.loads(self.file.read_text())
@@ -140,15 +140,58 @@ class CloudTests(unittest.TestCase):
         self.assertIn('下午新增',(self.repo/'index.html').read_text())
         self.assertEqual((self.repo/'archive/index.html').read_text().count(self.day+'.html'),1)
 
-    def test_no_updates_leave_everything_untouched(self):
+    def test_no_updates_refresh_only_collection_metadata_and_pages(self):
         before=self.morning()
-        files={p:p.read_bytes() for p in self.repo.rglob('*') if p.is_file()}
+        original=m.verify(self.repo)
+        untouched={p:p.read_bytes() for p in self.repo.rglob('*') if p.is_file()
+                   and p not in [self.repo/'index.html',self.repo/'archive'/f'{self.day}.html',
+                                 self.file,self.repo/'publication-status.json']}
         for data in ([],[dict(self.news,published_at=before['collected_at'])],
                      [dict(self.news,url='https://example.com/news?utm_source=x')]):
             with patch.object(m,'collect',return_value=(data,'ok')),patch.object(m,'api') as api:
                 m.generate(self.repo,afternoon=True)
                 api.assert_not_called()
-        self.assertEqual(files,{p:p.read_bytes() for p in self.repo.rglob('*') if p.is_file()})
+            status=m.verify(self.repo)
+            self.assertEqual(status['compiled_at'],original['compiled_at'])
+            self.assertEqual(status['covers'],original['covers'])
+            self.assertIn('news',status['source_checked_at'])
+            updated=json.loads(self.file.read_text())
+            self.assertEqual(updated.pop('source_checked_at'),status['source_checked_at'])
+            self.assertEqual(updated,before)
+        self.assertEqual(untouched,{p:p.read_bytes() for p in untouched})
+
+    def test_health_tracks_outage_and_recovery_without_new_items(self):
+        self.morning()
+        for health in ('partial','unavailable','ok'):
+            with patch.object(m,'collect',return_value=([],health)),patch.object(m,'api') as api:
+                m.generate(self.repo,afternoon=True)
+                api.assert_not_called()
+            status=m.verify(self.repo)
+            self.assertEqual(status['sources']['news'],health)
+            self.assertEqual(status['sources']['youtube'],'ok')
+            self.assertEqual(status['sources'],json.loads(self.file.read_text())['sources'])
+            for path in [self.repo/'index.html', self.repo/'archive'/f'{self.day}.html']:
+                text=path.read_text()
+                self.assertIn('最近采集',text)
+                self.assertIn('Last checked',text)
+                self.assertEqual('部分来源失败' in text,health=='partial')
+                self.assertEqual('(partial)' in text,health=='partial')
+                self.assertEqual('采集不可用' in text,health=='unavailable')
+
+    def test_empty_next_day_refreshes_previous_edition_without_redating(self):
+        self.morning()
+        original=m.verify(self.repo)
+        with patch.object(m,'edition_key',return_value='2035-01-01'), \
+             patch.object(m,'collect',side_effect=lambda kind: ([], 'partial' if kind=='youtube' else 'ok')), \
+             patch.object(m,'api') as api:
+            m.generate(self.repo)
+            api.assert_not_called()
+        current=m.verify(self.repo)
+        self.assertEqual(current['day'],self.day)
+        self.assertEqual(current['compiled_at'],original['compiled_at'])
+        self.assertEqual(current['sources']['youtube'],'partial')
+        self.assertEqual(set(current['source_checked_at']),{'news','youtube'})
+        self.assertFalse((self.repo/'archive/2035-01-01.html').exists())
 
     def test_video_only_morning_and_failed_supplement_retry(self):
         before=self.morning(video_only=True)

@@ -18,7 +18,9 @@ the morning or prior seven editions by date, and matching normalized headlines
 within the issue. Timed stories must post after the morning collection. For
 date-only stories, include unseen entries dated within the current Pacific
 day's range of source dates. The afternoon batch can add up to eight articles.
-No additions means no page rewrite or model call. New articles receive one
+Without additions, only the coverage status and check timestamps are refreshed on
+the current homepage and matching archive page. The issue time, articles, and covers
+stay unchanged. No model is called. A news-only check preserves the video result. New articles receive one
 bilingual editorial call. Existing leads, illustrations and videos are retained.
 Only a previously missing news section needs a new illustration. If no morning
 edition exists, the second slot can produce the full issue.
@@ -91,7 +93,7 @@ The daily feed includes Google DeepMind, Hugging Face and MIT Technology Review'
 Before applying source limits, compare each link against the prior seven calendar days
 of published editions. Ignore tracking parameters and normalize YouTube video IDs.
 If every fresh link was already featured, preserve the dated live edition and skip
-paid generation. An empty or failed collection still triggers a publication error.
+paid generation. An empty collection retains the last verified edition and records source health. Without a previous edition, publication fails.
 
 One editorial request supplies bilingual reading guidance for each item and a priority
 from 1 to 5. The first three picks balance priority with section, publisher and topic

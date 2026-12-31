@@ -31,7 +31,7 @@ def atomic(path, text):
         temp = f.name
     os.replace(temp, path)
 
-def select(root, day, now, previous=()):
+def select(root, day, now, previous=(), *, allow_empty=False):
     folder = root / 'data' / day
     manifest = json.loads((folder / 'fetch-status.json').read_text())
     status, items, seen = {}, [], set(previous)
@@ -81,7 +81,7 @@ def select(root, day, now, previous=()):
             if kind == 'news' and item.get('published_at'):
                 row['published_at'] = stamp.isoformat()
             items.append(row)
-    if not items and not repeated:
+    if not items and not repeated and not allow_empty:
         raise ValueError('No fresh, dated items from usable sources; refusing to publish an empty or stale edition')
     return items, status
 
@@ -104,13 +104,13 @@ def build(root, repo, day, now=None, editorial=None, replace_edited=False):
     return write_edition(repo, day, now, items, status, editorial)
 
 
-def write_edition(repo, day, now, items, status, editorial):
+def write_edition(repo, day, now, items, status, editorial, checked=None):
     # The cloud may combine two already screened batches. Do not reapply
     # freshness or per-source limits to the morning's published selections.
     datetime.strptime(day, '%Y-%m-%d')
     existing = repo / 'archive' / (day + '.html')
     mode = 'edited' if editorial else 'source-list'
-    page = render(items, status, day, now, editorial)
+    page = render(items, status, day, now, editorial, checked)
     archive_index=repo/'archive/index.html'
     listing=archive_index.read_text()
     listing=re.sub(r'<li>\s*<a href="'+re.escape(day)+r'\.html".*?</li>','',listing,flags=re.S)

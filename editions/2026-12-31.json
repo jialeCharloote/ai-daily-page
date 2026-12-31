@@ -194,8 +194,8 @@
       }
     },
     "youtube_url": "https://www.youtube.com/watch?v=HXrD7kddf9A",
-    "coverage_en": "Four articles added from TechCrunch, TechRadar and The Decoder. Some other feeds failed. X is not included.",
-    "coverage_zh": "本期补录来自 TechCrunch、TechRadar 和 The Decoder 的 4 篇报道。部分其他来源采集失败，未收录 X。",
+    "coverage_en": "Four articles added from TechCrunch, TechRadar and The Decoder. X is not included.",
+    "coverage_zh": "本期补录来自 TechCrunch、TechRadar 和 The Decoder 的 4 篇报道。未收录 X。",
     "covers": {
       "youtube": "covers/2026-12-31-youtube.jpg",
       "spotlight": "covers/2026-12-31-spotlight.jpg"

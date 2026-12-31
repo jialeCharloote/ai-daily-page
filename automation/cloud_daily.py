@@ -109,7 +109,7 @@ def collect_inputs(runtime, day, now, previous=(), morning=None):
     else:
         rows, health = collect('news')
         if health not in ('ok', 'partial'):
-            raise RuntimeError('Afternoon news feeds unavailable')
+            return [], {'news':'unavailable'}
         fresh = list(new_articles(rows, morning, datetime.now(BJ)))
         if not fresh:
             return [], {'news':health}
@@ -121,7 +121,9 @@ def collect_inputs(runtime, day, now, previous=(), morning=None):
         manifest['sources'][kind] = {'status': status}
         summaries.update({row.get('url'): str(row.get('summary',''))[:1000] for row in data})
     save(folder/'fetch-status.json', manifest)
-    items,status = fallback.select(runtime, day, datetime.now(BJ), previous)
+    items,status = fallback.select(runtime, day, datetime.now(BJ), previous, allow_empty=True)
+    if morning is not None:
+        status = {'news':status['news']}
     # Greg's in-window videos take precedence. No undated or older item is added.
     items.sort(key=lambda row: (row['kind']!='news', row['source']!='Greg Isenberg'))
     bounded = []
@@ -296,6 +298,38 @@ def prepare(repo, day, state_path, checkpoint, state, key, retry_failed):
         print(role+' cover generated with '+style['id'],flush=True)
 
 
+def record_checks(state, results, stamp):
+    checks = state.setdefault('source_checked_at', {})
+    for kind in ('news','youtube'):
+        if kind in results:
+            state['sources'][kind] = results[kind]
+            checks[kind] = local_time(stamp).isoformat()
+            if results[kind] != 'ok':
+                print(f"::warning::{kind} collection {results[kind]}")
+
+
+def refresh_health(repo, status, results):
+    """Republish the same issue with latest checks, without advancing its issue time."""
+    if not results:
+        return
+    day = status['day']
+    path = repo/'editions'/f'{day}.json'
+    state = json.loads(path.read_text())
+    if state['day'] != day or not state.get('published') or len(state['items']) != status['item_count']:
+        raise ValueError('Cannot synchronize mismatched publication and checkpoint')
+    record_checks(state, results, datetime.now(BJ))
+    status.update(sources=state['sources'], source_checked_at=state['source_checked_at'])
+    page = fallback.render(state['items'], state['sources'], day,
+                           datetime.fromisoformat(status['compiled_at']), state['editorial'],
+                           state['source_checked_at'])
+    fallback.atomic(repo/'index.html', page.replace('ARCHIVE_LINK','archive/'))
+    fallback.atomic(repo/'archive'/f'{day}.html', page.replace('ARCHIVE_LINK','./').replace('src="covers/','src="../covers/'))
+    save(repo/'publication-status.json',status)
+    verify(repo)
+    save(path,state)
+    print(f'Source health updated without regenerating content: {results}')
+
+
 def generate(repo, retry_failed=False, afternoon=False):
     now = datetime.now(BJ)
     day = edition_key(now)
@@ -311,22 +345,26 @@ def generate(repo, retry_failed=False, afternoon=False):
         if status.get('display_timezone') != 'America/Los_Angeles':
             refresh_display(repo)
         status = verify(repo)
-        if not afternoon or state.get('afternoon_at'):
+        if not afternoon:
             print('Edition already published; no additional model or image calls.')
             return
         if status['day'] != day or status['display_day'] != local_time(now).date().isoformat():
             raise ValueError('Cannot append to another Pacific edition')
+        if state.get('afternoon_at'):
+            _, health = collect('news')
+            refresh_health(repo,status,{'news':health})
+            return
         if 'pending_news' not in state:
             seen = published_keys(repo,day) | {story_key(i['url']) for i in state['items']}
             with tempfile.TemporaryDirectory() as temp:
                 additions, health = collect_inputs(Path(temp),day,now,seen,morning=state)
             if not additions:
-                print('No new articles. Preserving the morning edition without paid calls.')
+                refresh_health(repo,status,health)
                 return
             next_id = 1 + max(int(row['id']) for row in state['items'])
             for n, row in enumerate(additions, next_id):
                 row['id'] = str(n)
-            state['pending_news'] = dict(items=additions, health=health['news'],
+            state['pending_news'] = dict(items=additions, health=health['news'], checked_at=datetime.now(BJ).isoformat(),
                                          covers=dict(state['covers']))
             save(state_path,state)
         batch = state['pending_news']
@@ -335,7 +373,7 @@ def generate(repo, retry_failed=False, afternoon=False):
         state['editorial']['items'].update(batch['editorial']['items'])
         state['editorial'].setdefault('spotlight_url',batch['editorial']['spotlight_url'])
         state['covers'] = batch['covers']
-        state['sources']['news'] = batch['health']
+        record_checks(state, {'news':batch['health']}, datetime.fromisoformat(batch['checked_at']) if 'checked_at' in batch else now)
         state['afternoon_at'] = now.isoformat()
         state['editorial']['afternoon_urls'] = [row['url'] for row in batch['items']]
         del state['pending_news']
@@ -345,10 +383,12 @@ def generate(repo, retry_failed=False, afternoon=False):
             with tempfile.TemporaryDirectory() as temp:
                 items,status = collect_inputs(Path(temp),day,now,published_keys(repo,day))
             if not items:
-                verify(repo)
-                print('Only previously published links found. Preserving the last edition.')
+                if status and not (repo/'publication-status.json').exists():
+                    raise ValueError('No published edition to retain')
+                refresh_health(repo,verify(repo),status)
                 return
             state.update(items=items,sources=status,collected_at=now.isoformat())
+            record_checks(state,status,datetime.now(BJ))
             save(state_path,state)
         prepare(repo,day,state_path,state,state,key,retry_failed)
     editorial = state['editorial']
@@ -360,10 +400,10 @@ def generate(repo, retry_failed=False, afternoon=False):
     finished = datetime.now(BJ)
     if edition_key(finished) != day:
         raise ValueError('Pacific date changed during publication')
-    fallback.write_edition(repo,day,finished,items,state['sources'],editorial)
+    fallback.write_edition(repo,day,finished,items,state['sources'],editorial,state.get('source_checked_at'))
     status_path = repo/'publication-status.json'
     status = json.loads(status_path.read_text())
-    status.update(publisher='github-actions',covers={r:{k:v for k,v in v.items() if k!='prompt'} for r,v in state['covers'].items()})
+    status.update(source_checked_at=state.get('source_checked_at',{}),publisher='github-actions',covers={r:{k:v for k,v in v.items() if k!='prompt'} for r,v in state['covers'].items()})
     save(status_path,status)
     save(repo/'covers'/f'{day}-sections.json',{'day':day,'sections':state['covers']})
     verify(repo)

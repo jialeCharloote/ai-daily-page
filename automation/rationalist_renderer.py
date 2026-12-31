@@ -1,5 +1,6 @@
 """The established AI Daily magazine layout, shared by edited and fallback editions."""
 import html
+from datetime import datetime
 import re
 from reader_picks import LENSES, top_picks
 from pathlib import Path
@@ -53,7 +54,24 @@ def reader_date(item, lang):
     return text
 
 
-def render(items,status,day,now,editorial=None):
+def check_note(checked, status, lang):
+    entries = []
+    for kind, en, zh in [('news', 'News', '新闻'), ('youtube', 'YouTube', 'YouTube')]:
+        if kind in checked:
+            stamp = local_time(datetime.fromisoformat(checked[kind]))
+            state = status.get(kind)
+            if lang == 'en':
+                entries.append(f'{en} ({E(state)}) {stamp:%b %d, %H:%M %Z}')
+            else:
+                label = {'ok':'正常','partial':'部分来源失败'}.get(state,'采集不可用')
+                entries.append(f'{zh}（{label}）{stamp.month}月{stamp.day}日 {stamp:%H:%M %Z}')
+    if not entries:
+        return ''
+    label = 'Last checked' if lang=='en' else '最近采集'
+    return '<p class="source-check">'+label+' · '+' · '.join(entries)+'</p>'
+
+
+def render(items,status,day,now,editorial=None,checked=None):
     css=Path(__file__).with_name('rationalist.css').read_text()
     date_en=date_label(now)
     display_day=local_time(now).strftime('%Y-%m-%d')
@@ -131,7 +149,7 @@ def render(items,status,day,now,editorial=None):
 <div class="si-foot"><span class="si-tag">{E(reader_date(item,lang))}</span><span class="si-fill"></span></div></article>''')
             sections.append(f'''<section class="art-sec sec-{name}" id="sec-anchor-{name}-{lang}"><div class="sec"><span class="sec-dot" style="background:var(--{'gold' if youtube else 'blue'})"></span><h2 style="font:inherit">{title}</h2><span class="sec-rule"></span><span class="section-count">{count}</span></div>{context}<div class="spot">{cards[0]}<div class="spot-r">{''.join(cards[1:])}</div></div></section>''')
         panels.append(f'''<div class="panel{' on' if lang=='en' else ''}" id="panel-{lang}" lang="{'zh-CN' if lang=='cn' else 'en'}"><div class="wrap">
-<div class="issue-tools"><details class="coverage-details"><summary>{mode_label}<span>{compact}</span><span class="details-label">{'Coverage notes' if lang=='en' else '来源说明'} &darr;</span></summary><p>{E(note)}</p></details>
+<div class="issue-tools"><details class="coverage-details"><summary>{mode_label}<span>{compact}</span><span class="details-label">{'Coverage notes' if lang=='en' else '来源说明'} &darr;</span></summary>{check_note(checked or {},status,lang)}<p>{E(note)}</p></details>
 {reading_list(picks,editorial,key)}</div>{''.join(sections)}</div></div>''')
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>AI Daily — {date_en}</title>
