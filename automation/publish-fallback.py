@@ -91,7 +91,11 @@ def build(root, repo, day, now=None, editorial=None, replace_edited=False):
     listing=archive_index.read_text()
     listing=re.sub(r'<li>\s*<a href="'+re.escape(day)+r'\.html".*?</li>','',listing,flags=re.S)
     display_day=local_time(now).strftime('%Y-%m-%d')
-    row=f'<li><a href="{day}.html"><span class="issue-date">{display_day}</span><span class="issue-lead">{E(items[0]["title"])} · {"Edited brief" if editorial else "Source list"}</span><span class="issue-counts">{len(items)} sources · X not included</span></a></li>'
+    edition = editorial or {}
+    lead = edition.get('spotlight_url') or edition.get('youtube_url')
+    first = next((item for item in items if item['url'] == lead), items[0])
+    title = edition.get('items', {}).get(first['url'], {}).get('title_en', first['title'])
+    row=f'<li><a href="{day}.html"><span class="issue-date">{display_day}</span><span class="issue-lead">{E(title)} · {"Edited brief" if editorial else "Source list"}</span><span class="issue-counts">{len(items)} items · X not included</span></a></li>'
     if '<ul class="issues">' not in listing:
         raise ValueError('Archive index structure changed; refusing to overwrite')
     listing=listing.replace('<ul class="issues">','<ul class="issues">\n'+row,1)

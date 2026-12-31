@@ -5,6 +5,23 @@ from publication_time import local_time, date_label, masthead, source_date
 
 E=lambda x: html.escape(str(x),quote=True)
 
+def coverage(items, status, lang):
+    labels = []
+    for kind, en, zh in [('news', 'News', '新闻'), ('youtube', 'Videos', '视频')]:
+        count = sum(row['kind'] == kind for row in items)
+        state = status.get(kind)
+        label = f'{en} {count}' if lang == 'en' else f'{zh} {count} 条'
+        if state != 'ok':
+            if state == 'partial':
+                label += ' (partial)' if lang == 'en' else '（部分来源失败）'
+            else:
+                label += ' (unavailable)' if lang == 'en' else '（采集不可用）'
+        labels.append(label)
+    total = len({row['source'] for row in items})
+    labels.append((f'{total} source' + ('s' if total != 1 else '')) if lang == 'en' else f'{total} 个来源')
+    return ' · '.join(labels)
+
+
 def render(items,status,day,now,editorial=None):
     css=Path(__file__).with_name('rationalist.css').read_text()
     date_en=date_label(now)
@@ -21,24 +38,34 @@ def render(items,status,day,now,editorial=None):
         key='zh' if lang=='cn' else 'en'
         fallback=not editorial
         note=((editorial or {}).get('coverage_'+key,'') if not fallback else ('The editorial model was unavailable. This edition lists dated original titles and links without generated summaries or analysis; titles remain in their source language.' if lang=='en' else '编辑模型暂不可用。本期仅收录带日期的原始标题与链接，不生成摘要或分析，标题保留来源语言。'))
-        note+=' '+('Videos are title-only; transcripts were not reviewed.' if lang=='en' else '视频仅依据标题收录，未审核字幕。')
         note+=' '+('Issue and video times use Pacific Time (PST/PDT). Date-only news labels retain their recorded dates.' if lang=='en' else '发布与视频时间采用美西时间（PST/PDT）；仅有日期的新闻保留已记录日期，不推算具体时刻。')
         if (editorial or {}).get('covers'):
-            note+=' '+('Each section has its own AI-generated editorial illustration based on its lead story; illustrations are not documentary images.' if lang=='en' else '两个栏目各有基于头条主题的 AI 编辑插画，并非新闻现场图片。')
+            note+=' '+('AI illustrations depict the lead topics.' if lang=='en' else '栏目插画由 AI 根据头条主题生成。')
         else:
             note+=' '+('Decorative illustrations are reused from the archive.' if lang=='en' else '装饰插画沿用存档图片。')
-        state=' · '.join(f'{k}: {v}' for k,v in status.items())
-        compact=(f'{len(items)} sources · News {status.get("news","unknown")} · X not included' if lang=='en' else f'{len(items)} 条来源 · 新闻采集{"不完整" if status.get("news")!="ok" else "正常"} · 本期无 X 内容')
+        compact=coverage(items,status,lang)
         mode_label=('<span class="source-mode">'+('Source-list edition' if lang=='en' else '来源清单版')+'</span>') if fallback else ''
         sections=[]
         for name,group in groups:
             youtube=name=='youtube'
             title=('YouTube Picks' if youtube else 'Spotlight') if lang=='en' else ('YouTube 精选' if youtube else '今日焦点')
+            count = (f'{len(group)} 条' if lang=='cn' else
+                     str(len(group)) + (' video' if youtube else ' article') + ('s' if len(group)>1 else ''))
+            context = ''
+            if youtube:
+                limit = ('Based on titles only. No transcripts reviewed. Claims are the creators’ own.'
+                         if lang=='en' else '仅依据视频标题选取，未核对字幕。标题中的观点与数字来自作者。')
+                context = f'<p class="video-note">{limit}</p>'
             cards=[]
             for n,item in enumerate(group):
                 override=(editorial or {}).get('items',{}).get(item['url'],{})
                 t=override.get('title_'+key,item['title'])
                 summary=override.get('summary_'+key,'')
+                if youtube:
+                    if (editorial or {}).get('video_format') != 'question':
+                        summary = ''
+                    elif summary:
+                        summary = ('Check while watching · ' if lang=='en' else '观看时留意 · ') + summary
                 action=('Watch' if youtube else 'Read more') if lang=='en' else ('观看' if youtube else '阅读全文')
                 tag=('Title only' if youtube else 'Source link') if lang=='en' else ('仅标题' if youtube else '原始来源')
                 source=('Source' if lang=='en' else '来源')
@@ -57,19 +84,56 @@ def render(items,status,day,now,editorial=None):
 {('<p class="si-sum">'+E(summary)+'</p>') if summary else ''}
 <div class="si-more"><a href="{E(item['url'])}">{action} &rarr;</a></div></div>
 <div class="si-foot"><span class="si-tag">{E(source_date(item))}</span><span class="si-fill"></span></div></article>''')
-            sections.append(f'''<section class="art-sec sec-{name}" id="sec-anchor-{name}-{lang}"><div class="sec"><span class="sec-dot" style="background:var(--{'gold' if youtube else 'blue'})"></span><h2 style="font:inherit">{title}</h2><span class="sec-rule"></span><span style="font-size:10px">{len(group)} {'videos' if youtube else 'articles'}</span></div><div class="spot">{cards[0]}<div class="spot-r">{''.join(cards[1:])}</div></div></section>''')
+            sections.append(f'''<section class="art-sec sec-{name}" id="sec-anchor-{name}-{lang}"><div class="sec"><span class="sec-dot" style="background:var(--{'gold' if youtube else 'blue'})"></span><h2 style="font:inherit">{title}</h2><span class="sec-rule"></span><span style="font-size:10px">{count}</span></div>{context}<div class="spot">{cards[0]}<div class="spot-r">{''.join(cards[1:])}</div></div></section>''')
         panels.append(f'''<div class="panel{' on' if lang=='en' else ''}" id="panel-{lang}" lang="{'zh-CN' if lang=='cn' else 'en'}"><div class="wrap">
-<details class="coverage-details"><summary>{mode_label}<span>{compact}</span><span class="details-label">{'Coverage notes' if lang=='en' else '来源说明'} &darr;</span></summary><p>{E(note)}</p><p>{E(state)}</p></details>
+<details class="coverage-details"><summary>{mode_label}<span>{compact}</span><span class="details-label">{'Coverage notes' if lang=='en' else '来源说明'} &darr;</span></summary><p>{E(note)}</p></details>
 {''.join(sections)}</div></div>''')
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>AI Daily — {date_en}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@300;500&display=swap" rel="stylesheet"><style>{css}</style></head>
 <body data-edition-mode="{mode}" data-display-day="{display_day}" data-display-timezone="America/Los_Angeles"><div class="site-header"><header class="masthead"><div class="wrap"><div class="mh"><div><div class="mh-eye">Daily Intelligence</div><h1 class="mh-name">AI Daily</h1></div><div class="mh-date">{masthead(now)}</div></div></div><hr class="mh-rule"></header>
 <div class="wrap"><nav class="nav-bar" aria-label="Sections and language"><div class="sec-toggles">{nav}</div><div class="lang-toggles"><button class="tab on" id="tab-en" data-lang="en" aria-pressed="true">English</button><button class="tab" id="tab-cn" data-lang="cn" aria-pressed="false">中文</button></div></nav></div></div>
-<main>{''.join(panels)}</main><footer class="footer"><div class="wrap"><div class="fi"><span class="f-brand">AI Daily</span><span class="f-credit"><a href="ARCHIVE_LINK">往期存档 / Archive</a> · {date_en} · {len(items)} sources<br>Adapted from <a href="https://github.com/jazzleg66/AI-Daily">AI-Daily</a> · <a href="https://jialecharloote.github.io/">Charlotte Zhou</a></span></div></div></footer>
+<main>{''.join(panels)}</main><footer class="footer"><div class="wrap"><div class="fi"><span class="f-brand">AI Daily</span><span class="f-credit"><a href="ARCHIVE_LINK">往期存档 / Archive</a> · {date_en} · {len(items)} items<br>Adapted from <a href="https://github.com/jazzleg66/AI-Daily">AI-Daily</a> · <a href="https://jialecharloote.github.io/">Charlotte Zhou</a></span></div></div></footer>
 <script>
+const names={{spotlight:['Spotlight','今日焦点'],youtube:['YouTube Picks','YouTube 精选']}};
 let currentLang='en';
 function updateActiveNav(){{const links=[...document.querySelectorAll('[data-section]')];let active=links[0]?.dataset.section;const threshold=document.querySelector('.site-header').offsetHeight+24;links.forEach(a=>{{const el=document.getElementById('sec-anchor-'+a.dataset.section+'-'+currentLang);if(el&&el.getBoundingClientRect().top<=threshold)active=a.dataset.section;}});links.forEach(a=>a.classList.toggle('on',a.dataset.section===active));}}
-document.querySelectorAll('[data-lang]').forEach(button=>button.addEventListener('click',()=>{{currentLang=button.dataset.lang;document.querySelectorAll('[data-lang]').forEach(b=>{{b.classList.toggle('on',b===button);b.setAttribute('aria-pressed',String(b===button));}});document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='panel-'+currentLang));document.querySelectorAll('[data-section]').forEach(a=>a.href='#sec-anchor-'+a.dataset.section+'-'+currentLang);document.documentElement.lang=currentLang==='cn'?'zh-CN':'en';updateActiveNav();}}));
+function setLanguage(lang){{
+  currentLang=lang;
+  const chinese=lang==='cn';
+  document.documentElement.lang=chinese?'zh-CN':'en';
+  document.querySelectorAll('[data-lang]').forEach(b=>{{
+    b.classList.toggle('on',b.dataset.lang===lang);
+    b.setAttribute('aria-pressed',String(b.dataset.lang===lang));
+  }});
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='panel-'+lang));
+  document.querySelectorAll('[data-section]').forEach(a=>{{
+    a.href='#sec-anchor-'+a.dataset.section+'-'+lang;
+    a.textContent=names[a.dataset.section][Number(chinese)];
+  }});
+  updateActiveNav();
+}}
+function restoreLanguage(){{
+  const anchor=document.getElementById(location.hash.slice(1));
+  if(anchor?.classList.contains('art-sec')){{
+    setLanguage(anchor.id.endsWith('-cn')?'cn':'en');
+    anchor.scrollIntoView({{behavior:'instant'}});
+    return;
+  }}
+  try{{if(localStorage.getItem('ai-daily-language')==='cn')setLanguage('cn');}}catch{{}}
+}}
+document.querySelectorAll('[data-lang]').forEach(button=>button.addEventListener('click',()=>{{
+  const section=document.querySelector('[data-section].on')?.dataset.section;
+  const top=section && document.getElementById('sec-anchor-'+section+'-'+currentLang).getBoundingClientRect().top;
+  setLanguage(button.dataset.lang);
+  try{{localStorage.setItem('ai-daily-language',currentLang);}}catch{{}}
+  if(section && (location.hash.startsWith('#sec-anchor-') || top<0)){{
+    const id='sec-anchor-'+section+'-'+currentLang;
+    history.replaceState(null,'','#'+id);
+    document.getElementById(id).scrollIntoView({{behavior:'instant'}});
+  }}
+}}));
+restoreLanguage();
+window.addEventListener('hashchange',restoreLanguage);
 window.addEventListener('scroll',updateActiveNav,{{passive:true}});window.addEventListener('load',updateActiveNav);
 </script></body></html>'''

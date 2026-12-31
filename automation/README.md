@@ -22,7 +22,8 @@ offline, without generating content or images.
    48 hours old), deduplicate, cap each source, prioritize Greg Isenberg when fresh.
 2. Generate English and Chinese briefs with one structured `gpt-5.4-mini` API call.
    The model receives only source titles/excerpts, cannot add URLs or IDs, and must
-   disclose title-only leads. Videos are not represented as transcript reviews.
+   disclose title-only leads. Video cards pose a question to check while watching. The section discloses
+   that only titles were available. No transcript review is implied.
 3. Generate **two separate `gpt-image-2` illustrations**: Spotlight follows its news
    lead; YouTube follows its video lead. Each uses a different least-recently-used
    enabled style from the original 12-style `styles.json` library. No fixed daily palette.
@@ -33,7 +34,10 @@ offline, without generating content or images.
    publication metadata and the exact bytes of each image.
 
 **X is not configured** in the cloud. The page says so. No account database or cookies
-are copied to GitHub. Feed failures are marked partial/unavailable rather than quiet.
+are copied to GitHub. The Claude articles RSS feed and Anthropic headline links support the current
+site structure. A successful empty feed counts as checked. Failed sources alongside
+successful ones are marked partial, even on days without fresh articles. An alternate
+URL that succeeds recovers the feed. Section counts distinguish items from publishers.
 A failed generation leaves the last successful live edition in place and fails the run.
 
 ## Credentials and operation

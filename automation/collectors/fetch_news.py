@@ -2,8 +2,8 @@
 """Fetch today's AI news from official blogs and independent sources.
 
 Strategy per source:
-  Anthropic   — sitemap.xml (has lastmod dates) + article page og meta
-  Claude Blog — blog listing page (slugs) + article page JSON-LD date + og meta
+  Anthropic   — news headlines and sitemap discovery + verified article dates
+  Claude Blog — official Claude articles RSS
   OpenAI      — RSS feed
   The AI Valley — RSS feed
   Every.to    — 6 newsletter RSS feeds
@@ -119,12 +119,18 @@ def parse_anthropic_page_date(body):
             if dt:
                 return dt
 
+    published = re.search(
+        r'<dt\b[^>]*>\s*Published\s*</dt>\s*<dd\b[^>]*>\s*<time\b[^>]*datetime="([^"]+)"',
+        body, re.I)
+    if published and (stamp := parse_date(published.group(1))):
+        return stamp
+
     title_match = re.search(r'<h1\b[^>]*>.*?</h1>', body, flags=re.S)
     if title_match:
         tail = body[title_match.end():title_match.end() + 1200]
         date_match = re.search(
             r'\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2},\s+\d{4}\b',
-            strip_html(tail),
+            strip_html(re.split(r'<(?:h2|time|dt)\b', tail, maxsplit=1)[0]),
         )
         if date_match:
             return parse_date(date_match.group(0))
@@ -135,13 +141,11 @@ def parse_anthropic_page_date(body):
 # ── RSS / Atom parser ─────────────────────────────────────────────────────────
 
 def parse_rss_or_atom(xml_bytes, source_name, category, today, yesterday):
-    try:
-        root = ET.fromstring(xml_bytes)
-    except ET.ParseError as e:
-        print(f'[XML ERROR] {source_name}: {e}', file=sys.stderr)
-        return []
-
-    tag = root.tag.lower()
+    # A broken feed or HTML error page should try the next URL.
+    root = ET.fromstring(xml_bytes)
+    tag = root.tag.split('}')[-1].lower()
+    if tag not in ('rss', 'feed') or (tag == 'rss' and root.find('channel') is None):
+        raise ValueError('Expected RSS or Atom')
     articles = []
 
     if 'rss' in tag or root.find('channel') is not None:
@@ -152,7 +156,7 @@ def parse_rss_or_atom(xml_bytes, source_name, category, today, yesterday):
         for item in channel.findall('item'):
             title = strip_html(item.findtext('title', ''))
             link  = (item.findtext('link', '') or '').strip()
-            pub   = parse_date(item.findtext('pubDate') or item.findtext('dc:date'))
+            pub   = parse_date(item.findtext('pubDate') or item.findtext('{http://purl.org/dc/elements/1.1/}date'))
             desc  = strip_html(item.findtext('description', ''))
             if not title or not link or not in_window(pub, today, yesterday):
                 continue
@@ -189,6 +193,14 @@ def parse_rss_or_atom(xml_bytes, source_name, category, today, yesterday):
 
 # ── Source fetchers ───────────────────────────────────────────────────────────
 
+def headline_paths(listing):
+    """Article links can point outside /news/. Ignore taxonomy and external links."""
+    for match in re.finditer(r'<a\b[^>]*\bhref="(/[-a-zA-Z0-9_/]+)"[^>]*>(.*?)</a>', listing, re.S):
+        path, content = match.groups()
+        if '//' not in path and re.search(r'<h[2-4]\b', content):
+            yield path
+
+
 def fetch_anthropic(today, yesterday):
     """Discover from News and sitemap, then verify each page's publish date."""
     articles = []
@@ -202,7 +214,7 @@ def fetch_anthropic(today, yesterday):
         listing_has_recent_date = has_window_human_date(listing, today, yesterday)
         candidates.extend(
             f'https://www.anthropic.com{path}'
-            for path in re.findall(r'href="(/news/[a-z0-9][a-z0-9\-]+)"', listing)
+            for path in headline_paths(listing)
         )
     except Exception as e:
         print(f'[WARN] Anthropic News listing: {e}', file=sys.stderr)
@@ -216,7 +228,7 @@ def fetch_anthropic(today, yesterday):
         for url_el in root.findall('.//sm:url', ns):
             loc = url_el.findtext('sm:loc', namespaces=ns) or ''
             mod = url_el.findtext('sm:lastmod', namespaces=ns) or ''
-            if '/news/' in loc and in_window(parse_date(mod), today, yesterday):
+            if loc.startswith('https://www.anthropic.com/news/') and in_window(parse_date(mod), today, yesterday):
                 candidates.append(loc)
     except Exception as e:
         print(f'[WARN] Anthropic sitemap: {e}', file=sys.stderr)
@@ -226,10 +238,13 @@ def fetch_anthropic(today, yesterday):
         print('[FAIL] Anthropic: no listing or sitemap candidates', file=sys.stderr)
         return []
 
+    verified_dates = 0
     for url in candidates:
         try:
             body = fetch(url).decode('utf-8', errors='ignore')
             dt = parse_anthropic_page_date(body)
+            if dt:
+                verified_dates += 1
             if not in_window(dt, today, yesterday):
                 continue
             title_match = re.search(r'<title>([^<|]+)', body)
@@ -245,71 +260,13 @@ def fetch_anthropic(today, yesterday):
         except Exception:
             continue
 
-    if listing_has_recent_date and not articles:
+    if not verified_dates:
+        print('[FAIL] Anthropic: no verified publication dates', file=sys.stderr)
+    elif listing_has_recent_date and not articles:
         print('[FAIL] Anthropic: listing has a current-window date but no article was parsed', file=sys.stderr)
     else:
         print(f'[OK] Anthropic ({len(articles)} articles)', file=sys.stderr)
     return articles
-
-def fetch_claude_blog(today, yesterday):
-    """Blog listing page → top slugs → fetch each article's JSON-LD date + og meta."""
-    articles = []
-    try:
-        body = fetch('https://claude.com/blog').decode('utf-8', errors='ignore')
-        starts = list(re.finditer(
-            r'<div role="listitem" class="blog_cms_item w-dyn-item">',
-            body,
-        ))
-    except Exception as e:
-        print(f'[FAIL] Claude Blog listing: {e}', file=sys.stderr)
-        return []
-
-    cards = []
-    for index, start in enumerate(starts):
-        end = starts[index + 1].start() if index + 1 < len(starts) else len(body)
-        card = body[start.start():end]
-        date_match = re.search(r'fs-list-fieldtype="date"[^>]*>([^<]+)<', card)
-        title_match = re.search(r'card_blog_title[^>]*>(.*?)</div>', card, flags=re.S)
-        url_match = re.search(r'href="(/blog/[a-z0-9][a-z0-9\-]+)"', card)
-        dt = parse_date(strip_html(date_match.group(1)) if date_match else '')
-        if title_match and url_match and in_window(dt, today, yesterday):
-            cards.append((
-                f'https://claude.com{url_match.group(1)}',
-                strip_html(title_match.group(1)),
-                dt,
-            ))
-
-    if not starts:
-        print('[FAIL] Claude Blog: no dated blog cards found', file=sys.stderr)
-        return []
-    if has_window_human_date(body, today, yesterday) and not cards:
-        print('[FAIL] Claude Blog: listing has a current-window date but no card was parsed', file=sys.stderr)
-        return []
-
-    for url, listing_title, dt in cards:
-        try:
-            page = fetch(url).decode('utf-8', errors='ignore')
-            # Listing date is authoritative for discovery; only replace it
-            # when the article has a machine-readable publish date.
-            ld_match = re.search(r'"datePublished"\s*:\s*"([^"]+)"', page)
-            if ld_match:
-                page_dt = parse_date(ld_match.group(1))
-                if page_dt:
-                    dt = page_dt
-
-            title   = get_meta(page, 'og:title').replace(' | Claude', '').replace(' by Anthropic', '').strip() or listing_title
-            summary = get_meta(page, 'og:description')
-            articles.append({
-                "title": title, "url": url, "source": "Claude Blog",
-                "category": "Official Update", "date": format_date(dt),
-                "summary": truncate(summary),
-            })
-        except Exception:
-            continue
-
-    print(f'[OK] Claude Blog ({len(articles)} articles)', file=sys.stderr)
-    return articles
-
 
 def fetch_rss_source(name, category, rss_urls, today, yesterday):
     """Try RSS URLs in order; return articles from first success."""
@@ -326,6 +283,8 @@ def fetch_rss_source(name, category, rss_urls, today, yesterday):
 
 
 RSS_SOURCES = [
+    {"name": "Claude Blog", "category": "Official Update",
+     "rss_urls": ["https://claude.com/resources/articles/rss.xml"]},
     {
         "name": "OpenAI",
         "category": "Official Update",
@@ -404,7 +363,7 @@ def main():
 
     # Sitemap-based sources (parallel-ish via sequential calls — fast enough)
     results.extend(fetch_anthropic(today, yesterday))
-    results.extend(fetch_claude_blog(today, yesterday))
+
 
     # RSS sources
     for src in RSS_SOURCES:
