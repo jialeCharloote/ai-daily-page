@@ -6,7 +6,7 @@
   "compiled_at": "2026-12-30T16:18:45.422210-08:00",
   "item_count": 8,
   "sources": {
-    "news": "ok",
+    "news": "partial",
     "youtube": "ok",
     "x": "not-configured"
   },
@@ -36,6 +36,265 @@
     }
   },
   "source_checked_at": {
-    "news": "2026-12-30T16:35:02.529174-08:00"
+    "news": "2026-12-30T17:08:17.832574-08:00",
+    "youtube": "2026-12-30T17:08:17.832574-08:00"
+  },
+  "source_reports": {
+    "news": [
+      {
+        "name": "Anthropic",
+        "primary": "https://www.anthropic.com/news",
+        "endpoint": "https://www.anthropic.com/news",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-30T17:07:36.619197-08:00"
+      },
+      {
+        "name": "The AI Valley",
+        "primary": "https://www.theaivalley.com/archive",
+        "endpoint": "https://www.theaivalley.com/archive",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-30T17:07:36.038638-08:00"
+      },
+      {
+        "name": "TechCrunch",
+        "primary": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "endpoint": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "fallback": false,
+        "status": "ok",
+        "count": 5,
+        "checked_at": "2026-12-30T17:07:35.813451-08:00"
+      },
+      {
+        "name": "TechRadar",
+        "primary": "https://www.techradar.com/feeds/tag/artificial-intelligence",
+        "endpoint": "https://www.techradar.com/feeds/tag/artificial-intelligence",
+        "fallback": false,
+        "status": "ok",
+        "count": 4,
+        "checked_at": "2026-12-30T17:07:35.961821-08:00"
+      },
+      {
+        "name": "The Decoder",
+        "primary": "https://the-decoder.com/feed/",
+        "endpoint": "https://the-decoder.com/feed/",
+        "fallback": false,
+        "status": "failed",
+        "count": null,
+        "checked_at": "2026-12-30T17:08:17.819141-08:00"
+      },
+      {
+        "name": "Google DeepMind",
+        "primary": "https://deepmind.google/blog/rss.xml",
+        "endpoint": "https://deepmind.google/blog/rss.xml",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-30T17:07:35.892344-08:00"
+      },
+      {
+        "name": "Hugging Face",
+        "primary": "https://huggingface.co/blog/feed.xml",
+        "endpoint": "https://huggingface.co/blog/feed.xml",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-30T17:07:35.922572-08:00"
+      },
+      {
+        "name": "MIT Technology Review",
+        "primary": "https://www.technologyreview.com/topic/artificial-intelligence/feed/",
+        "endpoint": "https://www.technologyreview.com/topic/artificial-intelligence/feed/",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-30T17:07:35.943679-08:00"
+      },
+      {
+        "name": "Claude Blog",
+        "primary": "https://claude.com/resources/articles/rss.xml",
+        "endpoint": "https://claude.com/resources/articles/rss.xml",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-30T17:07:35.987157-08:00"
+      },
+      {
+        "name": "OpenAI",
+        "primary": "https://openai.com/news/rss.xml",
+        "endpoint": "https://openai.com/news/rss.xml",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-30T17:07:36.031522-08:00"
+      },
+      {
+        "name": "smol.ai",
+        "primary": "https://news.smol.ai/rss.xml",
+        "endpoint": "https://news.smol.ai/rss.xml",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-30T17:07:36.150810-08:00"
+      },
+      {
+        "name": "Qwen",
+        "primary": "https://qwenlm.github.io/blog/index.xml",
+        "endpoint": "https://qwenlm.github.io/blog/index.xml",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-30T17:07:36.047082-08:00"
+      },
+      {
+        "name": "SCSP",
+        "primary": "https://scsp222.substack.com/feed",
+        "endpoint": "https://scsp222.substack.com/feed",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-30T17:07:36.078064-08:00"
+      },
+      {
+        "name": "Every.to · Chain Of Thought",
+        "primary": "https://every.to/chain-of-thought/feed",
+        "endpoint": "https://every.to/chain-of-thought/feed",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-30T17:07:36.287821-08:00"
+      },
+      {
+        "name": "Every.to · Napkin Math",
+        "primary": "https://every.to/napkin-math/feed",
+        "endpoint": "https://every.to/napkin-math/feed",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-30T17:07:36.234483-08:00"
+      },
+      {
+        "name": "Every.to · Superorganizers",
+        "primary": "https://every.to/superorganizers/feed",
+        "endpoint": "https://every.to/superorganizers/feed",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-30T17:07:36.318254-08:00"
+      },
+      {
+        "name": "Every.to · Divinations",
+        "primary": "https://every.to/divinations/feed",
+        "endpoint": "https://every.to/divinations/feed",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-30T17:07:36.388443-08:00"
+      },
+      {
+        "name": "Every.to · Context Window",
+        "primary": "https://every.to/context-window/feed",
+        "endpoint": "https://every.to/context-window/feed",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-30T17:07:36.423872-08:00"
+      }
+    ],
+    "youtube": [
+      {
+        "name": "Y Combinator",
+        "primary": "https://www.youtube.com/feeds/videos.xml?channel_id=UCxIJaCMEptJjxmmQgGFsnCg",
+        "endpoint": "https://www.youtube.com/feeds/videos.xml?channel_id=UCxIJaCMEptJjxmmQgGFsnCg",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-30T17:07:35.801653-08:00"
+      },
+      {
+        "name": "Lenny's Podcast",
+        "primary": "https://www.youtube.com/feeds/videos.xml?channel_id=UC6t1O76G0jYXOAoYCm153dA",
+        "endpoint": "https://www.youtube.com/feeds/videos.xml?channel_id=UC6t1O76G0jYXOAoYCm153dA",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-30T17:07:35.816009-08:00"
+      },
+      {
+        "name": "Peter Yang",
+        "primary": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7bn50F_ujOrD6UerbAtlXw",
+        "endpoint": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7bn50F_ujOrD6UerbAtlXw",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-30T17:07:35.910083-08:00"
+      },
+      {
+        "name": "Nate Herk",
+        "primary": "https://www.youtube.com/feeds/videos.xml?channel_id=UC2ojq-nuP8ceeHqiroeKhBA",
+        "endpoint": "https://www.youtube.com/feeds/videos.xml?channel_id=UC2ojq-nuP8ceeHqiroeKhBA",
+        "fallback": false,
+        "status": "ok",
+        "count": 2,
+        "checked_at": "2026-12-30T17:07:35.926332-08:00"
+      },
+      {
+        "name": "Greg Isenberg",
+        "primary": "https://www.youtube.com/feeds/videos.xml?channel_id=UCPjNBjflYl0-HQtUvOx0Ibw",
+        "endpoint": "https://www.youtube.com/feeds/videos.xml?channel_id=UCPjNBjflYl0-HQtUvOx0Ibw",
+        "fallback": false,
+        "status": "ok",
+        "count": 6,
+        "checked_at": "2026-12-30T17:07:35.943316-08:00"
+      },
+      {
+        "name": "Aakash Gupta",
+        "primary": "https://www.youtube.com/feeds/videos.xml?channel_id=UCpvbYcuKFwa9YTo8q5L8QXA",
+        "endpoint": "https://www.youtube.com/feeds/videos.xml?channel_id=UCpvbYcuKFwa9YTo8q5L8QXA",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-30T17:07:35.977577-08:00"
+      },
+      {
+        "name": "Every",
+        "primary": "https://www.youtube.com/feeds/videos.xml?channel_id=UCiJEYFVVhn_oKbAdIAWdNpg",
+        "endpoint": "https://www.youtube.com/feeds/videos.xml?channel_id=UCiJEYFVVhn_oKbAdIAWdNpg",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-30T17:07:36.010398-08:00"
+      },
+      {
+        "name": "Silicon Valley Girl",
+        "primary": "https://www.youtube.com/feeds/videos.xml?channel_id=UCOgUsZMGaAly94NDsiwEFww",
+        "endpoint": "https://www.youtube.com/feeds/videos.xml?channel_id=UCOgUsZMGaAly94NDsiwEFww",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-30T17:07:36.072296-08:00"
+      },
+      {
+        "name": "a16z",
+        "primary": "https://www.youtube.com/feeds/videos.xml?channel_id=UC9cn0TuPq4dnbTY-CBsm8XA",
+        "endpoint": "https://www.youtube.com/feeds/videos.xml?channel_id=UC9cn0TuPq4dnbTY-CBsm8XA",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-30T17:07:36.089064-08:00"
+      },
+      {
+        "name": "Sequoia Capital",
+        "primary": "https://www.youtube.com/feeds/videos.xml?channel_id=UCWrF0oN6unbXrWsTN7RctTw",
+        "endpoint": "https://www.youtube.com/feeds/videos.xml?channel_id=UCWrF0oN6unbXrWsTN7RctTw",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2026-12-30T17:07:36.105457-08:00"
+      }
+    ]
   }
 }
