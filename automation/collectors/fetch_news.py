@@ -5,7 +5,7 @@ Strategy per source:
   Anthropic   — news headlines and sitemap discovery + verified article dates
   Claude Blog — official Claude articles RSS
   OpenAI      — RSS feed
-  The AI Valley — RSS feed
+  The AI Valley — dated newsletter cards in the public archive
   Every.to    — 6 newsletter RSS feeds
   smol.ai     — RSS feed
 
@@ -45,6 +45,10 @@ def fetch(url, timeout=12, retries=3):
             req = urllib.request.Request(url, headers=HEADERS)
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code in (401, 403, 404, 410):
+                raise
+            last_err = e
         except Exception as e:
             last_err = e
     raise last_err
@@ -80,14 +84,6 @@ def parse_date(date_str):
         except ValueError:
             pass
     return None
-
-def has_window_human_date(body, today, yesterday):
-    """Whether page text visibly contains a date in the current digest window."""
-    dates = re.findall(
-        r'\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2},\s+\d{4}\b',
-        body,
-    )
-    return any(in_window(parse_date(value), today, yesterday) for value in dates)
 
 def in_window(dt, today, yesterday):
     if dt is None:
@@ -208,23 +204,44 @@ def headline_paths(listing):
             yield path
 
 
+def card_time(body):
+    match = re.search(r'<time\b([^>]*)>(.*?)</time>', body, re.I | re.S)
+    if not match:
+        return None
+    machine = re.search(r'\bdatetime=["\x27]([^"\x27]+)', match[1], re.I)
+    return (parse_date(machine[1]) if machine else None) or parse_date(strip_html(match[2]))
+
+
+def anthropic_candidates(listing, today, yesterday):
+    """Ignore the newsroom clock. Pair dates with links in the same card."""
+    clean = re.sub(r'<(?:script|style)\b.*?</(?:script|style)>', '', listing, flags=re.S | re.I)
+    paths = list(dict.fromkeys(headline_paths(clean)))
+    dated, current = set(), set()
+    for match in re.finditer(r'<(article|li)\b[^>]*>(.*?)</\1>', clean, re.I | re.S):
+        card = match[2]
+        stamp = card_time(card)
+        if stamp:
+            links = set(headline_paths(card))
+            dated.update(links)
+            if in_window(stamp, today, yesterday):
+                current.update(links)
+    # Undated headlines still get an article-level check.
+    return [p for p in paths if p in current or p not in dated], current, dated
+
+
 def fetch_anthropic(today, yesterday):
     """Discover from News and sitemap, then verify each page's publish date."""
     articles = []
     candidates = []
-    listing_has_recent_date = False
-
-    # The visible listing is the primary discovery source. It is updated for
-    # readers independently of sitemap metadata.
+    expected, dated = set(), set()
+    origin = 'https://www.anthropic.com'
     try:
-        listing = fetch('https://www.anthropic.com/news').decode('utf-8', errors='ignore')
-        listing_has_recent_date = has_window_human_date(listing, today, yesterday)
-        candidates.extend(
-            f'https://www.anthropic.com{path}'
-            for path in headline_paths(listing)
-        )
+        listing = fetch(origin + '/news').decode('utf-8', errors='ignore')
+        paths, current, dated = anthropic_candidates(listing, today, yesterday)
+        expected = {origin + path for path in current}
+        candidates.extend(origin + path for path in paths)
     except Exception as e:
-        print(f'[WARN] Anthropic News listing: {e}', file=sys.stderr)
+        print(f'[WARN] Anthropic News listing: {type(e).__name__}', file=sys.stderr)
 
     # Sitemap is a supplemental discovery source only. Its lastmod must never
     # be presented or used as an article publish date.
@@ -235,21 +252,25 @@ def fetch_anthropic(today, yesterday):
         for url_el in root.findall('.//sm:url', ns):
             loc = url_el.findtext('sm:loc', namespaces=ns) or ''
             mod = url_el.findtext('sm:lastmod', namespaces=ns) or ''
-            if loc.startswith('https://www.anthropic.com/news/') and in_window(parse_date(mod), today, yesterday):
+            if re.fullmatch(r'https://www\.anthropic\.com/news/[a-z0-9-]+/?', loc) and in_window(parse_date(mod), today, yesterday):
                 candidates.append(loc)
     except Exception as e:
         print(f'[WARN] Anthropic sitemap: {e}', file=sys.stderr)
 
     candidates = list(dict.fromkeys(candidates))
+    if not candidates and dated:
+        print(f'[OK] Anthropic (0 articles; {len(dated)} dated headlines checked)', file=sys.stderr)
+        return []
     if not candidates:
         print('[FAIL] Anthropic: no listing or sitemap candidates', file=sys.stderr)
         return []
 
     deadline = time.monotonic() + 200
     verified_dates = 0
+    timed_out = False
     for url in candidates:
         if time.monotonic() > deadline:
-            print('[FAIL] Anthropic: article time budget exhausted', file=sys.stderr)
+            timed_out = True
             break
         try:
             body = fetch(url).decode('utf-8', errors='ignore')
@@ -271,13 +292,51 @@ def fetch_anthropic(today, yesterday):
         except Exception:
             continue
 
-    if not verified_dates:
-        print('[FAIL] Anthropic: no verified publication dates', file=sys.stderr)
-    elif listing_has_recent_date and not articles:
-        print('[FAIL] Anthropic: listing has a current-window date but no article was parsed', file=sys.stderr)
+    missing = expected - {article['url'] for article in articles}
+    if timed_out or missing or (not verified_dates and not dated):
+        print(f'[FAIL] Anthropic: {len(missing)} current headlines unverified; '
+              f'{verified_dates} page dates confirmed; timeout={timed_out}', file=sys.stderr)
     else:
-        print(f'[OK] Anthropic ({len(articles)} articles)', file=sys.stderr)
+        print(f'[OK] Anthropic ({len(articles)} articles; {len(dated)} dated headlines checked)', file=sys.stderr)
     return articles
+
+
+def parse_valley_archive(body, today, yesterday):
+    """Only accept a date and headline inside the same public issue link."""
+    articles, seen = [], set()
+    for match in re.finditer(r'<a\b[^>]*\bhref="(?:https://www\.theaivalley\.com)?(/p/[a-zA-Z0-9_-]+)/?"[^>]*>(.*?)</a>', body, re.S):
+        path, card = match.groups()
+        heading = re.search(r'<h[2-4]\b[^>]*>(.*?)</h[2-4]>', card, re.S)
+        stamp = card_time(card)
+        title = strip_html(heading[1]) if heading else ''
+        if not stamp or not title or path in seen:
+            continue
+        seen.add(path)
+        if not in_window(stamp, today, yesterday):
+            continue
+        excerpt = re.search(r'<p\b[^>]*>(.*?)</p>', card, re.S)
+        row = dict(title=title, url='https://www.theaivalley.com'+path,
+                   source='The AI Valley', category='Independent News', date=format_date(stamp),
+                   summary=truncate(strip_html(excerpt[1])) if excerpt else '')
+        if stamp.time() != datetime.min.time():
+            row['published_at'] = stamp.isoformat()
+        articles.append(row)
+    if not seen:
+        raise ValueError('No dated issue cards')
+    return articles
+
+
+def fetch_valley(today, yesterday):
+    for url in ('https://www.theaivalley.com/archive', 'https://www.theaivalley.com/'):
+        try:
+            rows = parse_valley_archive(fetch(url).decode('utf-8', errors='replace'), today, yesterday)
+            print(f'[OK] The AI Valley ({len(rows)} articles) — {url}', file=sys.stderr)
+            return rows
+        except (OSError, ValueError) as exc:
+            print(f'[SKIP] {url} — {type(exc).__name__}', file=sys.stderr)
+    print('[FAIL] The AI Valley: no readable archive', file=sys.stderr)
+    return []
+
 
 def fetch_rss_source(name, category, rss_urls, today, yesterday):
     """Try RSS URLs in order; return articles from first success."""
@@ -320,14 +379,6 @@ RSS_SOURCES = DAILY_NEWS + [
         ],
     },
     {
-        "name": "The AI Valley",
-        "category": "Independent News",
-        "rss_urls": [
-            "https://www.theaivalley.com/feed/",
-            "https://www.theaivalley.com/feed",
-        ],
-    },
-    {
         "name": "smol.ai",
         "category": "Independent News",
         "rss_urls": [
@@ -348,7 +399,7 @@ RSS_SOURCES = DAILY_NEWS + [
     {
         "name": "SCSP",
         "category": "Independent News",
-        "rss_urls": ["https://scsp222.substack.com/feed"],
+        "rss_urls": ["https://scsp222.substack.com/feed", "https://www.scsp.ai/feed/"],
     },
     # Every.to — newsletter-specific feeds
     {
@@ -390,7 +441,8 @@ def main():
     # A slow listing must not exhaust the timeout for healthy feeds.
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(max_workers=5) as pool:
-        jobs = [(pool.submit(fetch_anthropic, today, yesterday), 'Anthropic')]
+        jobs = [(pool.submit(fetch_anthropic, today, yesterday), 'Anthropic'),
+                (pool.submit(fetch_valley, today, yesterday), 'The AI Valley')]
         for src in RSS_SOURCES:
             job = pool.submit(fetch_rss_source, src['name'], src['category'],
                               src['rss_urls'], today, yesterday)

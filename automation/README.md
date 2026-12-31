@@ -103,3 +103,13 @@ TechCrunch AI, TechRadar AI and The Decoder are collected on every scheduled run
 Their RSS timestamps are retained for precise Pacific dates and freshness checks.
 News selection rotates through publishers before choosing a second story from
 the same source. The cap is eight articles. Missing sources are disclosed.
+
+## Source recovery
+
+Anthropic checks dates attached to individual headlines and confirms publication
+on the article page. The newsroom clock and sitemap modification dates are never
+publication dates. A current headline without a verified article raises a warning.
+The AI Valley uses dated public newsletter links on its archive or home page.
+If the SCSP Substack feed is unavailable, the collector checks the organization's
+own public feed. The two channels can publish different material. The successful
+endpoint is logged and article links retain their original destinations.
