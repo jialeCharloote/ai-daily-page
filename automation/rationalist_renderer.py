@@ -1,5 +1,6 @@
 """The established AI Daily magazine layout, shared by edited and fallback editions."""
 import html
+import re
 from reader_picks import LENSES, top_picks
 from pathlib import Path
 from publication_time import local_time, date_label, masthead, source_date
@@ -37,8 +38,19 @@ def reading_list(picks, editorial, key):
         rows.append(f"""<li><div class="pick-meta"><b>0{n}</b>{label} · {kind}</div>
 <h3><a href="{E(item['url'])}">{E(info['title_'+key])}</a></h3>
 <p>{E(info['why_'+key])}</p><small>{E(item['source'])}</small></li>""")
-    return f"""<section class="picks"><h2>{heading}<span>{why}</span></h2>
-<ol>{''.join(rows)}</ol></section>"""
+    return f"""<details class="picks"><summary><h2>{heading}<span>{why}</span></h2></summary>
+<ol>{''.join(rows)}</ol></details>"""
+
+
+def reader_date(item, lang):
+    text = source_date(item)
+    if lang == 'cn':
+        months = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
+        match = re.fullmatch(r'([A-Z][a-z]{2}) (\d+), (.+)', text)
+        if match and match[1] in months:
+            day = f'{months.index(match[1])+1}月{int(match[2])}日'
+            return f'{match[3]}年{day}' if match[3].isdigit() else f'{day} {match[3]}'
+    return text
 
 
 def render(items,status,day,now,editorial=None):
@@ -47,11 +59,10 @@ def render(items,status,day,now,editorial=None):
     display_day=local_time(now).strftime('%Y-%m-%d')
     mode='edited' if editorial else 'source-list'
     groups=[('spotlight',[i for i in items if i['kind']=='news']),('youtube',[i for i in items if i['kind']=='youtube'])]
-    groups=[(name,group) for name,group in groups if group]
     for name,group in groups:
         priority=(editorial or {}).get(name+'_url')
         if priority: group.sort(key=lambda i: i['url']!=priority)
-    nav=''.join(f'<a class="sec-toggle{" on" if n==0 else ""}" id="sec-{name}" data-section="{name}" href="#sec-anchor-{name}-en">{"Spotlight" if name=="spotlight" else "YouTube Picks"}</a>' for n,(name,_) in enumerate(groups))
+    nav=''.join(f'<a class="sec-toggle{" on" if n==0 else ""}" id="sec-{name}" data-section="{name}" href="#sec-anchor-{name}-en">{"News Picks" if name=="spotlight" else "YouTube Picks"}</a>' for n,(name,_) in enumerate(groups))
     picks=top_picks(items,editorial)
     panels=[]
     for lang in ['en','cn']:
@@ -68,10 +79,18 @@ def render(items,status,day,now,editorial=None):
         sections=[]
         for name,group in groups:
             youtube=name=='youtube'
-            title=('YouTube Picks' if youtube else 'Spotlight') if lang=='en' else ('YouTube 精选' if youtube else '今日焦点')
+            title=('YouTube Picks' if youtube else 'News Picks') if lang=='en' else ('YouTube 精选' if youtube else '新闻精选')
             count = (f'{len(group)} 条' if lang=='cn' else
                      str(len(group)) + (' video' if youtube else ' article') + ('s' if len(group)>1 else ''))
             context = ''
+            if not group:
+                label = status.get('youtube' if youtube else 'news')
+                if label == 'ok':
+                    message = ('No new items in this edition.' if lang=='en' else '本期暂无新内容。')
+                else:
+                    message = ('Feed coverage is incomplete. No items to show.' if lang=='en' else '部分来源暂时不可用，本期暂无收录。')
+                sections.append(f'''<section class="art-sec sec-{name}" id="sec-anchor-{name}-{lang}"><div class="sec"><span class="sec-dot" style="background:var(--{'gold' if youtube else 'blue'})"></span><h2 style="font:inherit">{title}</h2><span class="sec-rule"></span></div><p class="empty-note">{message}</p></section>''')
+                continue
             if youtube:
                 limit = ('Based on titles only. No transcripts reviewed. Claims are the creators’ own.'
                          if lang=='en' else '仅依据视频标题选取，未核对字幕。标题中的观点与数字来自作者。')
@@ -87,31 +106,33 @@ def render(items,status,day,now,editorial=None):
                     elif summary:
                         summary = ('Check while watching · ' if lang=='en' else '观看时留意 · ') + summary
                 impact = ''
-                if item not in picks and override.get('why_'+key):
+                if override.get('why_'+key):
                     label = '为什么值得看' if key=='zh' else 'Why it matters'
-                    impact = f'<p class="impact"><b>{label}</b> · {E(override["why_"+key])}</p>'
+                    impact = f'<details class="impact"><summary>{label}</summary><p>{E(override["why_"+key])}</p></details>'
                 action=('Watch' if youtube else 'Read more') if lang=='en' else ('观看' if youtube else '阅读全文')
-                tag=('Title only' if youtube else 'Source link') if lang=='en' else ('仅标题' if youtube else '原始来源')
+                tag=('Title only' if youtube else 'Article') if lang=='en' else ('仅标题' if youtube else '文章')
                 source=('Source' if lang=='en' else '来源')
+                if item['url'] in (editorial or {}).get('afternoon_urls', []):
+                    source = ('Afternoon update · ' if lang=='en' else '下午新增 · ') + source
                 if n==0:
                     cards.append(f'''<div class="spot-hero {'h-dk' if youtube else 'h-lt'}">
 <img class="hero-img" src="{E((editorial or {}).get('covers',{}).get(name,'youtubepicks.jpg'))}" alt="" width="1536" height="1024">
 <div class="hero-cap"><h3 class="hero-t"><a href="{E(item['url'])}">{E(t)}</a></h3>
 <div class="hero-by">{source} <b>{E(item['source'])}</b></div>
 {('<p class="hero-sum">'+E(summary)+'</p>') if summary else ''}
-{impact}<div class="hero-more"><a href="{E(item['url'])}">{action} <span>&rarr;</span></a></div></div>
-<div class="hero-foot"><span class="hero-tag-cell">{E(source_date(item))}</span><span class="hero-tag-cell">{tag}</span></div></div>''')
+{impact}<div class="hero-more"><a href="{E(item['url'])}" aria-label="{action} · {E(t)}">{action} <span>&rarr;</span></a></div></div>
+<div class="hero-foot"><span class="hero-tag-cell">{E(reader_date(item,lang))}</span><span class="hero-tag-cell">{tag}</span></div></div>''')
                 else:
                     cards.append(f'''<article class="si"><div class="si-body">
 <h3 class="si-title"><a href="{E(item['url'])}">{E(t)}</a></h3>
 <div class="si-by">{source} <b>{E(item['source'])}</b></div>
 {('<p class="si-sum">'+E(summary)+'</p>') if summary else ''}
-{impact}<div class="si-more"><a href="{E(item['url'])}">{action} &rarr;</a></div></div>
-<div class="si-foot"><span class="si-tag">{E(source_date(item))}</span><span class="si-fill"></span></div></article>''')
-            sections.append(f'''<section class="art-sec sec-{name}" id="sec-anchor-{name}-{lang}"><div class="sec"><span class="sec-dot" style="background:var(--{'gold' if youtube else 'blue'})"></span><h2 style="font:inherit">{title}</h2><span class="sec-rule"></span><span style="font-size:10px">{count}</span></div>{context}<div class="spot">{cards[0]}<div class="spot-r">{''.join(cards[1:])}</div></div></section>''')
+{impact}<div class="si-more"><a href="{E(item['url'])}" aria-label="{action} · {E(t)}">{action} &rarr;</a></div></div>
+<div class="si-foot"><span class="si-tag">{E(reader_date(item,lang))}</span><span class="si-fill"></span></div></article>''')
+            sections.append(f'''<section class="art-sec sec-{name}" id="sec-anchor-{name}-{lang}"><div class="sec"><span class="sec-dot" style="background:var(--{'gold' if youtube else 'blue'})"></span><h2 style="font:inherit">{title}</h2><span class="sec-rule"></span><span class="section-count">{count}</span></div>{context}<div class="spot">{cards[0]}<div class="spot-r">{''.join(cards[1:])}</div></div></section>''')
         panels.append(f'''<div class="panel{' on' if lang=='en' else ''}" id="panel-{lang}" lang="{'zh-CN' if lang=='cn' else 'en'}"><div class="wrap">
-<details class="coverage-details"><summary>{mode_label}<span>{compact}</span><span class="details-label">{'Coverage notes' if lang=='en' else '来源说明'} &darr;</span></summary><p>{E(note)}</p></details>
-{reading_list(picks,editorial,key)}{''.join(sections)}</div></div>''')
+<div class="issue-tools"><details class="coverage-details"><summary>{mode_label}<span>{compact}</span><span class="details-label">{'Coverage notes' if lang=='en' else '来源说明'} &darr;</span></summary><p>{E(note)}</p></details>
+{reading_list(picks,editorial,key)}</div>{''.join(sections)}</div></div>''')
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>AI Daily — {date_en}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@300;500&display=swap" rel="stylesheet"><style>{css}</style></head>
@@ -119,9 +140,24 @@ def render(items,status,day,now,editorial=None):
 <div class="wrap"><nav class="nav-bar" aria-label="Sections and language"><div class="sec-toggles">{nav}</div><div class="lang-toggles"><button class="tab on" id="tab-en" data-lang="en" aria-pressed="true">English</button><button class="tab" id="tab-cn" data-lang="cn" aria-pressed="false">中文</button></div></nav></div></div>
 <main>{''.join(panels)}</main><footer class="footer"><div class="wrap"><div class="fi"><span class="f-brand">AI Daily</span><span class="f-credit"><a href="ARCHIVE_LINK">往期存档 / Archive</a> · {date_en} · {len(items)} items<br>Adapted from <a href="https://github.com/jazzleg66/AI-Daily">AI-Daily</a> · <a href="https://jialecharloote.github.io/">Charlotte Zhou</a></span></div></div></footer>
 <script>
-const names={{spotlight:['Spotlight','今日焦点'],youtube:['YouTube Picks','YouTube 精选']}};
+const names={{spotlight:['News Picks','新闻精选'],youtube:['YouTube Picks','YouTube 精选']}};
 let currentLang='en';
-function updateActiveNav(){{const links=[...document.querySelectorAll('[data-section]')];let active=links[0]?.dataset.section;const threshold=document.querySelector('.site-header').offsetHeight+24;links.forEach(a=>{{const el=document.getElementById('sec-anchor-'+a.dataset.section+'-'+currentLang);if(el&&el.getBoundingClientRect().top<=threshold)active=a.dataset.section;}});links.forEach(a=>a.classList.toggle('on',a.dataset.section===active));}}
+function updateActiveNav(){{
+  const links=[...document.querySelectorAll('[data-section]')];
+  let active=links[0].dataset.section;
+  for(const link of links){{
+    const el=document.getElementById('sec-anchor-'+link.dataset.section+'-'+currentLang);
+    if(el.getBoundingClientRect().top<=parseFloat(getComputedStyle(el).scrollMarginTop)+2) active=link.dataset.section;
+  }}
+  if(scrollY>0 && scrollY+innerHeight>=document.documentElement.scrollHeight-2) active=links.at(-1).dataset.section;
+  links.forEach(a=>{{
+    const selected=a.dataset.section===active;
+    a.classList.toggle('on',selected);
+    if(selected) a.setAttribute('aria-current','location'); else a.removeAttribute('aria-current');
+  }});
+}}
+window.addEventListener('resize',updateActiveNav);
+document.addEventListener('toggle',updateActiveNav,true);
 function setLanguage(lang){{
   currentLang=lang;
   const chinese=lang==='cn';

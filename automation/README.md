@@ -1,20 +1,31 @@
 # AI Daily cloud publication
 
 The active publisher is [Publish AI Daily](../.github/workflows/publish-daily.yml).
-It runs in GitHub Actions every day at **08:23 America/Los_Angeles**, including
+It runs in GitHub Actions every day at **08:00 and 16:00 America/Los_Angeles**, including
 Pacific daylight-saving changes. Reader-facing edition dates, archive labels and
 video timestamps use **Pacific Time (PST/PDT)**. Date-only news records retain
 their recorded dates because an exact publication time is not available.
 GitHub scheduling may run late; it is not an exact-time delivery guarantee.
 No Mac, Claude desktop session, local Python environment or login cookies are needed.
 
-Existing edition/cache keys and archive/cover filenames keep their historical
-Beijing-based identifiers to preserve URLs and paid-call checkpoints. They are
-identifiers, not the displayed publication date. `publication-status.json` adds
-`display_day` and `display_timezone`; `compiled_at` retains the same instant with
-its Pacific offset. The collectors' freshness window is unchanged. Run
-`python3 automation/publication_time.py` to refresh existing display metadata
-offline, without generating content or images.
+Both runs use one Pacific calendar day. The archive key is the following ISO date,
+matching existing winter filenames even during daylight saving time. Existing
+URLs remain unchanged. Reader-facing dates always use Pacific time.
+
+At 08:00 the publisher builds a complete edition. At 16:00 it only checks news
+when today's edition exists. The update excludes links already published in
+the morning or prior seven editions by date, and matching normalized headlines
+within the issue. Timed stories must post after the morning collection. For
+date-only stories, include unseen entries dated within the current Pacific
+day's range of source dates. The afternoon batch can add up to eight articles.
+No additions means no page rewrite or model call. New articles receive one
+bilingual editorial call. Existing leads, illustrations and videos are retained.
+Only a previously missing news section needs a new illustration. If no morning
+edition exists, the second slot can produce the full issue.
+
+Manual runs reuse the published page by default. Select `afternoon` to run
+the news check or resume a pending supplement. The same rules for retrying
+failed calls apply. A completed supplement is never appended twice.
 
 ## Pipeline
 

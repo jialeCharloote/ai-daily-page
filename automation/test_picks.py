@@ -74,8 +74,9 @@ class PicksTests(TestCase):
         self.assertEqual(len(top_picks(self.items[:1],ed)),1)
         page = render(self.items,{'news':'ok','youtube':'ok'},'2026-12-21',datetime.now(cloud.BJ),ed)
         self.assertEqual(page.count('class="pick-meta"'),6)
-        self.assertEqual(page.count('&lt;check&gt;'),4)
-        self.assertEqual(page.count('核实'),4)
+        self.assertEqual(page.count('&lt;check&gt;'),7)
+        self.assertEqual(page.count('核实'),7)
+        self.assertEqual(page.count('<details class="impact">'),8)
         self.assertIn('今日必读 · Top 3',page)
 
     def test_reject_incomplete_or_invalid_guidance(self):

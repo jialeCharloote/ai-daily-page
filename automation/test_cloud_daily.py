@@ -19,7 +19,7 @@ class CloudTests(unittest.TestCase):
             {'id':'a','prompt':'A','enabled':True,'last_used':None},
             {'id':'b','prompt':'B','enabled':True,'last_used':None}]})
         now=datetime.now(m.BJ)
-        self.day=now.strftime('%Y-%m-%d')
+        self.day=m.edition_key(now)
         self.items=[{'id':'0','title':'AI research','source':'News','date':now.strftime('%b %d, %Y'),
                      'url':'https://example.com/news','kind':'news','feed_excerpt':'A research update'},
                     {'id':'1','title':'AI workflows','source':'Greg Isenberg','date':now.strftime('%Y-%m-%d %H:%M'),
@@ -96,5 +96,84 @@ class CloudTests(unittest.TestCase):
         with patch.object(m,'collect',return_value=([],'unavailable')):
             with self.assertRaises(ValueError):m.generate(self.repo)
         self.assertEqual((self.repo/'index.html').read_text(),'previous')
+
+    def morning(self, video_only=False):
+        if video_only:
+            self.items=self.items[1:]
+            self.result['items']=self.result['items'][1:]
+            self.result['spotlight_id']=''
+            self.editorial=m.validate_editorial(self.result,self.items)
+        self.seed()
+        with patch.object(m,'make_editorial',return_value=self.editorial),patch.object(m,'make_cover',side_effect=self.cover):
+            m.generate(self.repo)
+        self.file=self.repo/'editions'/f'{self.day}.json'
+        morning=json.loads(self.file.read_text())
+        now=datetime.now(m.BJ)
+        morning['collected_at']=(now-m.timedelta(hours=8)).isoformat()
+        m.save(self.file,morning)
+        self.news=dict(title='Afternoon report',source='News',url='https://example.com/new',
+                       date=now.strftime('%b %d, %Y'),published_at=(now-m.timedelta(hours=1)).isoformat())
+        return morning
+
+    def afternoon_copy(self,items,key):
+        self.assertEqual([i['url'] for i in items],[self.news['url']])
+        return {'items':{self.news['url']:dict(title_en='Afternoon report',title_zh='新报道')},
+                'spotlight_url':self.news['url']}
+
+    def test_afternoon_appends_once_without_changing_leads_or_videos(self):
+        before=self.morning()
+        data=[dict(self.news,url='https://example.com/news?utm_source=RSS',title='Reposted'),
+              self.news,dict(self.news,url='https://example.com/copy',title='Afternoon Report!')]
+        with patch.object(m,'collect',return_value=(data,'ok')) as collect, \
+             patch.object(m,'make_editorial',side_effect=self.afternoon_copy) as edit,patch.object(m,'make_cover') as cover:
+            m.generate(self.repo,afternoon=True)
+            m.generate(self.repo,afternoon=True)
+            collect.assert_called_once_with('news')
+            cover.assert_not_called()
+            edit.assert_called_once()
+        result=json.loads(self.file.read_text())
+        self.assertEqual(result['items'][:-1],before['items'])
+        self.assertEqual(len({r['id'] for r in result['items']}),3)
+        self.assertEqual(result['covers'],before['covers'])
+        self.assertEqual(result['editorial']['spotlight_url'],before['editorial']['spotlight_url'])
+        self.assertEqual(m.verify(self.repo)['item_count'],3)
+        self.assertIn('下午新增',(self.repo/'index.html').read_text())
+        self.assertEqual((self.repo/'archive/index.html').read_text().count(self.day+'.html'),1)
+
+    def test_no_updates_leave_everything_untouched(self):
+        before=self.morning()
+        files={p:p.read_bytes() for p in self.repo.rglob('*') if p.is_file()}
+        for data in ([],[dict(self.news,published_at=before['collected_at'])],
+                     [dict(self.news,url='https://example.com/news?utm_source=x')]):
+            with patch.object(m,'collect',return_value=(data,'ok')),patch.object(m,'api') as api:
+                m.generate(self.repo,afternoon=True)
+                api.assert_not_called()
+        self.assertEqual(files,{p:p.read_bytes() for p in self.repo.rglob('*') if p.is_file()})
+
+    def test_video_only_morning_and_failed_supplement_retry(self):
+        before=self.morning(video_only=True)
+        page=(self.repo/'index.html').read_bytes()
+        with patch.object(m,'collect',return_value=([self.news],'ok')), \
+             patch.object(m,'make_editorial',side_effect=self.afternoon_copy) as edit, \
+             patch.object(m,'make_cover',side_effect=TimeoutError()):
+            with self.assertRaises(TimeoutError):m.generate(self.repo,afternoon=True)
+            with self.assertRaises(RuntimeError):m.generate(self.repo,afternoon=True)
+            edit.assert_called_once()
+        self.assertEqual(page,(self.repo/'index.html').read_bytes())
+        self.assertEqual(before['items'],json.loads(self.file.read_text())['items'])
+        with patch.object(m,'make_cover',side_effect=self.cover) as cover,patch.object(m,'make_editorial') as edit:
+            m.generate(self.repo,afternoon=True,retry_failed=True)
+            cover.assert_called_once()
+            edit.assert_not_called()
+        status=m.verify(self.repo)
+        self.assertEqual(status['item_count'],2)
+        self.assertEqual(status['covers']['youtube']['sha256'],before['covers']['youtube']['sha256'])
+
+    def test_same_pacific_issue_during_summer_winter_and_dst_changes(self):
+        pacific=m.ZoneInfo('America/Los_Angeles')
+        for day in ('2026-07-01','2026-12-31','2026-03-08','2026-11-01'):
+            base=datetime.fromisoformat(day).replace(tzinfo=pacific)
+            self.assertEqual(m.edition_key(base.replace(hour=8)),m.edition_key(base.replace(hour=16)))
+            self.assertNotEqual(m.edition_key(base),m.edition_key(base+m.timedelta(days=1)))
 
 if __name__=='__main__':unittest.main()

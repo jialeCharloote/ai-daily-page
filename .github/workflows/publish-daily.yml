@@ -1,10 +1,17 @@
 name: Publish AI Daily
 on:
   schedule:
-    - cron: '23 8 * * *'
+    - cron: '0 8 * * *'
+      timezone: America/Los_Angeles
+    - cron: '0 16 * * *'
       timezone: America/Los_Angeles
   workflow_dispatch:
     inputs:
+      afternoon:
+        description: 'Check for additional news in the current Pacific edition'
+        type: boolean
+        required: false
+        default: false
       retry_failed:
         description: 'Retry previously failed paid calls for today (successful calls are reused)'
         type: boolean
@@ -40,9 +47,11 @@ jobs:
         id: daily
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          AFTERNOON: ${{ github.event.schedule == '0 16 * * *' || inputs.afternoon == true }}
           RETRY_FAILED: ${{ inputs.retry_failed }}
         run: |
           args=()
+          if [ "$AFTERNOON" = "true" ]; then args+=(--afternoon); fi
           if [ "$RETRY_FAILED" = "true" ]; then args+=(--retry-failed); fi
           python automation/cloud_daily.py "${args[@]}"
       - name: Persist completed work and call checkpoints

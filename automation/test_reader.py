@@ -45,7 +45,10 @@ class ReaderTests(TestCase):
         self.assertEqual(page.count('未核对字幕'), 1)
         self.assertEqual(page.count('观看时留意'), 2)
         self.assertIn('&lt;script&gt;问题', page)
-        self.assertNotIn('id="sec-spotlight"', page)
+        self.assertIn('id="sec-spotlight"', page)
+        self.assertIn('id="sec-anchor-spotlight-cn"', page)
+        self.assertIn('class="empty-note"', page)
+        self.assertEqual(page.count('class="hero-img"'), 2)
 
 
 class DailyNewsTests(TestCase):

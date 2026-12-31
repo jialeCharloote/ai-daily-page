@@ -159,14 +159,15 @@ def parse_rss_or_atom(xml_bytes, source_name, category, today, yesterday):
         for item in channel.findall('item'):
             title = strip_html(item.findtext('title', ''))
             link  = (item.findtext('link', '') or '').strip()
-            pub   = parse_date(item.findtext('pubDate') or item.findtext('{http://purl.org/dc/elements/1.1/}date'))
+            pub_raw = item.findtext('pubDate') or item.findtext('{http://purl.org/dc/elements/1.1/}date')
+            pub = parse_date(pub_raw)
             desc  = strip_html(item.findtext('description', ''))
             if not title or not link or not in_window(pub, today, yesterday):
                 continue
             articles.append({
                 "title": title, "url": link, "source": source_name,
                 "category": category, "date": format_date(pub),
-                **({"published_at": pub.isoformat()} if source_name in DAILY_NAMES else {}),
+                **({"published_at": pub.isoformat()} if pub_raw and re.search(r'\d{1,2}:\d{2}', pub_raw) else {}),
                 "summary": truncate(desc),
             })
     else:
@@ -183,14 +184,15 @@ def parse_rss_or_atom(xml_bytes, source_name, category, today, yesterday):
                 sum_el = entry.find(f'{ns}content')
             title = strip_html(title_el.text if title_el is not None else '')
             link  = (link_el.get('href', '') if link_el is not None else '').strip()
-            pub   = parse_date(pub_el.text if pub_el is not None else '')
+            pub_raw = pub_el.text if pub_el is not None else ''
+            pub = parse_date(pub_raw)
             desc  = strip_html(sum_el.text if sum_el is not None else '')
             if not title or not link or not in_window(pub, today, yesterday):
                 continue
             articles.append({
                 "title": title, "url": link, "source": source_name,
                 "category": category, "date": format_date(pub),
-                **({"published_at": pub.isoformat()} if source_name in DAILY_NAMES else {}),
+                **({"published_at": pub.isoformat()} if pub_raw and re.search(r'\d{1,2}:\d{2}', pub_raw) else {}),
                 "summary": truncate(desc),
             })
     return articles
@@ -299,8 +301,6 @@ DAILY_NEWS = [
     {"name": "The Decoder", "category": "Independent News",
      "rss_urls": ["https://the-decoder.com/feed/"]},
 ]
-
-DAILY_NAMES = {source["name"] for source in DAILY_NEWS}
 
 RSS_SOURCES = DAILY_NEWS + [
     {"name": "Google DeepMind", "category": "Official Update",

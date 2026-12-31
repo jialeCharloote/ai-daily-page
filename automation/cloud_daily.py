@@ -8,7 +8,7 @@ so ordinary workflow reruns cannot silently repeat image or editorial charges.
 import argparse
 import base64
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime
+from datetime import datetime, timedelta
 import hashlib
 import importlib.util
 import json
@@ -26,7 +26,7 @@ spec = importlib.util.spec_from_file_location('fallback', HERE / 'publish-fallba
 fallback = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(fallback)
 from publication_time import refresh_display, local_time
-from reader_picks import published_keys, LENSES
+from reader_picks import published_keys, story_key, LENSES
 BJ = ZoneInfo('Asia/Shanghai')
 ROLES = ('spotlight', 'youtube')
 TEXT_MODEL = 'gpt-5.4-mini'
@@ -71,11 +71,49 @@ def collect(kind):
         return [], 'unavailable'
 
 
-def collect_inputs(runtime, day, now, previous=()):
+def edition_key(now):
+    # Keep the historical winter filename convention, including during PDT.
+    return (local_time(now).date() + timedelta(days=1)).isoformat()
+
+
+def new_articles(rows, morning, now):
+    cutoff = datetime.fromisoformat(morning['collected_at'])
+    def headline(row):
+        return re.sub(r'[^\w]+', '', row['title'].casefold())
+    seen = {headline(row) for row in morning['items']}
+    for row in rows:
+        try:
+            if row.get('published_at'):
+                stamp = datetime.fromisoformat(row['published_at'])
+                if not cutoff < stamp <= now:
+                    continue
+            else:
+                # No precise time: admit unseen dates covering this Pacific day.
+                date = datetime.strptime(row['date'], '%b %d, %Y').date()
+                if not local_time(now).date() <= date <= now.astimezone(BJ).date():
+                    continue
+            title = headline(row)
+            if title and title not in seen:
+                seen.add(title)
+                yield row
+        except (ValueError, TypeError, KeyError):
+            continue
+
+
+def collect_inputs(runtime, day, now, previous=(), morning=None):
     folder = runtime/'data'/day
     folder.mkdir(parents=True, exist_ok=True)
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        results = dict(zip(('news','youtube'), pool.map(collect, ('news','youtube'))))
+    if morning is None:
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            results = dict(zip(('news','youtube'), pool.map(collect, ('news','youtube'))))
+    else:
+        rows, health = collect('news')
+        if health not in ('ok', 'partial'):
+            raise RuntimeError('Afternoon news feeds unavailable')
+        fresh = list(new_articles(rows, morning, datetime.now(BJ)))
+        if not fresh:
+            return [], {'news':health}
+        results = {'news':(fresh, health)}
     manifest = {'sources': {'x': {'status': 'not-configured'}}}
     summaries = {}
     for kind,(data,status) in results.items():
@@ -218,40 +256,17 @@ def make_cover(key, style, lead, role):
     return binary,prompt
 
 
-def generate(repo, retry_failed=False):
-    now = datetime.now(BJ)
-    day = now.strftime('%Y-%m-%d')
-    state_path = repo/'editions'/f'{day}.json'
-    state = json.loads(state_path.read_text()) if state_path.exists() else {'day':day,'covers':{}}
-    key = os.environ.get('OPENAI_API_KEY','').strip()
-    if not key: raise ValueError('OPENAI_API_KEY secret is missing')
-    if state.get('published'):
-        status = json.loads((repo/'publication-status.json').read_text())
-        if status.get('display_timezone') != 'America/Los_Angeles':
-            refresh_display(repo)
-        verify(repo)
-        print('Edition already published; no additional model or image calls.')
-        return
-    if not state.get('items'):
-        with tempfile.TemporaryDirectory() as temp:
-            items,status = collect_inputs(Path(temp),day,now,published_keys(repo,day))
-        if not items:
-            verify(repo)
-            print('Only previously published links found. Keeping the last edition without paid calls.')
-            return
-        state.update(items=items,sources=status,collected_at=now.isoformat())
-        save(state_path,state)
+def prepare(repo, day, state_path, checkpoint, state, key, retry_failed):
+    """Persist each paid attempt independently of the visible morning edition."""
     items = state['items']
-    # Prevent publication of a prior day's cache after midnight rollover.
-    if state['day'] != day: raise ValueError('Wrong edition cache date')
     if not state.get('editorial'):
         if state.get('editorial_attempted') and not retry_failed:
             raise RuntimeError('Editorial attempt already recorded; use retry_failed after checking the run')
         state['editorial_attempted'] = True
-        save(state_path,state)
+        save(state_path,checkpoint)
         state['editorial'] = make_editorial(items,key)
         state['text_model'] = TEXT_MODEL
-        save(state_path,state)
+        save(state_path,checkpoint)
     editorial = state['editorial']
     styles_path = repo/'automation/styles.json'
     styles = json.loads(styles_path.read_text())
@@ -268,7 +283,7 @@ def generate(repo, retry_failed=False):
         record = {'attempted':True,'status':'pending','style':style['id'],
                   'source_url':lead['url'],'theme':lead['title'],'model':IMAGE_MODEL}
         state['covers'][role] = record
-        save(state_path,state)
+        save(state_path,checkpoint)
         binary,prompt = make_cover(key,style,lead,role)
         name = f'{day}-{role}.jpg'
         (repo/'covers').mkdir(exist_ok=True)
@@ -277,31 +292,84 @@ def generate(repo, retry_failed=False):
                       generated_at=datetime.now(BJ).isoformat())
         style.update(last_used=day,uses=style.get('uses',0)+1)
         save(styles_path,styles)
-        save(state_path,state)
+        save(state_path,checkpoint)
         print(role+' cover generated with '+style['id'],flush=True)
+
+
+def generate(repo, retry_failed=False, afternoon=False):
+    now = datetime.now(BJ)
+    day = edition_key(now)
+    state_path = repo/'editions'/f'{day}.json'
+    state = json.loads(state_path.read_text()) if state_path.exists() else {'day':day,'covers':{}}
+    if state['day'] != day:
+        raise ValueError('Wrong edition cache date')
+    key = os.environ.get('OPENAI_API_KEY','').strip()
+    if not key:
+        raise ValueError('OPENAI_API_KEY secret is missing')
+    if state.get('published'):
+        status = json.loads((repo/'publication-status.json').read_text())
+        if status.get('display_timezone') != 'America/Los_Angeles':
+            refresh_display(repo)
+        status = verify(repo)
+        if not afternoon or state.get('afternoon_at'):
+            print('Edition already published; no additional model or image calls.')
+            return
+        if status['day'] != day or status['display_day'] != local_time(now).date().isoformat():
+            raise ValueError('Cannot append to another Pacific edition')
+        if 'pending_news' not in state:
+            seen = published_keys(repo,day) | {story_key(i['url']) for i in state['items']}
+            with tempfile.TemporaryDirectory() as temp:
+                additions, health = collect_inputs(Path(temp),day,now,seen,morning=state)
+            if not additions:
+                print('No new articles. Preserving the morning edition without paid calls.')
+                return
+            next_id = 1 + max(int(row['id']) for row in state['items'])
+            for n, row in enumerate(additions, next_id):
+                row['id'] = str(n)
+            state['pending_news'] = dict(items=additions, health=health['news'],
+                                         covers=dict(state['covers']))
+            save(state_path,state)
+        batch = state['pending_news']
+        prepare(repo,day,state_path,state,batch,key,retry_failed)
+        state['items'].extend(batch['items'])
+        state['editorial']['items'].update(batch['editorial']['items'])
+        state['editorial'].setdefault('spotlight_url',batch['editorial']['spotlight_url'])
+        state['covers'] = batch['covers']
+        state['sources']['news'] = batch['health']
+        state['afternoon_at'] = now.isoformat()
+        state['editorial']['afternoon_urls'] = [row['url'] for row in batch['items']]
+        del state['pending_news']
+    else:
+        # If the morning run was missed, produce a complete edition once.
+        if not state.get('items'):
+            with tempfile.TemporaryDirectory() as temp:
+                items,status = collect_inputs(Path(temp),day,now,published_keys(repo,day))
+            if not items:
+                verify(repo)
+                print('Only previously published links found. Preserving the last edition.')
+                return
+            state.update(items=items,sources=status,collected_at=now.isoformat())
+            save(state_path,state)
+        prepare(repo,day,state_path,state,state,key,retry_failed)
+    editorial = state['editorial']
+    items = state['items']
     records = list(state['covers'].values())
     if len(records)>1 and len({r['sha256'] for r in records})!=len(records):
         raise ValueError('Section covers must be different images')
     editorial['covers'] = {role:'covers/'+record['file'] for role,record in state['covers'].items()}
-    # Renderer and freshness selection are shared with the tested local version.
-    with tempfile.TemporaryDirectory() as temp:
-        runtime = Path(temp)
-        folder = runtime/'data'/day
-        for kind in ('news','youtube'):
-            rows = [dict(row,published=row['date'],channel=row['source']) for row in items if row['kind']==kind]
-            save(folder/(kind+'.json'),rows)
-        save(folder/'fetch-status.json',{'sources':{k:{'status':v} for k,v in state['sources'].items()}})
-        # Use the actual current time to check timestamps of the just-written files.
-        paths = fallback.build(runtime,repo,day,datetime.now(BJ),editorial,replace_edited=True)
+    finished = datetime.now(BJ)
+    if edition_key(finished) != day:
+        raise ValueError('Pacific date changed during publication')
+    fallback.write_edition(repo,day,finished,items,state['sources'],editorial)
     status_path = repo/'publication-status.json'
     status = json.loads(status_path.read_text())
     status.update(publisher='github-actions',covers={r:{k:v for k,v in v.items() if k!='prompt'} for r,v in state['covers'].items()})
     save(status_path,status)
     save(repo/'covers'/f'{day}-sections.json',{'day':day,'sections':state['covers']})
     verify(repo)
-    state['published'] = datetime.now(BJ).isoformat()
+    state.setdefault('published',finished.isoformat())
     save(state_path,state)
-    print('Published '+day+' with '+str(len(items))+' sources and '+str(len(records))+' distinct covers.')
+    print(f'Published {day} with {len(items)} items and {len(records)} distinct covers.')
 
 
 def verify(repo):
@@ -333,11 +401,12 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--repo',type=Path,default=HERE.parent)
     parser.add_argument('--retry-failed',action='store_true')
+    parser.add_argument('--afternoon',action='store_true')
     parser.add_argument('--verify',action='store_true')
     args = parser.parse_args()
     try:
         if args.verify: verify(args.repo)
-        else: generate(args.repo,args.retry_failed)
+        else: generate(args.repo,args.retry_failed,args.afternoon)
     except Exception as exc:
         # No response bodies, key values or stack dumps containing request data.
         print(f'::error::Daily publication stopped ({type(exc).__name__}); the previous live edition is preserved.',file=sys.stderr)

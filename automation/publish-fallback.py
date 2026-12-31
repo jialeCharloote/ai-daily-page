@@ -101,6 +101,14 @@ def build(root, repo, day, now=None, editorial=None, replace_edited=False):
     items = [item for item in items if item['url'] not in excluded]
     if not items:
         raise ValueError('No items remain after editorial selection')
+    return write_edition(repo, day, now, items, status, editorial)
+
+
+def write_edition(repo, day, now, items, status, editorial):
+    # The cloud may combine two already screened batches. Do not reapply
+    # freshness or per-source limits to the morning's published selections.
+    datetime.strptime(day, '%Y-%m-%d')
+    existing = repo / 'archive' / (day + '.html')
     mode = 'edited' if editorial else 'source-list'
     page = render(items, status, day, now, editorial)
     archive_index=repo/'archive/index.html'
