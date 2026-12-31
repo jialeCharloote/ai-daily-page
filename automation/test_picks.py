@@ -33,7 +33,7 @@ class SelectionTests(TestCase):
         day = now.date().isoformat()
         rows = [dict(title='Item', source='News', date=now.strftime('%b %d, %Y'),
                      url=f'https://example.org/{i}?utm_medium=rss') for i in range(6)]
-        with TemporaryDirectory() as tmp, patch.object(cloud, 'collect', side_effect=lambda k: (rows if k=='news' else [],'ok')):
+        with TemporaryDirectory() as tmp, patch.object(cloud, 'collect', side_effect=lambda k: (rows if k=='news' else [],'ok',[])):
             items,_ = cloud.collect_inputs(Path(tmp),day,now,{story_key(f'https://example.org/{i}') for i in range(3)})
         self.assertEqual([i['url'] for i in items], [r['url'] for r in rows[3:]])
 

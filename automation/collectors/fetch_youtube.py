@@ -42,6 +42,8 @@ def fetch_rss(channel_id, retries=3):
 
 def parse_feed(name, xml_data, today, yesterday, beijing_tz):
     root = ET.fromstring(xml_data)
+    if root.tag != '{'+NS['atom']+'}feed':
+        raise ValueError('Expected a YouTube Atom feed')
     videos = []
     for entry in root.findall('atom:entry', NS):
         title_el = entry.find('atom:title', NS)
@@ -65,18 +67,24 @@ def main():
     today = datetime.now(beijing_tz).date()
     yesterday = today - timedelta(days=1)
 
-    results = []
+    results, reports = [], []
     for name, channel_id in CHANNELS.items():
+        endpoint = f'https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}'
+        report = dict(name=name, primary=endpoint, endpoint=endpoint, fallback=False,
+                      status='failed', count=None)
         try:
             xml_data = fetch_rss(channel_id)
             videos = parse_feed(name, xml_data, today, yesterday, beijing_tz)
             results.extend(videos)
+            report.update(status='ok', count=len(videos))
             print(f"[OK] {name}: {len(videos)} fresh videos", file=sys.stderr)
         except Exception as exc:
             print(f"[FAIL] {name}: {type(exc).__name__}", file=sys.stderr)
-            continue
+        report['checked_at'] = datetime.now(timezone.utc).isoformat()
+        reports.append(report)
 
-    sys.stdout.buffer.write(json.dumps(results, ensure_ascii=False).encode('utf-8'))
+    output = {'items':results,'sources':reports} if '--report' in sys.argv else results
+    sys.stdout.buffer.write(json.dumps(output, ensure_ascii=False).encode('utf-8'))
     sys.stdout.buffer.write(b'\n')
 
 if __name__ == "__main__":

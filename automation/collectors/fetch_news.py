@@ -229,7 +229,7 @@ def anthropic_candidates(listing, today, yesterday):
     return [p for p in paths if p in current or p not in dated], current, dated
 
 
-def fetch_anthropic(today, yesterday):
+def fetch_anthropic(today, yesterday, report=None):
     """Discover from News and sitemap, then verify each page's publish date."""
     articles = []
     candidates = []
@@ -243,6 +243,7 @@ def fetch_anthropic(today, yesterday):
     except Exception as e:
         print(f'[WARN] Anthropic News listing: {type(e).__name__}', file=sys.stderr)
 
+    listing_available = bool(candidates or dated)
     # Sitemap is a supplemental discovery source only. Its lastmod must never
     # be presented or used as an article publish date.
     try:
@@ -258,10 +259,14 @@ def fetch_anthropic(today, yesterday):
         print(f'[WARN] Anthropic sitemap: {e}', file=sys.stderr)
 
     candidates = list(dict.fromkeys(candidates))
+    if report is not None and not listing_available and candidates:
+        report.update(fallback=True, endpoint=origin+'/sitemap.xml')
     if not candidates and dated:
         print(f'[OK] Anthropic (0 articles; {len(dated)} dated headlines checked)', file=sys.stderr)
         return []
     if not candidates:
+        if report is not None:
+            report['status'] = 'failed'
         print('[FAIL] Anthropic: no listing or sitemap candidates', file=sys.stderr)
         return []
 
@@ -294,6 +299,8 @@ def fetch_anthropic(today, yesterday):
 
     missing = expected - {article['url'] for article in articles}
     if timed_out or missing or (not verified_dates and not dated):
+        if report is not None:
+            report['status'] = 'partial' if articles or verified_dates or dated else 'failed'
         print(f'[FAIL] Anthropic: {len(missing)} current headlines unverified; '
               f'{verified_dates} page dates confirmed; timeout={timed_out}', file=sys.stderr)
     else:
@@ -326,28 +333,39 @@ def parse_valley_archive(body, today, yesterday):
     return articles
 
 
-def fetch_valley(today, yesterday):
-    for url in ('https://www.theaivalley.com/archive', 'https://www.theaivalley.com/'):
+VALLEY_URLS = ('https://www.theaivalley.com/archive', 'https://www.theaivalley.com/')
+
+
+def fetch_valley(today, yesterday, report=None):
+    for url in VALLEY_URLS:
         try:
             rows = parse_valley_archive(fetch(url).decode('utf-8', errors='replace'), today, yesterday)
+            if report is not None:
+                report.update(endpoint=url, fallback=url != VALLEY_URLS[0])
             print(f'[OK] The AI Valley ({len(rows)} articles) — {url}', file=sys.stderr)
             return rows
         except (OSError, ValueError) as exc:
             print(f'[SKIP] {url} — {type(exc).__name__}', file=sys.stderr)
+    if report is not None:
+        report['status'] = 'failed'
     print('[FAIL] The AI Valley: no readable archive', file=sys.stderr)
     return []
 
 
-def fetch_rss_source(name, category, rss_urls, today, yesterday):
+def fetch_rss_source(name, category, rss_urls, today, yesterday, report=None):
     """Try RSS URLs in order; return articles from first success."""
     for url in rss_urls:
         try:
             xml_bytes = fetch(url)
             articles = parse_rss_or_atom(xml_bytes, name, category, today, yesterday)
+            if report is not None:
+                report.update(endpoint=url, fallback=url != rss_urls[0])
             print(f'[OK] {name} ({len(articles)} articles) — {url}', file=sys.stderr)
             return articles
         except Exception as e:
             print(f'[SKIP] {url} — {e}', file=sys.stderr)
+    if report is not None:
+        report['status'] = 'failed'
     print(f'[FAIL] {name} — no RSS URL succeeded', file=sys.stderr)
     return []
 
@@ -432,26 +450,42 @@ RSS_SOURCES = DAILY_NEWS + [
 
 # ── Main ──────────────────────────────────────────────────────────────────────
 
+def sources():
+    yield 'Anthropic', 'https://www.anthropic.com/news', fetch_anthropic, ()
+    yield 'The AI Valley', VALLEY_URLS[0], fetch_valley, ()
+    for src in RSS_SOURCES:
+        url = src['rss_urls'][0]
+        label = src['name']
+        if label == 'Every.to':
+            label += ' · ' + url.split('/')[-2].replace('-', ' ').title()
+        yield label, url, fetch_rss_source, (src['name'], src['category'], src['rss_urls'])
+
+
+def run_source(spec, today, yesterday):
+    label, primary, function, args = spec
+    report = dict(name=label, primary=primary, endpoint=primary, fallback=False, status='ok')
+    try:
+        rows = function(*args, today, yesterday, report=report)
+    except Exception as exc:
+        print(f'[FAIL] {label}: {type(exc).__name__}', file=sys.stderr)
+        rows = []
+        report['status'] = 'failed'
+    report['count'] = None if report['status']=='failed' else len(rows)
+    report['checked_at'] = datetime.now(timezone.utc).isoformat()
+    return rows, report
+
+
 def main():
-    today     = datetime.now(BEIJING_TZ).date()
+    today = datetime.now(BEIJING_TZ).date()
     yesterday = today - timedelta(days=1)
-
-    results = []
-
-    # A slow listing must not exhaust the timeout for healthy feeds.
+    results, reports = [], []
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(max_workers=5) as pool:
-        jobs = [(pool.submit(fetch_anthropic, today, yesterday), 'Anthropic'),
-                (pool.submit(fetch_valley, today, yesterday), 'The AI Valley')]
-        for src in RSS_SOURCES:
-            job = pool.submit(fetch_rss_source, src['name'], src['category'],
-                              src['rss_urls'], today, yesterday)
-            jobs.append((job, src['name']))
-        for job, name in jobs:
-            try:
-                results.extend(job.result())
-            except Exception as exc:
-                print(f'[FAIL] {name}: {type(exc).__name__}', file=sys.stderr)
+        jobs = [pool.submit(run_source, spec, today, yesterday) for spec in sources()]
+        for job in jobs:
+            rows, report = job.result()
+            results.extend(rows)
+            reports.append(report)
 
     # Deduplicate by URL
     seen = set()
@@ -466,7 +500,8 @@ def main():
     deduped.sort(key=lambda row: parse_date(row.get('published_at') or row['date']), reverse=True)
     deduped.sort(key=lambda row: order.get(row['category'], 9))
 
-    sys.stdout.buffer.write(json.dumps(deduped, ensure_ascii=False, indent=2).encode('utf-8'))
+    output = {'items':deduped,'sources':reports} if '--report' in sys.argv else deduped
+    sys.stdout.buffer.write(json.dumps(output, ensure_ascii=False, indent=2).encode('utf-8'))
     sys.stdout.buffer.write(b'\n')
 
 

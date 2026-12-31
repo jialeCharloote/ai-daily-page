@@ -104,13 +104,13 @@ def build(root, repo, day, now=None, editorial=None, replace_edited=False):
     return write_edition(repo, day, now, items, status, editorial)
 
 
-def write_edition(repo, day, now, items, status, editorial, checked=None):
+def write_edition(repo, day, now, items, status, editorial, checked=None, reports=None):
     # The cloud may combine two already screened batches. Do not reapply
     # freshness or per-source limits to the morning's published selections.
     datetime.strptime(day, '%Y-%m-%d')
     existing = repo / 'archive' / (day + '.html')
     mode = 'edited' if editorial else 'source-list'
-    page = render(items, status, day, now, editorial, checked)
+    page = render(items, status, day, now, editorial, checked, reports)
     archive_index=repo/'archive/index.html'
     listing=archive_index.read_text()
     listing=re.sub(r'<li>\s*<a href="'+re.escape(day)+r'\.html".*?</li>','',listing,flags=re.S)

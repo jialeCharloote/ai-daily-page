@@ -243,3 +243,30 @@
   .mh-date { font-size:11px; }
   .issue-tools { gap:0 10px; padding-bottom:2px; }
 }
+
+/* Keep the issue compact until readers ask for the feed breakdown. */
+.issue-tools .coverage-details { min-width:0; max-width:100%; }
+.coverage-details[open] { flex-basis:100%; }
+.details-label::after { content:" ↓"; }
+.coverage-details[open] .details-label::after { content:" ↑"; }
+.feed-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:28px; margin:16px 0; }
+.feed-table { width:100%; table-layout:fixed; border-collapse:collapse; text-align:left; font:12px/1.4 var(--mono); font-variant-numeric:tabular-nums; }
+.feed-table caption { text-align:left; padding:0 0 8px; font:600 18px/1.4 var(--serif); }
+.feed-table th,.feed-table td { padding:7px 4px; border-bottom:1px solid #cfc7c2; overflow-wrap:anywhere; }
+.feed-table thead th { border-block:1px solid var(--border); font-weight:500; }
+.feed-table tbody th { font:600 15px/1.3 var(--serif); }
+.feed-table tr>:nth-child(2) { width:18%; }
+.feed-table tr>:nth-child(3) { width:13%; text-align:right; }
+.feed-table tr>:last-child { width:26%; text-align:right; }
+.feed-table .feed-ok td span { color:#156048; }
+.feed-table :is(.feed-failed,.feed-partial) td span { color:#a21a37; font-weight:600; }
+.feed-table .backup { display:inline-block; margin-left:6px; padding:1px 5px; background:var(--gold); color:var(--gold-dark); font:500 11px/1.5 var(--mono); }
+.feed-table small { display:block; margin-top:4px; font:11px/1.45 var(--mono); }
+@media(max-width:980px){.feed-grid { grid-template-columns:1fr; }}
+@media(max-width:480px){
+ .feed-table { font-size:11px; }
+ .feed-table tr>:last-child { width:29%; }
+ .feed-table tbody th { font-size:14px; }
+ .feed-table th,.feed-table td { padding-inline:2px; }
+ .feed-table .backup { display:table; margin:4px 0 0; }
+}

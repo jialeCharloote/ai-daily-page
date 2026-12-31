@@ -93,7 +93,7 @@ class CloudTests(unittest.TestCase):
         self.assertEqual(edit.call_count,1)
     def test_empty_or_failed_feed_preserves_existing_edition(self):
         (self.repo/'index.html').write_text('previous')
-        with patch.object(m,'collect',return_value=([],'unavailable')):
+        with patch.object(m,'collect',return_value=([],'unavailable',[])):
             with self.assertRaises(ValueError):m.generate(self.repo)
         self.assertEqual((self.repo/'index.html').read_text(),'previous')
 
@@ -124,7 +124,7 @@ class CloudTests(unittest.TestCase):
         before=self.morning()
         data=[dict(self.news,url='https://example.com/news?utm_source=RSS',title='Reposted'),
               self.news,dict(self.news,url='https://example.com/copy',title='Afternoon Report!')]
-        with patch.object(m,'collect',return_value=(data,'ok')) as collect, \
+        with patch.object(m,'collect',return_value=(data,'ok',[])) as collect, \
              patch.object(m,'make_editorial',side_effect=self.afternoon_copy) as edit,patch.object(m,'make_cover') as cover:
             m.generate(self.repo,afternoon=True)
             m.generate(self.repo,afternoon=True)
@@ -148,7 +148,7 @@ class CloudTests(unittest.TestCase):
                                  self.file,self.repo/'publication-status.json']}
         for data in ([],[dict(self.news,published_at=before['collected_at'])],
                      [dict(self.news,url='https://example.com/news?utm_source=x')]):
-            with patch.object(m,'collect',return_value=(data,'ok')),patch.object(m,'api') as api:
+            with patch.object(m,'collect',return_value=(data,'ok',[])),patch.object(m,'api') as api:
                 m.generate(self.repo,afternoon=True)
                 api.assert_not_called()
             status=m.verify(self.repo)
@@ -157,13 +157,49 @@ class CloudTests(unittest.TestCase):
             self.assertIn('news',status['source_checked_at'])
             updated=json.loads(self.file.read_text())
             self.assertEqual(updated.pop('source_checked_at'),status['source_checked_at'])
+            self.assertEqual(updated.pop('source_reports'), {'news':[]})
+            before.pop('source_reports',None)
             self.assertEqual(updated,before)
         self.assertEqual(untouched,{p:p.read_bytes() for p in untouched})
+
+    def test_bootstrap_then_news_only_refresh_preserves_channel_details(self):
+        before = self.morning()
+        before.pop('source_reports')
+        m.save(self.file,before)
+        reports = {kind:m.unavailable_reports(kind) for kind in ('news','youtube')}
+        for rows in reports.values():
+            for row in rows:
+                row.update(count=0,status='ok')
+        with patch.object(m,'collect',side_effect=lambda kind: ([], 'ok', reports[kind])),patch.object(m,'api') as api:
+            m.generate(self.repo)
+            api.assert_not_called()
+        meta = m.verify(self.repo)
+        self.assertEqual(meta['source_reports'],reports)
+        self.assertEqual(len(reports['youtube']),10)
+        self.assertEqual(len(reports['news']),18)
+        self.assertEqual(len({row['name'] for row in reports['news']}),18)
+        new = m.unavailable_reports('news')
+        with patch.object(m,'collect',return_value=([], 'unavailable', new)) as collect,patch.object(m,'api') as api:
+            m.generate(self.repo,afternoon=True)
+            api.assert_not_called()
+            collect.assert_called_once_with('news')
+        refreshed = m.verify(self.repo)
+        self.assertEqual(refreshed['source_reports'],{'news':new,'youtube':reports['youtube']})
+        self.assertEqual(json.loads(self.file.read_text())['source_reports'],refreshed['source_reports'])
+        for path in [self.repo/'index.html', self.repo/'archive'/f'{self.day}.html']:
+            page = path.read_text()
+            self.assertEqual(page.count('<table class="feed-table">'),4)
+            self.assertEqual(page.count('class="feed-failed"'),36)
+            self.assertEqual(page.count('class="feed-ok"'),20)
+            self.assertIn('18', page)
+            self.assertIn('YouTube · 10/10', page)
+            self.assertIn('<td>—</td>', page)
+            self.assertIn('<td>0</td>', page)
 
     def test_health_tracks_outage_and_recovery_without_new_items(self):
         self.morning()
         for health in ('partial','unavailable','ok'):
-            with patch.object(m,'collect',return_value=([],health)),patch.object(m,'api') as api:
+            with patch.object(m,'collect',return_value=([],health,[])),patch.object(m,'api') as api:
                 m.generate(self.repo,afternoon=True)
                 api.assert_not_called()
             status=m.verify(self.repo)
@@ -182,7 +218,7 @@ class CloudTests(unittest.TestCase):
         self.morning()
         original=m.verify(self.repo)
         with patch.object(m,'edition_key',return_value='2035-01-01'), \
-             patch.object(m,'collect',side_effect=lambda kind: ([], 'partial' if kind=='youtube' else 'ok')), \
+             patch.object(m,'collect',side_effect=lambda kind: ([], 'partial' if kind=='youtube' else 'ok',[])), \
              patch.object(m,'api') as api:
             m.generate(self.repo)
             api.assert_not_called()
@@ -196,7 +232,7 @@ class CloudTests(unittest.TestCase):
     def test_video_only_morning_and_failed_supplement_retry(self):
         before=self.morning(video_only=True)
         page=(self.repo/'index.html').read_bytes()
-        with patch.object(m,'collect',return_value=([self.news],'ok')), \
+        with patch.object(m,'collect',return_value=([self.news],'ok',[])), \
              patch.object(m,'make_editorial',side_effect=self.afternoon_copy) as edit, \
              patch.object(m,'make_cover',side_effect=TimeoutError()):
             with self.assertRaises(TimeoutError):m.generate(self.repo,afternoon=True)

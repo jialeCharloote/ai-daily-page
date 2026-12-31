@@ -26,10 +26,14 @@ class FeedTests(TestCase):
         self.assertEqual([r['title'] for r in rows], ['Example'])
 
     def test_empty_healthy_feeds_and_recovered_endpoints(self):
-        for log, expected in [('[OK] RSS', 'ok'), ('[SKIP] URL\n[OK] RSS', 'ok'),
-                              ('[FAIL] upstream\n[OK] empty', 'partial'), ('[FAIL] all', 'unavailable')]:
-            with patch.object(cloud_daily.subprocess, 'run', return_value=CompletedProcess([], 0, '[]', log)):
-                self.assertEqual(cloud_daily.collect('news'), ([], expected))
+        import json
+        for states, expected in [(['ok'],'ok'),(['failed','ok'],'partial'),(['partial'],'partial'),(['failed'],'unavailable')]:
+            rows = [dict(status=v, checked_at='2026-12-31T00:00:00+00:00') for v in states]
+            payload = json.dumps({'items':[], 'sources':rows})
+            with patch.object(cloud_daily.subprocess, 'run', return_value=CompletedProcess([],0,payload,'[SKIP] primary')):
+                data, result, reports = cloud_daily.collect('news')
+                self.assertEqual((data,result),([],expected))
+                self.assertEqual([r['status'] for r in reports], states)
 
 
 class ReaderTests(TestCase):
@@ -40,8 +44,8 @@ class ReaderTests(TestCase):
             'summary_zh':'<script>问题</script>', 'summary_en':'What changed?'} for r in items}}
         page = render(items, {'youtube':'ok','news':'partial'}, '2026-12-22',
                       datetime(2026,12,22,12,tzinfo=cloud_daily.BJ), editorial)
-        self.assertIn('News 0 (partial) · Videos 2 · 1 source', page)
-        self.assertIn('视频 2 条 · 1 个来源', page)
+        self.assertIn('News 0 (partial) · Videos 2 · From 1 source', page)
+        self.assertIn('视频 2 条 · 收录自 1 个来源', page)
         self.assertEqual(page.count('未核对字幕'), 1)
         self.assertEqual(page.count('观看时留意'), 2)
         self.assertIn('&lt;script&gt;问题', page)
@@ -68,7 +72,44 @@ class DailyNewsTests(TestCase):
                          url=f'https://example.org/{src}/{n}', published_at=now.isoformat())
                     for src in ('A','B','C','D','E') for n in range(3)]
         with TemporaryDirectory() as tmp, patch.object(cloud_daily, 'collect',
-                side_effect=lambda kind: (articles if kind=='news' else [], 'ok')):
+                side_effect=lambda kind: (articles if kind=='news' else [], 'ok',[])):
             items,_ = cloud_daily.collect_inputs(Path(tmp),now.date().isoformat(),now)
         self.assertEqual([row['source'] for row in items],list('ABCDEABC'))
         self.assertEqual(items[0]['published_at'],now.isoformat())
+
+
+class SourceDetailTests(TestCase):
+    def test_actual_fallback_zero_is_not_failure(self):
+        from rationalist_renderer import source_tables
+        scsp = next(spec for spec in news.sources() if spec[0]=='SCSP')
+        d = date(2026,12,30)
+        with patch.object(news, 'fetch', side_effect=[PermissionError(),b'<rss><channel/></rss>']):
+            rows, record = news.run_source(scsp,d,d)
+        self.assertEqual(rows,[])
+        self.assertEqual(record['status'],'ok')
+        self.assertTrue(record['fallback'])
+        self.assertEqual(record['count'],0)
+        self.assertEqual(record['endpoint'],'https://www.scsp.ai/feed/')
+        for lang, expected in [('en','Fallback'),('cn','备用源')]:
+            markup=source_tables({'news':[record]},lang)
+            self.assertIn(expected,markup)
+            self.assertIn('scsp222.substack.com → scsp.ai',markup)
+        with patch.object(news,'fetch',side_effect=PermissionError()):
+            _, failure = news.run_source(scsp,d,d)
+        self.assertIsNone(failure['count'])
+        self.assertEqual(failure['status'],'failed')
+        self.assertFalse(failure['fallback'])
+
+    def test_primary_success_escaped_labels_and_pacific_daylight_time(self):
+        from rationalist_renderer import source_tables
+        spec = next(spec for spec in news.sources() if spec[0]=='OpenAI')
+        d = date(2026,7,1)
+        feed = b'<rss><channel><item><title>A</title><link>https://example.com/a</link><pubDate>Wed, 01 Jul 2026 12:00:00 GMT</pubDate></item></channel></rss>'
+        with patch.object(news,'fetch',return_value=feed):
+            _, record = news.run_source(spec,d,d)
+        self.assertEqual(record['count'],1)
+        record.update(name='<unsafe>',checked_at='2026-07-01T12:00:00Z')
+        markup = source_tables({'news':[record]},'en')
+        self.assertIn('05:00 PDT',markup)
+        self.assertIn('&lt;unsafe&gt;',markup)
+        self.assertNotIn('Fallback',markup)

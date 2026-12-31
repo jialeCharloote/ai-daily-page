@@ -2,6 +2,7 @@
 import html
 from datetime import datetime
 import re
+from urllib.parse import urlsplit
 from reader_picks import LENSES, top_picks
 from pathlib import Path
 from publication_time import local_time, date_label, masthead, source_date
@@ -21,7 +22,7 @@ def coverage(items, status, lang):
                 label += ' (unavailable)' if lang == 'en' else '（采集不可用）'
         labels.append(label)
     total = len({row['source'] for row in items})
-    labels.append((f'{total} source' + ('s' if total != 1 else '')) if lang == 'en' else f'{total} 个来源')
+    labels.append((f'From {total} source' + ('s' if total != 1 else '')) if lang == 'en' else f'收录自 {total} 个来源')
     return ' · '.join(labels)
 
 
@@ -71,7 +72,46 @@ def check_note(checked, status, lang):
     return '<p class="source-check">'+label+' · '+' · '.join(entries)+'</p>'
 
 
-def render(items,status,day,now,editorial=None,checked=None):
+def source_tables(reports, lang):
+    if not reports or not any(reports.values()):
+        return ''
+    cn = lang == 'cn'
+    labels = {'ok':'正常','failed':'失败','partial':'部分成功'} if cn else {
+        'ok':'OK','failed':'Failed','partial':'Partial'}
+    columns = ('来源','状态','抓取','最近检查') if cn else ('Source','Status','Found','Last check')
+    header = ''.join(f'<th scope="col">{col}</th>' for col in columns)
+    note = ('抓取数是本次时间窗口内、去重和选稿前的条数。0 表示没有新内容，— 表示未能取得结果。时间为美西时间。'
+            if cn else 'Counts cover the collection window before deduplication and selection. Zero means no new items. A dash means no result. All times are Pacific.')
+    tables = []
+    for kind, title in [('news','新闻' if cn else 'News'), ('youtube','YouTube')]:
+        records = reports.get(kind, [])
+        if not records:
+            continue
+        rows = []
+        for r in sorted(records, key=lambda x: (x['status']=='ok',not x['fallback'],x['name'].casefold())):
+            state = r['status']
+            stamp = local_time(datetime.fromisoformat(r['checked_at']))
+            count = '—' if r['count'] is None else str(r['count'])
+            route = ''
+            if r['fallback']:
+                badge = '备用源' if cn else 'Fallback'
+                primary, alternate = urlsplit(r['primary']), urlsplit(r['endpoint'])
+                def address(parts):
+                    if primary.hostname == alternate.hostname:
+                        return parts.path or '/'
+                    return (parts.hostname or '').removeprefix('www.')
+                route = f'<span class="backup">{badge}</span><small>{E(address(primary))} → {E(address(alternate))}</small>'
+            date = f'{stamp.month}月{stamp.day}日' if cn else stamp.strftime('%b %d')
+            rows.append(f"""<tr class="feed-{state}"><th scope="row">{E(r['name'])}{route}</th>
+<td><span>{labels[state]}</span></td><td>{count}</td>
+<td><time datetime="{stamp.isoformat()}">{date}<br>{stamp:%H:%M %Z}</time></td></tr>""")
+        success = sum(r['status']=='ok' for r in records)
+        caption = f'{title} · {success}/{len(records)} ' + ('正常' if cn else 'OK')
+        tables.append(f'<table class="feed-table"><caption>{caption}</caption><thead><tr>{header}</tr></thead><tbody>{"".join(rows)}</tbody></table>')
+    return f'<p class="feed-guide">{note}</p><div class="feed-grid">{"".join(tables)}</div>'
+
+
+def render(items,status,day,now,editorial=None,checked=None,reports=None):
     css=Path(__file__).with_name('rationalist.css').read_text()
     date_en=date_label(now)
     display_day=local_time(now).strftime('%Y-%m-%d')
@@ -149,7 +189,7 @@ def render(items,status,day,now,editorial=None,checked=None):
 <div class="si-foot"><span class="si-tag">{E(reader_date(item,lang))}</span><span class="si-fill"></span></div></article>''')
             sections.append(f'''<section class="art-sec sec-{name}" id="sec-anchor-{name}-{lang}"><div class="sec"><span class="sec-dot" style="background:var(--{'gold' if youtube else 'blue'})"></span><h2 style="font:inherit">{title}</h2><span class="sec-rule"></span><span class="section-count">{count}</span></div>{context}<div class="spot">{cards[0]}<div class="spot-r">{''.join(cards[1:])}</div></div></section>''')
         panels.append(f'''<div class="panel{' on' if lang=='en' else ''}" id="panel-{lang}" lang="{'zh-CN' if lang=='cn' else 'en'}"><div class="wrap">
-<div class="issue-tools"><details class="coverage-details"><summary>{mode_label}<span>{compact}</span><span class="details-label">{'Coverage notes' if lang=='en' else '来源说明'} &darr;</span></summary>{check_note(checked or {},status,lang)}<p>{E(note)}</p></details>
+<div class="issue-tools"><details class="coverage-details"><summary>{mode_label}<span>{compact}</span><span class="details-label">{'Coverage notes' if lang=='en' else '来源说明'}</span></summary>{source_tables(reports,lang) or check_note(checked or {},status,lang)}<p>{E(note)}</p></details>
 {reading_list(picks,editorial,key)}</div>{''.join(sections)}</div></div>''')
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>AI Daily — {date_en}</title>

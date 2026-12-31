@@ -115,3 +115,16 @@ The AI Valley uses dated public newsletter links on its archive or home page.
 If the SCSP Substack feed is unavailable, the collector checks the organization's
 own public feed. The two channels can publish different material. The successful
 endpoint is logged and article links retain their original destinations.
+
+## Expandable source reports
+
+Both collectors accept `--report` to return items and per-feed outcomes. Without
+that flag their original list format is preserved. Counts reflect fresh entries
+before deduplication, editorial caps and selection. Zero is a successful empty
+check. A failed request shows a dash. A successful alternative is marked with
+the configured primary and selected endpoints. Every.to feeds are separate rows.
+
+The bilingual disclosure reads `source_reports` in the edition checkpoint and
+publication status. Times are individual check completion times in Pacific time.
+Afternoon runs replace only news rows. On the first manual publication of an
+older issue without reports, both collectors run once without any paid calls.
