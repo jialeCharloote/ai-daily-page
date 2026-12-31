@@ -1,5 +1,6 @@
 """The established AI Daily magazine layout, shared by edited and fallback editions."""
 import html
+from reader_picks import LENSES, top_picks
 from pathlib import Path
 from publication_time import local_time, date_label, masthead, source_date
 
@@ -22,6 +23,24 @@ def coverage(items, status, lang):
     return ' · '.join(labels)
 
 
+def reading_list(picks, editorial, key):
+    if not picks:
+        return ''
+    cn = key == 'zh'
+    heading = ('今日必读' if cn else 'Today’s picks') + f' · Top {len(picks)}'
+    why = '为什么值得看' if cn else 'Why it matters'
+    rows = []
+    for n, item in enumerate(picks, 1):
+        info = editorial['items'][item['url']]
+        label = LENSES[info['lens']][int(cn)]
+        kind = ('视频 · 仅标题' if cn else 'Video · title only') if item['kind']=='youtube' else ('新闻' if cn else 'News')
+        rows.append(f"""<li><div class="pick-meta"><b>0{n}</b>{label} · {kind}</div>
+<h3><a href="{E(item['url'])}">{E(info['title_'+key])}</a></h3>
+<p>{E(info['why_'+key])}</p><small>{E(item['source'])}</small></li>""")
+    return f"""<section class="picks"><h2>{heading}<span>{why}</span></h2>
+<ol>{''.join(rows)}</ol></section>"""
+
+
 def render(items,status,day,now,editorial=None):
     css=Path(__file__).with_name('rationalist.css').read_text()
     date_en=date_label(now)
@@ -33,6 +52,7 @@ def render(items,status,day,now,editorial=None):
         priority=(editorial or {}).get(name+'_url')
         if priority: group.sort(key=lambda i: i['url']!=priority)
     nav=''.join(f'<a class="sec-toggle{" on" if n==0 else ""}" id="sec-{name}" data-section="{name}" href="#sec-anchor-{name}-en">{"Spotlight" if name=="spotlight" else "YouTube Picks"}</a>' for n,(name,_) in enumerate(groups))
+    picks=top_picks(items,editorial)
     panels=[]
     for lang in ['en','cn']:
         key='zh' if lang=='cn' else 'en'
@@ -66,6 +86,10 @@ def render(items,status,day,now,editorial=None):
                         summary = ''
                     elif summary:
                         summary = ('Check while watching · ' if lang=='en' else '观看时留意 · ') + summary
+                impact = ''
+                if item not in picks and override.get('why_'+key):
+                    label = '为什么值得看' if key=='zh' else 'Why it matters'
+                    impact = f'<p class="impact"><b>{label}</b> · {E(override["why_"+key])}</p>'
                 action=('Watch' if youtube else 'Read more') if lang=='en' else ('观看' if youtube else '阅读全文')
                 tag=('Title only' if youtube else 'Source link') if lang=='en' else ('仅标题' if youtube else '原始来源')
                 source=('Source' if lang=='en' else '来源')
@@ -75,19 +99,19 @@ def render(items,status,day,now,editorial=None):
 <div class="hero-cap"><h3 class="hero-t"><a href="{E(item['url'])}">{E(t)}</a></h3>
 <div class="hero-by">{source} <b>{E(item['source'])}</b></div>
 {('<p class="hero-sum">'+E(summary)+'</p>') if summary else ''}
-<div class="hero-more"><a href="{E(item['url'])}">{action} <span>&rarr;</span></a></div></div>
+{impact}<div class="hero-more"><a href="{E(item['url'])}">{action} <span>&rarr;</span></a></div></div>
 <div class="hero-foot"><span class="hero-tag-cell">{E(source_date(item))}</span><span class="hero-tag-cell">{tag}</span></div></div>''')
                 else:
                     cards.append(f'''<article class="si"><div class="si-body">
 <h3 class="si-title"><a href="{E(item['url'])}">{E(t)}</a></h3>
 <div class="si-by">{source} <b>{E(item['source'])}</b></div>
 {('<p class="si-sum">'+E(summary)+'</p>') if summary else ''}
-<div class="si-more"><a href="{E(item['url'])}">{action} &rarr;</a></div></div>
+{impact}<div class="si-more"><a href="{E(item['url'])}">{action} &rarr;</a></div></div>
 <div class="si-foot"><span class="si-tag">{E(source_date(item))}</span><span class="si-fill"></span></div></article>''')
             sections.append(f'''<section class="art-sec sec-{name}" id="sec-anchor-{name}-{lang}"><div class="sec"><span class="sec-dot" style="background:var(--{'gold' if youtube else 'blue'})"></span><h2 style="font:inherit">{title}</h2><span class="sec-rule"></span><span style="font-size:10px">{count}</span></div>{context}<div class="spot">{cards[0]}<div class="spot-r">{''.join(cards[1:])}</div></div></section>''')
         panels.append(f'''<div class="panel{' on' if lang=='en' else ''}" id="panel-{lang}" lang="{'zh-CN' if lang=='cn' else 'en'}"><div class="wrap">
 <details class="coverage-details"><summary>{mode_label}<span>{compact}</span><span class="details-label">{'Coverage notes' if lang=='en' else '来源说明'} &darr;</span></summary><p>{E(note)}</p></details>
-{''.join(sections)}</div></div>''')
+{reading_list(picks,editorial,key)}{''.join(sections)}</div></div>''')
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>AI Daily — {date_en}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@300;500&display=swap" rel="stylesheet"><style>{css}</style></head>

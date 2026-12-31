@@ -50,19 +50,10 @@
       "kind": "youtube",
       "id": "3",
       "feed_excerpt": ""
-    },
-    {
-      "title": "These 5 Claude Skills Are the New SEO",
-      "source": "Nate Herk",
-      "date": "2026-12-30 01:55",
-      "url": "https://www.youtube.com/watch?v=koGxM6asj0U",
-      "kind": "youtube",
-      "id": "4",
-      "feed_excerpt": ""
     }
   ],
   "sources": {
-    "news": "unavailable",
+    "news": "partial",
     "youtube": "ok",
     "x": "not-configured"
   },
@@ -71,42 +62,53 @@
   "editorial": {
     "items": {
       "https://www.youtube.com/watch?v=HXrD7kddf9A": {
-        "title_en": "The 4 Best AI Startup Ideas to Make $2,740/day in 2027",
-        "title_zh": "2027 年每天赚 2,740 美元的 4 个最佳 AI 创业点子",
-        "summary_en": "Greg Isenberg shares a title-only watch lead about AI startup ideas. No transcript was accessed, so this is just a lead based on the title, not a reviewed video.",
-        "summary_zh": "Greg Isenberg 的标题级观看线索，主题是 AI 创业点子。未获取视频字幕，因此这里只能根据标题给出线索，不能视为已审看内容。"
+        "title_en": "Greg Isenberg’s four AI startup ideas for 2027 and his $2,740 daily target",
+        "title_zh": "Greg Isenberg 的 2027 年 AI 创业提案：4 个点子，日收入目标 2,740 美元",
+        "summary_en": "What price and daily sales volume would each idea need to reach that target?",
+        "summary_zh": "每个点子要卖多少钱、每天成交多少单，才能达到这个目标？",
+        "lens": "investing",
+        "priority": 5,
+        "why_en": "Before valuing an idea, separate the creator’s revenue target from proven sales and subtract acquisition costs.",
+        "why_zh": "评估创业项目时，先区分收入目标和实际订单，再扣除获客成本。"
       },
       "https://www.youtube.com/shorts/EuJ8WNFwaXE": {
-        "title_en": "Best thing we've done is adding our agent to slack",
-        "title_zh": "我们做过最好的事：把代理接入 Slack",
-        "summary_en": "Greg Isenberg has a title-only watch lead about adding an agent to Slack. No transcript was accessed, so this is only a lead based on the title, not a reviewed video.",
-        "summary_zh": "Greg Isenberg 的标题级观看线索，讨论把代理接入 Slack。未获取视频字幕，因此这里只能根据标题给出线索，不能视为已审看内容。"
+        "title_en": "Adding an AI agent to Slack",
+        "title_zh": "把 AI 智能体接入 Slack",
+        "summary_en": "Which Slack messages trigger an action, and who can approve it?",
+        "summary_zh": "哪些消息会触发需要审批的操作？",
+        "lens": "career",
+        "priority": 5,
+        "why_en": "For a portfolio demo, show how a Slack agent handles a request it lacks permission to execute.",
+        "why_zh": "做求职作品集时，演示 Slack 智能体遇到越权请求时怎么处理。"
       },
       "https://www.youtube.com/shorts/eX_L63VC_-M": {
-        "title_en": "My AI Agent runs my Google Search Ads",
-        "title_zh": "我的 AI 代理在运行我的 Google 搜索广告",
-        "summary_en": "Greg Isenberg shares a title-only watch lead on an AI agent managing Google Search Ads. No transcript was accessed, so this is only a lead based on the title, not a reviewed video.",
-        "summary_zh": "Greg Isenberg 的标题级观看线索，内容是让 AI 代理管理 Google 搜索广告。未获取视频字幕，因此这里只能根据标题给出线索，不能视为已审看内容。"
+        "title_en": "Running Google Search ads with an AI agent",
+        "title_zh": "用 AI 智能体管理 Google 搜索广告",
+        "summary_en": "Can the agent change bids or budgets without approval?",
+        "summary_zh": "智能体能否自行调整出价或预算？",
+        "lens": "product",
+        "priority": 4,
+        "why_en": "Set a spending cap and a human approval threshold before connecting an agent to a live ad account.",
+        "why_zh": "把智能体接入真实广告账户前，先设花费上限和人工审批门槛。"
       },
       "https://www.youtube.com/shorts/xvAwwZyyz0A": {
-        "title_en": "Stop Settling for Annoying Problems That AI Can Fix",
-        "title_zh": "别再忍受 AI 本可以解决的烦人问题",
-        "summary_en": "Nate Herk presents a title-only watch lead about problems AI can solve. No transcript was accessed, so this is only a lead based on the title, not a reviewed video.",
-        "summary_zh": "Nate Herk 的标题级观看线索，主题是 AI 可以解决的烦人问题。未获取视频字幕，因此这里只能根据标题给出线索，不能视为已审看内容。"
-      },
-      "https://www.youtube.com/watch?v=koGxM6asj0U": {
-        "title_en": "These 5 Claude Skills Are the New SEO",
-        "title_zh": "这 5 个 Claude 技能就是新的 SEO",
-        "summary_en": "Nate Herk offers a title-only watch lead about Claude skills and SEO. No transcript was accessed, so this is only a lead based on the title, not a reviewed video.",
-        "summary_zh": "Nate Herk 的标题级观看线索，主题是 Claude 技能与 SEO。未获取视频字幕，因此这里只能根据标题给出线索，不能视为已审看内容。"
+        "title_en": "Everyday problems AI could help solve",
+        "title_zh": "哪些日常琐事值得交给 AI？",
+        "summary_en": "How much time does the example save after setup and maintenance?",
+        "summary_zh": "算上配置和维护，还能省多少时间？",
+        "lens": "product",
+        "priority": 5,
+        "why_en": "Time one recurring task for a week before deciding whether to automate it.",
+        "why_zh": "先记录一周内同一件琐事耗费的时间，再决定是否值得自动化。"
       }
     },
     "youtube_url": "https://www.youtube.com/watch?v=HXrD7kddf9A",
-    "coverage_en": "Briefs use dated public feeds. Company claims are attributed; source links let readers verify the original material. X is not configured for this edition.",
-    "coverage_zh": "简报依据带日期的公开来源编写，公司说法注明出处，可通过原始链接核查。本期未配置 X 数据源。",
+    "coverage_en": "Nine RSS endpoints returned no fresh news. Two listings could not be parsed and SCSP denied access. X is not configured.",
+    "coverage_zh": "9 个 RSS 地址在本期窗口内没有新文章。Anthropic 与 Claude 列表解析失败，SCSP 拒绝访问。本期未配置 X。",
     "covers": {
       "youtube": "covers/2026-12-31-youtube.jpg"
-    }
+    },
+    "video_format": "question"
   },
   "text_model": "gpt-5.4-mini",
   "published": "2026-12-31T07:46:09.981348+08:00"

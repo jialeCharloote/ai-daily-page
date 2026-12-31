@@ -26,6 +26,7 @@ spec = importlib.util.spec_from_file_location('fallback', HERE / 'publish-fallba
 fallback = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(fallback)
 from publication_time import refresh_display, local_time
+from reader_picks import published_keys, LENSES
 BJ = ZoneInfo('Asia/Shanghai')
 ROLES = ('spotlight', 'youtube')
 TEXT_MODEL = 'gpt-5.4-mini'
@@ -70,7 +71,7 @@ def collect(kind):
         return [], 'unavailable'
 
 
-def collect_inputs(runtime, day, now):
+def collect_inputs(runtime, day, now, previous=()):
     folder = runtime/'data'/day
     folder.mkdir(parents=True, exist_ok=True)
     with ThreadPoolExecutor(max_workers=2) as pool:
@@ -82,7 +83,7 @@ def collect_inputs(runtime, day, now):
         manifest['sources'][kind] = {'status': status}
         summaries.update({row.get('url'): str(row.get('summary',''))[:1000] for row in data})
     save(folder/'fetch-status.json', manifest)
-    items,status = fallback.select(runtime, day, datetime.now(BJ))
+    items,status = fallback.select(runtime, day, datetime.now(BJ), previous)
     # Greg's in-window videos take precedence. No undated or older item is added.
     items.sort(key=lambda row: (row['kind']!='news', row['source']!='Greg Isenberg'))
     bounded = []
@@ -98,6 +99,9 @@ def editorial_schema(items):
     # Fixed object keys make source completeness a schema guarantee, not merely
     # an instruction the model can omit when producing an arbitrary-length list.
     fields = {name:{'type':'string'} for name in ('title_en','title_zh','summary_en','summary_zh')}
+    fields.update(why_en={'type':'string'}, why_zh={'type':'string'},
+                  lens={'type':'string','enum':list(LENSES)},
+                  priority={'type':'integer','enum':list(range(1,6))})
     brief = {'type':'object','properties':fields,'required':list(fields),'additionalProperties':False}
     ids = [row['id'] for row in items]
     leads = {}
@@ -119,6 +123,11 @@ def validate_editorial(result, items):
         if any(not isinstance(row.get(field),str) or not row[field].strip() or len(row[field])>1200
                for field in ('title_en','title_zh','summary_en','summary_zh')):
             raise ValueError('Invalid editorial text')
+        if (row.get('lens') not in LENSES or type(row.get('priority')) is not int
+                or row['priority'] not in range(1,6)
+                or any(not isinstance(row.get(k), str) or not row[k].strip()
+                       or len(row[k]) > 500 for k in ('why_en','why_zh'))):
+            raise ValueError('Invalid bilingual reading guidance')
         mapped[supplied[row['id']]['url']] = {k:v for k,v in row.items() if k!='id'}
     output = {'items':mapped, 'video_format':'question'}
     for role,kind in (('spotlight','news'),('youtube','youtube')):
@@ -148,11 +157,17 @@ question a viewer could check, grounded only in the title. Do not repeat disclai
 endorse earnings claims or imply that any video was watched. Attribute numerical claims
 to the creator in both titles. For news with excerpts, lead with the concrete change
 and who is affected, only if the excerpt establishes it.
+For each item choose one relevant lens: career, investing or product. Rate priority
+from 1 (niche) to 5 (essential) by novelty, evidence and utility. Favor well-sourced news.
+For why_en (max 22 words) and why_zh (max 45 Chinese characters) give one concrete
+decision or check for a job seeker, investor or AI product builder. Avoid generic praise,
+financial advice, predictions and claims beyond the evidence. For title-only leads use
+a practical question or conditional suggestion distinct from the summary.
 Select one lead ID for news (spotlight_id) and one for youtube (youtube_id), or empty string when
 that section has no items. Prefer actionable applied AI/software/research; prioritize Greg Isenberg
 if available. Output only the requested schema. Never change or invent IDs.'''
     result = api('responses', {'model':TEXT_MODEL, 'store':False,
-        'reasoning':{'effort':'none'},'max_output_tokens':6500,
+        'reasoning':{'effort':'none'},'max_output_tokens':9500,
         'instructions':instruction,'input':json.dumps(items,ensure_ascii=False),
         'text':{'format':{'type':'json_schema','name':'daily_editorial',
                          'strict':True,'schema':editorial_schema(items)}}},key)
@@ -211,7 +226,11 @@ def generate(repo, retry_failed=False):
         return
     if not state.get('items'):
         with tempfile.TemporaryDirectory() as temp:
-            items,status = collect_inputs(Path(temp),day,now)
+            items,status = collect_inputs(Path(temp),day,now,published_keys(repo,day))
+        if not items:
+            verify(repo)
+            print('Only previously published links found. Keeping the last edition without paid calls.')
+            return
         state.update(items=items,sources=status,collected_at=now.isoformat())
         save(state_path,state)
     items = state['items']

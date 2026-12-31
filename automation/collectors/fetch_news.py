@@ -20,6 +20,7 @@ stderr shows per-source status for debugging.
 import html
 import json
 import re
+import gzip
 import sys
 import time
 import urllib.request
@@ -142,6 +143,8 @@ def parse_anthropic_page_date(body):
 
 def parse_rss_or_atom(xml_bytes, source_name, category, today, yesterday):
     # A broken feed or HTML error page should try the next URL.
+    if xml_bytes.startswith(b'\x1f\x8b'):
+        xml_bytes = gzip.decompress(xml_bytes)
     root = ET.fromstring(xml_bytes)
     tag = root.tag.split('}')[-1].lower()
     if tag not in ('rss', 'feed') or (tag == 'rss' and root.find('channel') is None):
@@ -283,6 +286,12 @@ def fetch_rss_source(name, category, rss_urls, today, yesterday):
 
 
 RSS_SOURCES = [
+    {"name": "Google DeepMind", "category": "Official Update",
+     "rss_urls": ["https://deepmind.google/blog/rss.xml"]},
+    {"name": "Hugging Face", "category": "Official Update",
+     "rss_urls": ["https://huggingface.co/blog/feed.xml"]},
+    {"name": "MIT Technology Review", "category": "Independent News",
+     "rss_urls": ["https://www.technologyreview.com/topic/artificial-intelligence/feed/"]},
     {"name": "Claude Blog", "category": "Official Update",
      "rss_urls": ["https://claude.com/resources/articles/rss.xml"]},
     {

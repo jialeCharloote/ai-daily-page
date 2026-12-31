@@ -73,3 +73,17 @@ SITE_URL=https://jialecharloote.github.io/ai-daily-page/ python3 automation/veri
 
 The public collectors are adapted from [jazzleg66/AI-Daily](https://github.com/jazzleg66/AI-Daily).
 Their MIT license is preserved in `collectors/LICENSE`.
+
+## Reading priorities and repeat handling
+
+The daily feed includes Google DeepMind, Hugging Face and MIT Technology Review's AI feed.
+Before applying source limits, compare each link against the prior seven calendar days
+of published editions. Ignore tracking parameters and normalize YouTube video IDs.
+If every fresh link was already featured, preserve the dated live edition and skip
+paid generation. An empty or failed collection still triggers a publication error.
+
+One editorial request supplies bilingual reading guidance for each item and a priority
+from 1 to 5. The first three picks balance priority with section, publisher and topic
+diversity. Fewer items produce a shorter list. Each pick links to its original source.
+The remaining items show their guidance beside the summary. Video-only suggestions
+are based on titles, with no claim of having watched the video.

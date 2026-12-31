@@ -18,6 +18,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from rationalist_renderer import render
+from reader_picks import story_key
 from publication_time import local_time
 
 BJ = ZoneInfo('Asia/Shanghai')
@@ -30,10 +31,11 @@ def atomic(path, text):
         temp = f.name
     os.replace(temp, path)
 
-def select(root, day, now):
+def select(root, day, now, previous=()):
     folder = root / 'data' / day
     manifest = json.loads((folder / 'fetch-status.json').read_text())
-    status, items, seen = {}, [], set()
+    status, items, seen = {}, [], set(previous)
+    repeated = False
     for kind in ('news', 'youtube', 'x'):
         saved = manifest.get('sources', {}).get(kind, {})
         p = folder / (kind + '.json')
@@ -49,7 +51,7 @@ def select(root, day, now):
                 continue
             url = item.get('url', '')
             parsed = urlparse(url)
-            if parsed.scheme != 'https' or not parsed.netloc or parsed.username or parsed.password or url in seen:
+            if parsed.scheme != 'https' or not parsed.netloc or parsed.username or parsed.password:
                 continue
             title = item.get('title', '').strip()
             source = item.get('source', item.get('channel', '')).strip()
@@ -60,12 +62,19 @@ def select(root, day, now):
                 continue
             if not title or not source or not now - timedelta(hours=48) <= stamp <= now + timedelta(minutes=5):
                 continue
+            try:
+                key = story_key(url)
+            except ValueError:
+                continue
+            if key in seen:
+                repeated = True
+                continue
             if counts[source] >= 3:
                 continue
             counts[source] += 1
-            seen.add(url)
+            seen.add(key)
             items.append(dict(title=title, source=source, date=date, url=url, kind=kind))
-    if not items:
+    if not items and not repeated:
         raise ValueError('No fresh, dated items from usable sources; refusing to publish an empty or stale edition')
     return items, status
 

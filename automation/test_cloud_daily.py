@@ -25,7 +25,8 @@ class CloudTests(unittest.TestCase):
                     {'id':'1','title':'AI workflows','source':'Greg Isenberg','date':now.strftime('%Y-%m-%d %H:%M'),
                      'url':'https://youtube.com/watch?v=test','kind':'youtube','feed_excerpt':''}]
         self.result={'items':[{'id':r['id'],'title_en':r['title'],'title_zh':'标题',
-                              'summary_en':'Source-based lead','summary_zh':'来源摘要'} for r in self.items],
+                              'summary_en':'Source-based lead','summary_zh':'来源摘要','priority':4,'lens':'product',
+                              'why_en':'Check the rollout scope.','why_zh':'核对上线范围。'} for r in self.items],
                      'spotlight_id':'0','youtube_id':'1'}
         self.editorial=m.validate_editorial(self.result,self.items)
         self.sources={'news':'ok','youtube':'ok','x':'not-configured'}

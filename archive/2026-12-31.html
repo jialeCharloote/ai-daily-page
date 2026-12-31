@@ -204,12 +204,41 @@
   .art-sec { scroll-margin-top: 120px; }
 }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior: auto; } }
+
+.picks { border-bottom: 1px solid var(--line); margin: 24px 0 12px; }
+.picks h2 { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; font: 600 24px/1.3 var(--serif); }
+.picks h2 span { color: var(--blue); font: 500 12px/1.5 var(--mono); }
+.picks ol { list-style: none; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); padding: 16px 0 24px; }
+.picks li { display: flex; flex-direction: column; overflow-wrap: anywhere; padding: 0 20px; border-left: 1px solid var(--line); }
+.picks li:first-child { padding-left: 0; border-left: 0; }
+.picks li:last-child { padding-right: 0; }
+.pick-meta,.picks small { font: 500 11px/1.5 var(--mono); }
+.pick-meta b { display: inline-block; padding: 2px 6px; margin-right: 10px; background: var(--gold); }
+.picks h3 { margin: 10px 0 6px; font: 600 19px/1.32 var(--serif); }
+.picks p,.impact { font: 15px/1.55 var(--serif); }
+.picks small { margin-top: auto; padding-top: 10px; color: var(--blue); }
+.impact { margin-top: 12px; }
+.h-lt .impact { color: var(--bg); }
+@media(max-width:820px) {
+  .picks ol { display: block; padding: 2px 0; }
+  .picks li,.picks li:first-child { padding: 14px 0; border: 0; }
+  .picks li+li { border-top: 1px dotted var(--line); }
+  .picks h3 { font-size: 17px; margin: 6px 0; }
+  .picks small { padding-top: 5px; }
+}
 </style></head>
 <body data-edition-mode="edited" data-display-day="2026-12-30" data-display-timezone="America/Los_Angeles"><div class="site-header"><header class="masthead"><div class="wrap"><div class="mh"><div><div class="mh-eye">Daily Intelligence</div><h1 class="mh-name">AI Daily</h1></div><div class="mh-date"><time datetime="2026-12-30T15:46:09.976630-08:00">December 30, 2026 · PST<br>issued 15:46 PST</time></div></div></div><hr class="mh-rule"></header>
 <div class="wrap"><nav class="nav-bar" aria-label="Sections and language"><div class="sec-toggles"><a class="sec-toggle on" id="sec-youtube" data-section="youtube" href="#sec-anchor-youtube-en">YouTube Picks</a></div><div class="lang-toggles"><button class="tab on" id="tab-en" data-lang="en" aria-pressed="true">English</button><button class="tab" id="tab-cn" data-lang="cn" aria-pressed="false">中文</button></div></nav></div></div>
 <main><div class="panel on" id="panel-en" lang="en"><div class="wrap">
-<details class="coverage-details"><summary><span>News 0 (unavailable) · Videos 5 · 2 sources</span><span class="details-label">Coverage notes &darr;</span></summary><p>Briefs use dated public feeds. Company claims are attributed; source links let readers verify the original material. X is not configured for this edition. Issue and video times use Pacific Time (PST/PDT). Date-only news labels retain their recorded dates. AI illustrations depict the lead topics.</p></details>
-<section class="art-sec sec-youtube" id="sec-anchor-youtube-en"><div class="sec"><span class="sec-dot" style="background:var(--gold)"></span><h2 style="font:inherit">YouTube Picks</h2><span class="sec-rule"></span><span style="font-size:10px">5 videos</span></div><p class="video-note">Based on titles only. No transcripts reviewed. Claims are the creators’ own.</p><div class="spot"><div class="spot-hero h-dk">
+<details class="coverage-details"><summary><span>News 0 (partial) · Videos 4 · 2 sources</span><span class="details-label">Coverage notes &darr;</span></summary><p>Nine RSS endpoints returned no fresh news. Two listings could not be parsed and SCSP denied access. X is not configured. Issue and video times use Pacific Time (PST/PDT). Date-only news labels retain their recorded dates. AI illustrations depict the lead topics.</p></details>
+<section class="picks"><h2>Today’s picks · Top 3<span>Why it matters</span></h2>
+<ol><li><div class="pick-meta"><b>01</b>Investing · Video · title only</div>
+<h3><a href="https://www.youtube.com/watch?v=HXrD7kddf9A">Greg Isenberg’s four AI startup ideas for 2027 and his $2,740 daily target</a></h3>
+<p>Before valuing an idea, separate the creator’s revenue target from proven sales and subtract acquisition costs.</p><small>Greg Isenberg</small></li><li><div class="pick-meta"><b>02</b>AI products · Video · title only</div>
+<h3><a href="https://www.youtube.com/shorts/xvAwwZyyz0A">Everyday problems AI could help solve</a></h3>
+<p>Time one recurring task for a week before deciding whether to automate it.</p><small>Nate Herk</small></li><li><div class="pick-meta"><b>03</b>Careers · Video · title only</div>
+<h3><a href="https://www.youtube.com/shorts/EuJ8WNFwaXE">Adding an AI agent to Slack</a></h3>
+<p>For a portfolio demo, show how a Slack agent handles a request it lacks permission to execute.</p><small>Greg Isenberg</small></li></ol></section><section class="art-sec sec-youtube" id="sec-anchor-youtube-en"><div class="sec"><span class="sec-dot" style="background:var(--gold)"></span><h2 style="font:inherit">YouTube Picks</h2><span class="sec-rule"></span><span style="font-size:10px">4 videos</span></div><p class="video-note">Based on titles only. No transcripts reviewed. Claims are the creators’ own.</p><div class="spot"><div class="spot-hero h-dk">
 <img class="hero-img" src="../covers/2026-12-31-youtube.jpg" alt="" width="1536" height="1024">
 <div class="hero-cap"><h3 class="hero-t"><a href="https://www.youtube.com/watch?v=HXrD7kddf9A">Greg Isenberg’s four AI startup ideas for 2027 and his $2,740 daily target</a></h3>
 <div class="hero-by">Source <b>Greg Isenberg</b></div>
@@ -224,20 +253,22 @@
 <h3 class="si-title"><a href="https://www.youtube.com/shorts/eX_L63VC_-M">Running Google Search ads with an AI agent</a></h3>
 <div class="si-by">Source <b>Greg Isenberg</b></div>
 <p class="si-sum">Check while watching · Can the agent change bids or budgets without approval?</p>
-<div class="si-more"><a href="https://www.youtube.com/shorts/eX_L63VC_-M">Watch &rarr;</a></div></div>
+<p class="impact"><b>Why it matters</b> · Set a spending cap and a human approval threshold before connecting an agent to a live ad account.</p><div class="si-more"><a href="https://www.youtube.com/shorts/eX_L63VC_-M">Watch &rarr;</a></div></div>
 <div class="si-foot"><span class="si-tag">Dec 29, 18:00 PST</span><span class="si-fill"></span></div></article><article class="si"><div class="si-body">
 <h3 class="si-title"><a href="https://www.youtube.com/shorts/xvAwwZyyz0A">Everyday problems AI could help solve</a></h3>
 <div class="si-by">Source <b>Nate Herk</b></div>
 <p class="si-sum">Check while watching · How much time does the example save after setup and maintenance?</p>
 <div class="si-more"><a href="https://www.youtube.com/shorts/xvAwwZyyz0A">Watch &rarr;</a></div></div>
-<div class="si-foot"><span class="si-tag">Dec 30, 12:49 PST</span><span class="si-fill"></span></div></article><article class="si"><div class="si-body">
-<h3 class="si-title"><a href="https://www.youtube.com/watch?v=koGxM6asj0U">Five Claude skills for search visibility</a></h3>
-<div class="si-by">Source <b>Nate Herk</b></div>
-<p class="si-sum">Check while watching · Which search metrics would show whether the skills worked?</p>
-<div class="si-more"><a href="https://www.youtube.com/watch?v=koGxM6asj0U">Watch &rarr;</a></div></div>
-<div class="si-foot"><span class="si-tag">Dec 29, 09:55 PST</span><span class="si-fill"></span></div></article></div></div></section></div></div><div class="panel" id="panel-cn" lang="zh-CN"><div class="wrap">
-<details class="coverage-details"><summary><span>新闻 0 条（采集不可用） · 视频 5 条 · 2 个来源</span><span class="details-label">来源说明 &darr;</span></summary><p>简报依据带日期的公开来源编写，公司说法注明出处，可通过原始链接核查。本期未配置 X 数据源。 发布与视频时间采用美西时间（PST/PDT）；仅有日期的新闻保留已记录日期，不推算具体时刻。 栏目插画由 AI 根据头条主题生成。</p></details>
-<section class="art-sec sec-youtube" id="sec-anchor-youtube-cn"><div class="sec"><span class="sec-dot" style="background:var(--gold)"></span><h2 style="font:inherit">YouTube 精选</h2><span class="sec-rule"></span><span style="font-size:10px">5 条</span></div><p class="video-note">仅依据视频标题选取，未核对字幕。标题中的观点与数字来自作者。</p><div class="spot"><div class="spot-hero h-dk">
+<div class="si-foot"><span class="si-tag">Dec 30, 12:49 PST</span><span class="si-fill"></span></div></article></div></div></section></div></div><div class="panel" id="panel-cn" lang="zh-CN"><div class="wrap">
+<details class="coverage-details"><summary><span>新闻 0 条（部分来源失败） · 视频 4 条 · 2 个来源</span><span class="details-label">来源说明 &darr;</span></summary><p>9 个 RSS 地址在本期窗口内没有新文章。Anthropic 与 Claude 列表解析失败，SCSP 拒绝访问。本期未配置 X。 发布与视频时间采用美西时间（PST/PDT）；仅有日期的新闻保留已记录日期，不推算具体时刻。 栏目插画由 AI 根据头条主题生成。</p></details>
+<section class="picks"><h2>今日必读 · Top 3<span>为什么值得看</span></h2>
+<ol><li><div class="pick-meta"><b>01</b>投资 · 视频 · 仅标题</div>
+<h3><a href="https://www.youtube.com/watch?v=HXrD7kddf9A">Greg Isenberg 的 2027 年 AI 创业提案：4 个点子，日收入目标 2,740 美元</a></h3>
+<p>评估创业项目时，先区分收入目标和实际订单，再扣除获客成本。</p><small>Greg Isenberg</small></li><li><div class="pick-meta"><b>02</b>AI 产品 · 视频 · 仅标题</div>
+<h3><a href="https://www.youtube.com/shorts/xvAwwZyyz0A">哪些日常琐事值得交给 AI？</a></h3>
+<p>先记录一周内同一件琐事耗费的时间，再决定是否值得自动化。</p><small>Nate Herk</small></li><li><div class="pick-meta"><b>03</b>求职 · 视频 · 仅标题</div>
+<h3><a href="https://www.youtube.com/shorts/EuJ8WNFwaXE">把 AI 智能体接入 Slack</a></h3>
+<p>做求职作品集时，演示 Slack 智能体遇到越权请求时怎么处理。</p><small>Greg Isenberg</small></li></ol></section><section class="art-sec sec-youtube" id="sec-anchor-youtube-cn"><div class="sec"><span class="sec-dot" style="background:var(--gold)"></span><h2 style="font:inherit">YouTube 精选</h2><span class="sec-rule"></span><span style="font-size:10px">4 条</span></div><p class="video-note">仅依据视频标题选取，未核对字幕。标题中的观点与数字来自作者。</p><div class="spot"><div class="spot-hero h-dk">
 <img class="hero-img" src="../covers/2026-12-31-youtube.jpg" alt="" width="1536" height="1024">
 <div class="hero-cap"><h3 class="hero-t"><a href="https://www.youtube.com/watch?v=HXrD7kddf9A">Greg Isenberg 的 2027 年 AI 创业提案：4 个点子，日收入目标 2,740 美元</a></h3>
 <div class="hero-by">来源 <b>Greg Isenberg</b></div>
@@ -252,18 +283,13 @@
 <h3 class="si-title"><a href="https://www.youtube.com/shorts/eX_L63VC_-M">用 AI 智能体管理 Google 搜索广告</a></h3>
 <div class="si-by">来源 <b>Greg Isenberg</b></div>
 <p class="si-sum">观看时留意 · 智能体能否自行调整出价或预算？</p>
-<div class="si-more"><a href="https://www.youtube.com/shorts/eX_L63VC_-M">观看 &rarr;</a></div></div>
+<p class="impact"><b>为什么值得看</b> · 把智能体接入真实广告账户前，先设花费上限和人工审批门槛。</p><div class="si-more"><a href="https://www.youtube.com/shorts/eX_L63VC_-M">观看 &rarr;</a></div></div>
 <div class="si-foot"><span class="si-tag">Dec 29, 18:00 PST</span><span class="si-fill"></span></div></article><article class="si"><div class="si-body">
 <h3 class="si-title"><a href="https://www.youtube.com/shorts/xvAwwZyyz0A">哪些日常琐事值得交给 AI？</a></h3>
 <div class="si-by">来源 <b>Nate Herk</b></div>
 <p class="si-sum">观看时留意 · 算上配置和维护，还能省多少时间？</p>
 <div class="si-more"><a href="https://www.youtube.com/shorts/xvAwwZyyz0A">观看 &rarr;</a></div></div>
-<div class="si-foot"><span class="si-tag">Dec 30, 12:49 PST</span><span class="si-fill"></span></div></article><article class="si"><div class="si-body">
-<h3 class="si-title"><a href="https://www.youtube.com/watch?v=koGxM6asj0U">用 5 项 Claude 技能改善搜索曝光</a></h3>
-<div class="si-by">来源 <b>Nate Herk</b></div>
-<p class="si-sum">观看时留意 · 看哪些搜索指标，才能判断这些技能是否有效？</p>
-<div class="si-more"><a href="https://www.youtube.com/watch?v=koGxM6asj0U">观看 &rarr;</a></div></div>
-<div class="si-foot"><span class="si-tag">Dec 29, 09:55 PST</span><span class="si-fill"></span></div></article></div></div></section></div></div></main><footer class="footer"><div class="wrap"><div class="fi"><span class="f-brand">AI Daily</span><span class="f-credit"><a href="./">往期存档 / Archive</a> · December 30, 2026 · 5 items<br>Adapted from <a href="https://github.com/jazzleg66/AI-Daily">AI-Daily</a> · <a href="https://jialecharloote.github.io/">Charlotte Zhou</a></span></div></div></footer>
+<div class="si-foot"><span class="si-tag">Dec 30, 12:49 PST</span><span class="si-fill"></span></div></article></div></div></section></div></div></main><footer class="footer"><div class="wrap"><div class="fi"><span class="f-brand">AI Daily</span><span class="f-credit"><a href="./">往期存档 / Archive</a> · December 30, 2026 · 4 items<br>Adapted from <a href="https://github.com/jazzleg66/AI-Daily">AI-Daily</a> · <a href="https://jialecharloote.github.io/">Charlotte Zhou</a></span></div></div></footer>
 <script>
 const names={spotlight:['Spotlight','今日焦点'],youtube:['YouTube Picks','YouTube 精选']};
 let currentLang='en';

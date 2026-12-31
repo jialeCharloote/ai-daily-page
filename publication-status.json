@@ -4,9 +4,9 @@
   "display_timezone": "America/Los_Angeles",
   "mode": "edited",
   "compiled_at": "2026-12-30T15:46:09.976630-08:00",
-  "item_count": 5,
+  "item_count": 4,
   "sources": {
-    "news": "unavailable",
+    "news": "partial",
     "youtube": "ok",
     "x": "not-configured"
   },
