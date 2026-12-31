@@ -104,7 +104,7 @@
     }
   ],
   "sources": {
-    "news": "partial",
+    "news": "ok",
     "youtube": "ok",
     "x": "not-configured"
   },
@@ -207,7 +207,7 @@
   "published": "2026-12-31T07:46:09.981348+08:00",
   "updated_at": "2026-12-31T08:18:45.422210+08:00",
   "source_checked_at": {
-    "news": "2026-12-30T17:08:17.832574-08:00",
+    "news": "2026-12-30T17:09:03.466571-08:00",
     "youtube": "2026-12-30T17:08:17.832574-08:00"
   },
   "source_reports": {
@@ -219,7 +219,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-30T17:07:36.619197-08:00"
+        "checked_at": "2026-12-30T17:09:03.387387-08:00"
       },
       {
         "name": "The AI Valley",
@@ -228,7 +228,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-30T17:07:36.038638-08:00"
+        "checked_at": "2026-12-30T17:09:02.655927-08:00"
       },
       {
         "name": "TechCrunch",
@@ -237,7 +237,7 @@
         "fallback": false,
         "status": "ok",
         "count": 5,
-        "checked_at": "2026-12-30T17:07:35.813451-08:00"
+        "checked_at": "2026-12-30T17:09:02.308222-08:00"
       },
       {
         "name": "TechRadar",
@@ -246,16 +246,16 @@
         "fallback": false,
         "status": "ok",
         "count": 4,
-        "checked_at": "2026-12-30T17:07:35.961821-08:00"
+        "checked_at": "2026-12-30T17:09:02.579221-08:00"
       },
       {
         "name": "The Decoder",
         "primary": "https://the-decoder.com/feed/",
         "endpoint": "https://the-decoder.com/feed/",
         "fallback": false,
-        "status": "failed",
-        "count": null,
-        "checked_at": "2026-12-30T17:08:17.819141-08:00"
+        "status": "ok",
+        "count": 9,
+        "checked_at": "2026-12-30T17:09:03.019489-08:00"
       },
       {
         "name": "Google DeepMind",
@@ -264,7 +264,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-30T17:07:35.892344-08:00"
+        "checked_at": "2026-12-30T17:09:02.482272-08:00"
       },
       {
         "name": "Hugging Face",
@@ -273,7 +273,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-30T17:07:35.922572-08:00"
+        "checked_at": "2026-12-30T17:09:02.594639-08:00"
       },
       {
         "name": "MIT Technology Review",
@@ -282,7 +282,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-30T17:07:35.943679-08:00"
+        "checked_at": "2026-12-30T17:09:02.720008-08:00"
       },
       {
         "name": "Claude Blog",
@@ -291,7 +291,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-30T17:07:35.987157-08:00"
+        "checked_at": "2026-12-30T17:09:02.799088-08:00"
       },
       {
         "name": "OpenAI",
@@ -300,7 +300,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-30T17:07:36.031522-08:00"
+        "checked_at": "2026-12-30T17:09:02.872329-08:00"
       },
       {
         "name": "smol.ai",
@@ -309,7 +309,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-30T17:07:36.150810-08:00"
+        "checked_at": "2026-12-30T17:09:02.994522-08:00"
       },
       {
         "name": "Qwen",
@@ -318,16 +318,16 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-30T17:07:36.047082-08:00"
+        "checked_at": "2026-12-30T17:09:02.875686-08:00"
       },
       {
         "name": "SCSP",
         "primary": "https://scsp222.substack.com/feed",
-        "endpoint": "https://scsp222.substack.com/feed",
-        "fallback": false,
+        "endpoint": "https://www.scsp.ai/feed/",
+        "fallback": true,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-30T17:07:36.078064-08:00"
+        "checked_at": "2026-12-30T17:09:03.178035-08:00"
       },
       {
         "name": "Every.to · Chain Of Thought",
@@ -336,7 +336,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-30T17:07:36.287821-08:00"
+        "checked_at": "2026-12-30T17:09:03.177141-08:00"
       },
       {
         "name": "Every.to · Napkin Math",
@@ -345,7 +345,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-30T17:07:36.234483-08:00"
+        "checked_at": "2026-12-30T17:09:03.445551-08:00"
       },
       {
         "name": "Every.to · Superorganizers",
@@ -354,7 +354,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-30T17:07:36.318254-08:00"
+        "checked_at": "2026-12-30T17:09:03.454157-08:00"
       },
       {
         "name": "Every.to · Divinations",
@@ -363,7 +363,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-30T17:07:36.388443-08:00"
+        "checked_at": "2026-12-30T17:09:03.431060-08:00"
       },
       {
         "name": "Every.to · Context Window",
@@ -372,7 +372,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-30T17:07:36.423872-08:00"
+        "checked_at": "2026-12-30T17:09:03.448033-08:00"
       }
     ],
     "youtube": [
