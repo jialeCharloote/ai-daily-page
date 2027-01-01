@@ -131,6 +131,16 @@
       "kind": "youtube",
       "id": "10",
       "feed_excerpt": ""
+    },
+    {
+      "title": "2027 and the Right Speed for AI Adoption",
+      "source": "SCSP",
+      "date": "Jan 01, 2027",
+      "url": "https://scsp222.substack.com/p/2027-and-the-right-speed-for-ai-adoption",
+      "kind": "news",
+      "published_at": "2026-12-31T22:16:23+00:00",
+      "id": "11",
+      "feed_excerpt": "Hello, I’m Ylli Bajraktari, President and CEO of the Special Competitive Studies Project."
     }
   ],
   "sources": {
@@ -147,7 +157,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-31T13:39:33.786156-08:00"
+        "checked_at": "2026-12-31T22:25:24.100111-08:00"
       },
       {
         "name": "The AI Valley",
@@ -156,7 +166,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-31T13:39:32.869451-08:00"
+        "checked_at": "2026-12-31T22:25:23.615090-08:00"
       },
       {
         "name": "TechCrunch",
@@ -165,7 +175,7 @@
         "fallback": false,
         "status": "ok",
         "count": 2,
-        "checked_at": "2026-12-31T13:39:32.515897-08:00"
+        "checked_at": "2026-12-31T22:25:23.229037-08:00"
       },
       {
         "name": "TechRadar",
@@ -174,7 +184,7 @@
         "fallback": false,
         "status": "ok",
         "count": 2,
-        "checked_at": "2026-12-31T13:39:32.727733-08:00"
+        "checked_at": "2026-12-31T22:25:23.421978-08:00"
       },
       {
         "name": "The Decoder",
@@ -183,7 +193,7 @@
         "fallback": false,
         "status": "ok",
         "count": 8,
-        "checked_at": "2026-12-31T13:39:33.439389-08:00"
+        "checked_at": "2026-12-31T22:25:24.107601-08:00"
       },
       {
         "name": "Google DeepMind",
@@ -192,7 +202,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-31T13:39:32.604024-08:00"
+        "checked_at": "2026-12-31T22:25:23.417795-08:00"
       },
       {
         "name": "Hugging Face",
@@ -201,7 +211,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-31T13:39:32.705757-08:00"
+        "checked_at": "2026-12-31T22:25:23.524215-08:00"
       },
       {
         "name": "MIT Technology Review",
@@ -210,7 +220,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-31T13:39:32.774494-08:00"
+        "checked_at": "2026-12-31T22:25:23.479238-08:00"
       },
       {
         "name": "Claude Blog",
@@ -219,7 +229,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-31T13:39:32.925980-08:00"
+        "checked_at": "2026-12-31T22:25:23.678552-08:00"
       },
       {
         "name": "OpenAI",
@@ -228,7 +238,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-31T13:39:32.862258-08:00"
+        "checked_at": "2026-12-31T22:25:23.657536-08:00"
       },
       {
         "name": "smol.ai",
@@ -237,7 +247,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-31T13:39:32.988955-08:00"
+        "checked_at": "2026-12-31T22:25:23.823449-08:00"
       },
       {
         "name": "Qwen",
@@ -246,16 +256,16 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-31T13:39:32.892744-08:00"
+        "checked_at": "2026-12-31T22:25:23.692458-08:00"
       },
       {
         "name": "SCSP",
         "primary": "https://scsp222.substack.com/feed",
-        "endpoint": "https://www.scsp.ai/feed/",
-        "fallback": true,
+        "endpoint": "https://scsp222.substack.com/feed",
+        "fallback": false,
         "status": "ok",
-        "count": 0,
-        "checked_at": "2026-12-31T13:39:33.025726-08:00"
+        "count": 1,
+        "checked_at": "2026-12-31T22:25:23.757283-08:00"
       },
       {
         "name": "Every.to · Chain Of Thought",
@@ -264,7 +274,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-31T13:39:33.217472-08:00"
+        "checked_at": "2026-12-31T22:25:23.955682-08:00"
       },
       {
         "name": "Every.to · Napkin Math",
@@ -273,7 +283,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-31T13:39:33.248218-08:00"
+        "checked_at": "2026-12-31T22:25:23.977713-08:00"
       },
       {
         "name": "Every.to · Superorganizers",
@@ -282,7 +292,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-31T13:39:33.231516-08:00"
+        "checked_at": "2026-12-31T22:25:24.045244-08:00"
       },
       {
         "name": "Every.to · Divinations",
@@ -291,7 +301,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-31T13:39:33.848820-08:00"
+        "checked_at": "2026-12-31T22:25:24.193196-08:00"
       },
       {
         "name": "Every.to · Context Window",
@@ -300,7 +310,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-31T13:39:33.466110-08:00"
+        "checked_at": "2026-12-31T22:25:24.189039-08:00"
       }
     ],
     "youtube": [
@@ -398,7 +408,7 @@
   },
   "collected_at": "2027-01-01T05:39:32.419109+08:00",
   "source_checked_at": {
-    "news": "2026-12-31T13:39:34.103259-08:00",
+    "news": "2026-12-31T22:25:24.208089-08:00",
     "youtube": "2026-12-31T13:39:34.103259-08:00"
   },
   "editorial_attempted": true,
@@ -513,6 +523,16 @@
         "why_zh": "先确认触发事件，再判断是否代表产品或公司风险。",
         "lens": "investing",
         "priority": 2
+      },
+      "https://scsp222.substack.com/p/2027-and-the-right-speed-for-ai-adoption": {
+        "title_en": "2027 and the Right Speed for AI Adoption",
+        "title_zh": "2027年与AI采用的合适速度",
+        "summary_en": "SCSP’s Ylli Bajraktari introduces this piece on AI adoption speed. Based on the excerpt, this is a reading lead tied to the title rather than a detailed article summary.",
+        "summary_zh": "SCSP 的 Ylli Bajraktari 介绍了这篇关于 AI 采用速度的文章。根据摘录，这里仅能作为标题导读，无法展开具体内容。",
+        "why_en": "Check whether your rollout pace matches governance, training, and integration capacity before scaling adoption.",
+        "why_zh": "先核对治理、培训与集成能力是否匹配再推进。",
+        "lens": "product",
+        "priority": 3
       }
     },
     "video_format": "question",
@@ -523,8 +543,12 @@
     "covers": {
       "spotlight": "covers/2027-01-01-spotlight.jpg",
       "youtube": "covers/2027-01-01-youtube.jpg"
-    }
+    },
+    "afternoon_urls": [
+      "https://scsp222.substack.com/p/2027-and-the-right-speed-for-ai-adoption"
+    ]
   },
   "text_model": "gpt-5.4-mini",
-  "published": "2027-01-01T05:40:31.547965+08:00"
+  "published": "2027-01-01T05:40:31.547965+08:00",
+  "afternoon_at": "2027-01-01T14:25:23.065647+08:00"
 }
