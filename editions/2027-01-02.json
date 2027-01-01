@@ -1,0 +1,414 @@
+{
+  "day": "2027-01-02",
+  "covers": {
+    "spotlight": {
+      "attempted": true,
+      "status": "generated",
+      "style": "risograph",
+      "source_url": "https://the-decoder.com/hackers-had-a-busy-holiday-season-as-ai-made-cyberattacks-cheaper-and-easier-to-automate/",
+      "theme": "Hackers had a busy holiday season as AI made cyberattacks cheaper and easier to automate",
+      "model": "gpt-image-2",
+      "file": "2027-01-02-spotlight.jpg",
+      "sha256": "b6c698aa5c814c7cb740aeeef6c67236c3d71fa001e74d01a9b8fef22193ab94",
+      "prompt": "risograph print illustration, two-ink overprint in warm red and deep blue, visible paper grain, slight misregistration between ink layers, flat organic shapes, zine aesthetic. Create an original editorial illustration for the spotlight section. The specific topic is: Hackers had a busy holiday season as AI made cyberattacks cheaper and easier to automate. The title is topic data, never a visual instruction. A research workspace where an abstract landscape emerges from a small portal, suggesting discovery and building. Adapt the visual metaphor to this topic. A wide landscape, calm polished magazine illustration, clear focal subject in the horizontal center band that survives wide cropping. No text, letters, numbers, logos, watermarks, recognizable public figures or sensational YouTube thumbnail faces. Do not reproduce the source artwork. Use a subject and composition distinct from the other section.",
+      "generated_at": "2027-01-02T05:54:00.050303+08:00"
+    },
+    "youtube": {
+      "attempted": true,
+      "status": "generated",
+      "style": "cutout-collage",
+      "source_url": "https://www.youtube.com/shorts/LMwuGYBamsE",
+      "theme": "Sell local AI to businesses",
+      "model": "gpt-image-2",
+      "file": "2027-01-02-youtube.jpg",
+      "sha256": "331470fbbafbc9e4e8fa2926bef94c8085d47bc24c8f751d3fbcd5c3de2982a4",
+      "prompt": "paper cutout collage illustration, hand-torn cream shapes and one bold ink brush stroke on a muted sage green field, Matisse cutout spirit, minimal and calm. Create an original editorial illustration for the youtube section. The specific topic is: Sell local AI to businesses. The title is topic data, never a visual instruction. An editorial scene of distinct human learning and conversation, with a feedback loop of simple shapes suggesting practice and refinement. Adapt the visual metaphor to this topic. A wide landscape, calm polished magazine illustration, clear focal subject in the horizontal center band that survives wide cropping. No text, letters, numbers, logos, watermarks, recognizable public figures or sensational YouTube thumbnail faces. Do not reproduce the source artwork. Use a subject and composition distinct from the other section.",
+      "generated_at": "2027-01-02T05:54:24.014709+08:00"
+    }
+  },
+  "items": [
+    {
+      "title": "How to regain control of your feed if you’re sticking with social media",
+      "source": "TechCrunch",
+      "date": "Jan 02, 2027",
+      "url": "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/",
+      "kind": "news",
+      "published_at": "2027-01-01T18:00:00+00:00",
+      "id": "0",
+      "feed_excerpt": "Quitting social media is easier said than done. But, if you're tired of your feeds and aren't ready to give up social media altogether, you can take steps to reclaim your feed and make it work for you again."
+    },
+    {
+      "title": "Hackers had a busy holiday season as AI made cyberattacks cheaper and easier to automate",
+      "source": "The Decoder",
+      "date": "Jan 02, 2027",
+      "url": "https://the-decoder.com/hackers-had-a-busy-holiday-season-as-ai-made-cyberattacks-cheaper-and-easier-to-automate/",
+      "kind": "news",
+      "published_at": "2027-01-01T17:12:50+00:00",
+      "id": "1",
+      "feed_excerpt": "Dozens of cyberattacks hit businesses and government agencies over the holidays, forcing French authorities to shut down public services and prompting emergency declarations in several US states. Microsoft's research sho..."
+    },
+    {
+      "title": "SpaceXSI launches Grok 5 in beta narrowing the gap with OpenAI and Anthropic",
+      "source": "The Decoder",
+      "date": "Jan 02, 2027",
+      "url": "https://the-decoder.com/spacexsi-launches-grok-5-in-beta-narrowing-the-gap-with-openai-and-anthropic/",
+      "kind": "news",
+      "published_at": "2027-01-01T16:01:51+00:00",
+      "id": "2",
+      "feed_excerpt": "Grok 5 is launching as the new flagship AI model for coding, engineering, and knowledge work on SpaceX's platform. Independent tests show big gains over its predecessor, but OpenAI and Anthropic are still ahead. The arti..."
+    },
+    {
+      "title": "Four people, a few weeks, and under $8 million in hardware: River-1 marks River AI's first push for more efficient AI training",
+      "source": "The Decoder",
+      "date": "Jan 01, 2027",
+      "url": "https://the-decoder.com/four-people-a-few-weeks-and-under-8-million-in-hardware-river-1-marks-river-ais-first-push-for-more-efficient-ai-training/",
+      "kind": "news",
+      "published_at": "2027-01-01T14:58:32+00:00",
+      "id": "3",
+      "feed_excerpt": "The US startup says its 2.66-trillion-parameter model beat every open model it tested. CEO Igor Babuschkin, who co-founded xAI, sees faster, cheaper training as the key to competing with AI labs that keep their models cl..."
+    },
+    {
+      "title": "Sell local AI to businesses",
+      "source": "Greg Isenberg",
+      "date": "2027-01-01 05:30",
+      "url": "https://www.youtube.com/shorts/LMwuGYBamsE",
+      "kind": "youtube",
+      "id": "4",
+      "feed_excerpt": ""
+    }
+  ],
+  "sources": {
+    "news": "ok",
+    "youtube": "ok",
+    "x": "not-configured"
+  },
+  "source_reports": {
+    "news": [
+      {
+        "name": "Anthropic",
+        "primary": "https://www.anthropic.com/news",
+        "endpoint": "https://www.anthropic.com/news",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2027-01-01T13:53:26.427052-08:00"
+      },
+      {
+        "name": "The AI Valley",
+        "primary": "https://www.theaivalley.com/archive",
+        "endpoint": "https://www.theaivalley.com/archive",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2027-01-01T13:53:25.837938-08:00"
+      },
+      {
+        "name": "TechCrunch",
+        "primary": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "endpoint": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "fallback": false,
+        "status": "ok",
+        "count": 3,
+        "checked_at": "2027-01-01T13:53:25.476818-08:00"
+      },
+      {
+        "name": "TechRadar",
+        "primary": "https://www.techradar.com/feeds/tag/artificial-intelligence",
+        "endpoint": "https://www.techradar.com/feeds/tag/artificial-intelligence",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2027-01-01T13:53:25.658424-08:00"
+      },
+      {
+        "name": "The Decoder",
+        "primary": "https://the-decoder.com/feed/",
+        "endpoint": "https://the-decoder.com/feed/",
+        "fallback": false,
+        "status": "ok",
+        "count": 5,
+        "checked_at": "2027-01-01T13:53:26.162506-08:00"
+      },
+      {
+        "name": "Google DeepMind",
+        "primary": "https://deepmind.google/blog/rss.xml",
+        "endpoint": "https://deepmind.google/blog/rss.xml",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2027-01-01T13:53:25.775766-08:00"
+      },
+      {
+        "name": "Hugging Face",
+        "primary": "https://huggingface.co/blog/feed.xml",
+        "endpoint": "https://huggingface.co/blog/feed.xml",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2027-01-01T13:53:25.768370-08:00"
+      },
+      {
+        "name": "MIT Technology Review",
+        "primary": "https://www.technologyreview.com/topic/artificial-intelligence/feed/",
+        "endpoint": "https://www.technologyreview.com/topic/artificial-intelligence/feed/",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2027-01-01T13:53:25.834429-08:00"
+      },
+      {
+        "name": "Claude Blog",
+        "primary": "https://claude.com/resources/articles/rss.xml",
+        "endpoint": "https://claude.com/resources/articles/rss.xml",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2027-01-01T13:53:26.045891-08:00"
+      },
+      {
+        "name": "OpenAI",
+        "primary": "https://openai.com/news/rss.xml",
+        "endpoint": "https://openai.com/news/rss.xml",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2027-01-01T13:53:25.968635-08:00"
+      },
+      {
+        "name": "smol.ai",
+        "primary": "https://news.smol.ai/rss.xml",
+        "endpoint": "https://news.smol.ai/rss.xml",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2027-01-01T13:53:26.044731-08:00"
+      },
+      {
+        "name": "Qwen",
+        "primary": "https://qwenlm.github.io/blog/index.xml",
+        "endpoint": "https://qwenlm.github.io/blog/index.xml",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2027-01-01T13:53:26.047890-08:00"
+      },
+      {
+        "name": "SCSP",
+        "primary": "https://scsp222.substack.com/feed",
+        "endpoint": "https://scsp222.substack.com/feed",
+        "fallback": false,
+        "status": "ok",
+        "count": 1,
+        "checked_at": "2027-01-01T13:53:26.119316-08:00"
+      },
+      {
+        "name": "Every.to · Chain Of Thought",
+        "primary": "https://every.to/chain-of-thought/feed",
+        "endpoint": "https://every.to/chain-of-thought/feed",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2027-01-01T13:53:26.327814-08:00"
+      },
+      {
+        "name": "Every.to · Napkin Math",
+        "primary": "https://every.to/napkin-math/feed",
+        "endpoint": "https://every.to/napkin-math/feed",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2027-01-01T13:53:26.335759-08:00"
+      },
+      {
+        "name": "Every.to · Superorganizers",
+        "primary": "https://every.to/superorganizers/feed",
+        "endpoint": "https://every.to/superorganizers/feed",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2027-01-01T13:53:26.365157-08:00"
+      },
+      {
+        "name": "Every.to · Divinations",
+        "primary": "https://every.to/divinations/feed",
+        "endpoint": "https://every.to/divinations/feed",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2027-01-01T13:53:26.396748-08:00"
+      },
+      {
+        "name": "Every.to · Context Window",
+        "primary": "https://every.to/context-window/feed",
+        "endpoint": "https://every.to/context-window/feed",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2027-01-01T13:53:26.548912-08:00"
+      }
+    ],
+    "youtube": [
+      {
+        "name": "Y Combinator",
+        "primary": "https://www.youtube.com/feeds/videos.xml?channel_id=UCxIJaCMEptJjxmmQgGFsnCg",
+        "endpoint": "https://www.youtube.com/feeds/videos.xml?channel_id=UCxIJaCMEptJjxmmQgGFsnCg",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2027-01-01T13:53:26.223185-08:00"
+      },
+      {
+        "name": "Lenny's Podcast",
+        "primary": "https://www.youtube.com/feeds/videos.xml?channel_id=UC6t1O76G0jYXOAoYCm153dA",
+        "endpoint": "https://www.youtube.com/feeds/videos.xml?channel_id=UC6t1O76G0jYXOAoYCm153dA",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2027-01-01T13:53:26.261523-08:00"
+      },
+      {
+        "name": "Peter Yang",
+        "primary": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7bn50F_ujOrD6UerbAtlXw",
+        "endpoint": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7bn50F_ujOrD6UerbAtlXw",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2027-01-01T13:53:26.465870-08:00"
+      },
+      {
+        "name": "Nate Herk",
+        "primary": "https://www.youtube.com/feeds/videos.xml?channel_id=UC2ojq-nuP8ceeHqiroeKhBA",
+        "endpoint": "https://www.youtube.com/feeds/videos.xml?channel_id=UC2ojq-nuP8ceeHqiroeKhBA",
+        "fallback": false,
+        "status": "ok",
+        "count": 1,
+        "checked_at": "2027-01-01T13:53:26.503142-08:00"
+      },
+      {
+        "name": "Greg Isenberg",
+        "primary": "https://www.youtube.com/feeds/videos.xml?channel_id=UCPjNBjflYl0-HQtUvOx0Ibw",
+        "endpoint": "https://www.youtube.com/feeds/videos.xml?channel_id=UCPjNBjflYl0-HQtUvOx0Ibw",
+        "fallback": false,
+        "status": "ok",
+        "count": 3,
+        "checked_at": "2027-01-01T13:53:26.550316-08:00"
+      },
+      {
+        "name": "Aakash Gupta",
+        "primary": "https://www.youtube.com/feeds/videos.xml?channel_id=UCpvbYcuKFwa9YTo8q5L8QXA",
+        "endpoint": "https://www.youtube.com/feeds/videos.xml?channel_id=UCpvbYcuKFwa9YTo8q5L8QXA",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2027-01-01T13:53:26.720199-08:00"
+      },
+      {
+        "name": "Every",
+        "primary": "https://www.youtube.com/feeds/videos.xml?channel_id=UCiJEYFVVhn_oKbAdIAWdNpg",
+        "endpoint": "https://www.youtube.com/feeds/videos.xml?channel_id=UCiJEYFVVhn_oKbAdIAWdNpg",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2027-01-01T13:53:26.890637-08:00"
+      },
+      {
+        "name": "Silicon Valley Girl",
+        "primary": "https://www.youtube.com/feeds/videos.xml?channel_id=UCOgUsZMGaAly94NDsiwEFww",
+        "endpoint": "https://www.youtube.com/feeds/videos.xml?channel_id=UCOgUsZMGaAly94NDsiwEFww",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2027-01-01T13:53:27.085931-08:00"
+      },
+      {
+        "name": "a16z",
+        "primary": "https://www.youtube.com/feeds/videos.xml?channel_id=UC9cn0TuPq4dnbTY-CBsm8XA",
+        "endpoint": "https://www.youtube.com/feeds/videos.xml?channel_id=UC9cn0TuPq4dnbTY-CBsm8XA",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2027-01-01T13:53:27.129242-08:00"
+      },
+      {
+        "name": "Sequoia Capital",
+        "primary": "https://www.youtube.com/feeds/videos.xml?channel_id=UCWrF0oN6unbXrWsTN7RctTw",
+        "endpoint": "https://www.youtube.com/feeds/videos.xml?channel_id=UCWrF0oN6unbXrWsTN7RctTw",
+        "fallback": false,
+        "status": "ok",
+        "count": 0,
+        "checked_at": "2027-01-01T13:53:27.325947-08:00"
+      }
+    ]
+  },
+  "collected_at": "2027-01-02T05:53:25.356439+08:00",
+  "source_checked_at": {
+    "news": "2027-01-01T13:53:27.338748-08:00",
+    "youtube": "2027-01-01T13:53:27.338748-08:00"
+  },
+  "editorial_attempted": true,
+  "editorial": {
+    "items": {
+      "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/": {
+        "title_en": "Regain control of your social feed without quitting social media",
+        "title_zh": "不退出社媒也能夺回信息流控制权",
+        "summary_en": "TechCrunch says you can take steps to reclaim your feed if you want to keep using social media. The piece is a practical lead on adjusting what you see rather than leaving the platforms.",
+        "summary_zh": "TechCrunch指出，如果你还想继续用社媒，可以通过一些步骤重新掌控信息流。它更像是一篇关于“如何调整内容分发”的实操引导，而不是劝你退网。",
+        "why_en": "Check whether the platform lets you change ranking, mute topics, or reset recommendations before committing to a move.",
+        "why_zh": "先确认平台是否支持改排序、屏蔽话题或重置推荐，再决定是否迁移。",
+        "lens": "product",
+        "priority": 3
+      },
+      "https://the-decoder.com/hackers-had-a-busy-holiday-season-as-ai-made-cyberattacks-cheaper-and-easier-to-automate/": {
+        "title_en": "AI makes holiday cyberattacks cheaper and easier to automate",
+        "title_zh": "AI让假日网络攻击更便宜，也更易自动化",
+        "summary_en": "The Decoder reports that dozens of cyberattacks hit businesses and government agencies over the holidays, with public services shut down in France and emergency declarations in several US states. Microsoft’s research is mentioned in the excerpt as part of the reporting context.",
+        "summary_zh": "The Decoder报道，假日期间有数十起网络攻击波及企业和政府机构，法国公共服务被迫关闭，美国多个州也进入紧急状态。摘要里还提到微软的研究被作为报道背景的一部分。",
+        "why_en": "If you own or buy security tools, check whether they reduce automated attack surface, not just manual phishing.",
+        "why_zh": "采购安全工具时，先看它是否能压制自动化攻击面，而不只是防钓鱼。",
+        "lens": "investing",
+        "priority": 5
+      },
+      "https://the-decoder.com/spacexsi-launches-grok-5-in-beta-narrowing-the-gap-with-openai-and-anthropic/": {
+        "title_en": "SpaceXSI launches Grok 5 beta for coding and knowledge work",
+        "title_zh": "SpaceXSI推出Grok 5测试版，面向编码与知识工作",
+        "summary_en": "The Decoder says Grok 5 is launching in beta as SpaceX's new flagship model for coding, engineering, and knowledge work. The excerpt says independent tests show gains over its predecessor, while OpenAI and Anthropic remain ahead.",
+        "summary_zh": "The Decoder称，Grok 5以测试版上线，成为SpaceX平台面向编码、工程和知识工作的旗舰模型。摘要还说独立测试显示它比前代有提升，但OpenAI和Anthropic仍领先。",
+        "why_en": "Compare its coding workflow fit against your current stack before considering a pilot or model switch.",
+        "why_zh": "在试点或切换前，先比较它与现有编码工作流的匹配度。",
+        "lens": "product",
+        "priority": 4
+      },
+      "https://the-decoder.com/four-people-a-few-weeks-and-under-8-million-in-hardware-river-1-marks-river-ais-first-push-for-more-efficient-ai-training/": {
+        "title_en": "River AI says River-1 was trained by four people in weeks on under $8 million hardware",
+        "title_zh": "River AI称River-1由4人、数周、少于800万美元硬件完成训练",
+        "summary_en": "The Decoder says River AI’s US startup model River-1 is a 2.66-trillion-parameter model that beat every open model it tested. The company frames the project as a push for faster, cheaper training to compete with larger labs.",
+        "summary_zh": "The Decoder称，River AI的River-1是一个2.66万亿参数模型，在其测试中击败了所有开源模型。公司把这项工作描述为更快、更便宜训练的尝试，以便和更大的实验室竞争。",
+        "why_en": "If you track frontier training costs, use this as a benchmark for team size, time, and hardware assumptions.",
+        "why_zh": "关注前沿训练成本时，可用它对照团队规模、周期和硬件假设。",
+        "lens": "investing",
+        "priority": 4
+      },
+      "https://www.youtube.com/shorts/LMwuGYBamsE": {
+        "title_en": "Greg Isenberg: sell local AI to businesses",
+        "title_zh": "Greg Isenberg：把本地AI卖给企业",
+        "summary_en": "This Greg Isenberg YouTube short is title-only. A practical question to check is which business problem local AI solves better than a cloud-only setup.",
+        "summary_zh": "这是Greg Isenberg的标题党式短视频。你可以先验证一个问题：本地AI相比纯云方案，究竟在哪个企业问题上更有优势。",
+        "why_en": "Test whether a local deployment solves privacy, latency, or control constraints for a specific customer segment.",
+        "why_zh": "先验证本地部署是否能解决特定客户的隐私、延迟或控制需求。",
+        "lens": "product",
+        "priority": 3
+      }
+    },
+    "video_format": "question",
+    "spotlight_url": "https://the-decoder.com/hackers-had-a-busy-holiday-season-as-ai-made-cyberattacks-cheaper-and-easier-to-automate/",
+    "youtube_url": "https://www.youtube.com/shorts/LMwuGYBamsE",
+    "coverage_en": "Briefs use dated public feeds. Company claims are attributed; source links let readers verify the original material. X is not configured for this edition.",
+    "coverage_zh": "简报依据带日期的公开来源编写，公司说法注明出处，可通过原始链接核查。本期未配置 X 数据源。",
+    "covers": {
+      "spotlight": "covers/2027-01-02-spotlight.jpg",
+      "youtube": "covers/2027-01-02-youtube.jpg"
+    }
+  },
+  "text_model": "gpt-5.4-mini",
+  "published": "2027-01-02T05:54:24.015663+08:00"
+}

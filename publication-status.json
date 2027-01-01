@@ -1,10 +1,10 @@
 {
-  "day": "2027-01-01",
-  "display_day": "2026-12-31",
+  "day": "2027-01-02",
+  "display_day": "2027-01-01",
   "display_timezone": "America/Los_Angeles",
   "mode": "edited",
-  "compiled_at": "2026-12-31T22:25:26.922037-08:00",
-  "item_count": 12,
+  "compiled_at": "2027-01-01T13:54:24.015663-08:00",
+  "item_count": 5,
   "sources": {
     "news": "ok",
     "youtube": "ok",
@@ -19,7 +19,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-31T22:25:24.100111-08:00"
+        "checked_at": "2027-01-01T13:53:26.427052-08:00"
       },
       {
         "name": "The AI Valley",
@@ -28,7 +28,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-31T22:25:23.615090-08:00"
+        "checked_at": "2027-01-01T13:53:25.837938-08:00"
       },
       {
         "name": "TechCrunch",
@@ -36,8 +36,8 @@
         "endpoint": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "fallback": false,
         "status": "ok",
-        "count": 2,
-        "checked_at": "2026-12-31T22:25:23.229037-08:00"
+        "count": 3,
+        "checked_at": "2027-01-01T13:53:25.476818-08:00"
       },
       {
         "name": "TechRadar",
@@ -45,8 +45,8 @@
         "endpoint": "https://www.techradar.com/feeds/tag/artificial-intelligence",
         "fallback": false,
         "status": "ok",
-        "count": 2,
-        "checked_at": "2026-12-31T22:25:23.421978-08:00"
+        "count": 0,
+        "checked_at": "2027-01-01T13:53:25.658424-08:00"
       },
       {
         "name": "The Decoder",
@@ -54,8 +54,8 @@
         "endpoint": "https://the-decoder.com/feed/",
         "fallback": false,
         "status": "ok",
-        "count": 8,
-        "checked_at": "2026-12-31T22:25:24.107601-08:00"
+        "count": 5,
+        "checked_at": "2027-01-01T13:53:26.162506-08:00"
       },
       {
         "name": "Google DeepMind",
@@ -64,7 +64,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-31T22:25:23.417795-08:00"
+        "checked_at": "2027-01-01T13:53:25.775766-08:00"
       },
       {
         "name": "Hugging Face",
@@ -73,7 +73,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-31T22:25:23.524215-08:00"
+        "checked_at": "2027-01-01T13:53:25.768370-08:00"
       },
       {
         "name": "MIT Technology Review",
@@ -82,7 +82,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-31T22:25:23.479238-08:00"
+        "checked_at": "2027-01-01T13:53:25.834429-08:00"
       },
       {
         "name": "Claude Blog",
@@ -91,7 +91,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-31T22:25:23.678552-08:00"
+        "checked_at": "2027-01-01T13:53:26.045891-08:00"
       },
       {
         "name": "OpenAI",
@@ -100,7 +100,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-31T22:25:23.657536-08:00"
+        "checked_at": "2027-01-01T13:53:25.968635-08:00"
       },
       {
         "name": "smol.ai",
@@ -109,7 +109,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-31T22:25:23.823449-08:00"
+        "checked_at": "2027-01-01T13:53:26.044731-08:00"
       },
       {
         "name": "Qwen",
@@ -118,7 +118,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-31T22:25:23.692458-08:00"
+        "checked_at": "2027-01-01T13:53:26.047890-08:00"
       },
       {
         "name": "SCSP",
@@ -127,7 +127,7 @@
         "fallback": false,
         "status": "ok",
         "count": 1,
-        "checked_at": "2026-12-31T22:25:23.757283-08:00"
+        "checked_at": "2027-01-01T13:53:26.119316-08:00"
       },
       {
         "name": "Every.to · Chain Of Thought",
@@ -136,7 +136,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-31T22:25:23.955682-08:00"
+        "checked_at": "2027-01-01T13:53:26.327814-08:00"
       },
       {
         "name": "Every.to · Napkin Math",
@@ -145,7 +145,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-31T22:25:23.977713-08:00"
+        "checked_at": "2027-01-01T13:53:26.335759-08:00"
       },
       {
         "name": "Every.to · Superorganizers",
@@ -154,7 +154,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-31T22:25:24.045244-08:00"
+        "checked_at": "2027-01-01T13:53:26.365157-08:00"
       },
       {
         "name": "Every.to · Divinations",
@@ -163,7 +163,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-31T22:25:24.193196-08:00"
+        "checked_at": "2027-01-01T13:53:26.396748-08:00"
       },
       {
         "name": "Every.to · Context Window",
@@ -172,7 +172,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-31T22:25:24.189039-08:00"
+        "checked_at": "2027-01-01T13:53:26.548912-08:00"
       }
     ],
     "youtube": [
@@ -183,7 +183,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-31T13:39:32.529372-08:00"
+        "checked_at": "2027-01-01T13:53:26.223185-08:00"
       },
       {
         "name": "Lenny's Podcast",
@@ -192,7 +192,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-31T13:39:32.750484-08:00"
+        "checked_at": "2027-01-01T13:53:26.261523-08:00"
       },
       {
         "name": "Peter Yang",
@@ -201,7 +201,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-31T13:39:32.963119-08:00"
+        "checked_at": "2027-01-01T13:53:26.465870-08:00"
       },
       {
         "name": "Nate Herk",
@@ -209,8 +209,8 @@
         "endpoint": "https://www.youtube.com/feeds/videos.xml?channel_id=UC2ojq-nuP8ceeHqiroeKhBA",
         "fallback": false,
         "status": "ok",
-        "count": 5,
-        "checked_at": "2026-12-31T13:39:32.988488-08:00"
+        "count": 1,
+        "checked_at": "2027-01-01T13:53:26.503142-08:00"
       },
       {
         "name": "Greg Isenberg",
@@ -219,7 +219,7 @@
         "fallback": false,
         "status": "ok",
         "count": 3,
-        "checked_at": "2026-12-31T13:39:33.015832-08:00"
+        "checked_at": "2027-01-01T13:53:26.550316-08:00"
       },
       {
         "name": "Aakash Gupta",
@@ -228,7 +228,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-31T13:39:33.606430-08:00"
+        "checked_at": "2027-01-01T13:53:26.720199-08:00"
       },
       {
         "name": "Every",
@@ -237,7 +237,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-31T13:39:33.803966-08:00"
+        "checked_at": "2027-01-01T13:53:26.890637-08:00"
       },
       {
         "name": "Silicon Valley Girl",
@@ -246,7 +246,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-31T13:39:34.037090-08:00"
+        "checked_at": "2027-01-01T13:53:27.085931-08:00"
       },
       {
         "name": "a16z",
@@ -255,7 +255,7 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-31T13:39:34.067603-08:00"
+        "checked_at": "2027-01-01T13:53:27.129242-08:00"
       },
       {
         "name": "Sequoia Capital",
@@ -264,37 +264,37 @@
         "fallback": false,
         "status": "ok",
         "count": 0,
-        "checked_at": "2026-12-31T13:39:34.090160-08:00"
+        "checked_at": "2027-01-01T13:53:27.325947-08:00"
       }
     ]
   },
   "source_checked_at": {
-    "news": "2026-12-31T22:25:24.208089-08:00",
-    "youtube": "2026-12-31T13:39:34.103259-08:00"
+    "news": "2027-01-01T13:53:27.338748-08:00",
+    "youtube": "2027-01-01T13:53:27.338748-08:00"
   },
   "publisher": "github-actions",
   "covers": {
     "spotlight": {
       "attempted": true,
       "status": "generated",
-      "style": "ink-wash",
-      "source_url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
-      "theme": "The AI graveyard: a running list of projects and startups that didn’t make it",
+      "style": "risograph",
+      "source_url": "https://the-decoder.com/hackers-had-a-busy-holiday-season-as-ai-made-cyberattacks-cheaper-and-easier-to-automate/",
+      "theme": "Hackers had a busy holiday season as AI made cyberattacks cheaper and easier to automate",
       "model": "gpt-image-2",
-      "file": "2027-01-01-spotlight.jpg",
-      "sha256": "58e8aeba307a86048dfeea1c589825689de4de7634c88f8de374226edbfcb449",
-      "generated_at": "2027-01-01T05:40:08.999851+08:00"
+      "file": "2027-01-02-spotlight.jpg",
+      "sha256": "b6c698aa5c814c7cb740aeeef6c67236c3d71fa001e74d01a9b8fef22193ab94",
+      "generated_at": "2027-01-02T05:54:00.050303+08:00"
     },
     "youtube": {
       "attempted": true,
       "status": "generated",
-      "style": "swiss-editorial-grid",
-      "source_url": "https://www.youtube.com/shorts/RvuCK8t9o7Y",
-      "theme": "Start a data brokering businesses",
+      "style": "cutout-collage",
+      "source_url": "https://www.youtube.com/shorts/LMwuGYBamsE",
+      "theme": "Sell local AI to businesses",
       "model": "gpt-image-2",
-      "file": "2027-01-01-youtube.jpg",
-      "sha256": "b1e91ba512b30c8c4cc37f9ae2d30f4782959a384fbcaa73183d9485fd04c339",
-      "generated_at": "2027-01-01T05:40:31.546567+08:00"
+      "file": "2027-01-02-youtube.jpg",
+      "sha256": "331470fbbafbc9e4e8fa2926bef94c8085d47bc24c8f751d3fbcd5c3de2982a4",
+      "generated_at": "2027-01-02T05:54:24.014709+08:00"
     }
   }
 }

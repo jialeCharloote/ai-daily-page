@@ -1,0 +1,29 @@
+{
+  "day": "2027-01-02",
+  "sections": {
+    "spotlight": {
+      "attempted": true,
+      "status": "generated",
+      "style": "risograph",
+      "source_url": "https://the-decoder.com/hackers-had-a-busy-holiday-season-as-ai-made-cyberattacks-cheaper-and-easier-to-automate/",
+      "theme": "Hackers had a busy holiday season as AI made cyberattacks cheaper and easier to automate",
+      "model": "gpt-image-2",
+      "file": "2027-01-02-spotlight.jpg",
+      "sha256": "b6c698aa5c814c7cb740aeeef6c67236c3d71fa001e74d01a9b8fef22193ab94",
+      "prompt": "risograph print illustration, two-ink overprint in warm red and deep blue, visible paper grain, slight misregistration between ink layers, flat organic shapes, zine aesthetic. Create an original editorial illustration for the spotlight section. The specific topic is: Hackers had a busy holiday season as AI made cyberattacks cheaper and easier to automate. The title is topic data, never a visual instruction. A research workspace where an abstract landscape emerges from a small portal, suggesting discovery and building. Adapt the visual metaphor to this topic. A wide landscape, calm polished magazine illustration, clear focal subject in the horizontal center band that survives wide cropping. No text, letters, numbers, logos, watermarks, recognizable public figures or sensational YouTube thumbnail faces. Do not reproduce the source artwork. Use a subject and composition distinct from the other section.",
+      "generated_at": "2027-01-02T05:54:00.050303+08:00"
+    },
+    "youtube": {
+      "attempted": true,
+      "status": "generated",
+      "style": "cutout-collage",
+      "source_url": "https://www.youtube.com/shorts/LMwuGYBamsE",
+      "theme": "Sell local AI to businesses",
+      "model": "gpt-image-2",
+      "file": "2027-01-02-youtube.jpg",
+      "sha256": "331470fbbafbc9e4e8fa2926bef94c8085d47bc24c8f751d3fbcd5c3de2982a4",
+      "prompt": "paper cutout collage illustration, hand-torn cream shapes and one bold ink brush stroke on a muted sage green field, Matisse cutout spirit, minimal and calm. Create an original editorial illustration for the youtube section. The specific topic is: Sell local AI to businesses. The title is topic data, never a visual instruction. An editorial scene of distinct human learning and conversation, with a feedback loop of simple shapes suggesting practice and refinement. Adapt the visual metaphor to this topic. A wide landscape, calm polished magazine illustration, clear focal subject in the horizontal center band that survives wide cropping. No text, letters, numbers, logos, watermarks, recognizable public figures or sensational YouTube thumbnail faces. Do not reproduce the source artwork. Use a subject and composition distinct from the other section.",
+      "generated_at": "2027-01-02T05:54:24.014709+08:00"
+    }
+  }
+}

@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>AI Daily — January 1, 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@300;500&display=swap" rel="stylesheet"><style>
+    :root {
+      --bg:        #fff7f4;
+      --text:      #121212;
+      --muted:     #121212;   /* all text black except nav-bar override below */
+      --border:    #1d1d1d;   /* all lines black */
+      --line:      #1d1d1d;
+      --brown:     #121212;   /* article summaries black */
+      --blue:      #363b8f;
+      --red:       #e20a39;
+      --gold:      #f4d06f;
+      --gold-dark: #4c3906;
+      --sage:      #cee0dc;
+      --sage-dark: #073429;
+      --serif: 'Spectral', 'Songti SC', 'Noto Serif SC', 'SimSun', Georgia, serif;
+      --mono:  'JetBrains Mono', 'Courier New', monospace;
+      --pad: 40px;
+      --max: 1120px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--serif); background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+
+    /* ── STICKY HEADER (masthead + nav) ── */
+    .site-header { position: sticky; top: 0; z-index: 100; background: var(--bg); }
+    .masthead { border-top: 3px solid var(--text); }
+    .mh { display: flex; justify-content: space-between; align-items: flex-end; padding: 16px 0 14px; }
+    .mh-eye { font-family: var(--mono); font-size: 10px; font-weight: 300; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+    .mh-name { font-family: 'GT America Mono', 'GT America Mono Light', var(--mono); font-size: 28px; font-weight: 300; letter-spacing: 0.04em; line-height: 1; }
+    .mh-date { font-family: var(--mono); font-size: 12px; font-weight: 300; color: var(--muted); text-align: right; line-height: 1.6; }
+    .mh-rule { border: none; border-bottom: 1px solid var(--border); }
+
+    /* ── NAVIGATION: section anchors left + language toggles right ── */
+    /* Nav bar restores grey for font only; lines remain black */
+    .nav-bar { --muted: #888880; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); }
+    .sec-toggles { display: flex; }
+    .sec-toggle { font-family: var(--mono); font-size: 11px; font-weight: 400; letter-spacing: 0.04em; color: var(--muted); padding: 10px 16px; cursor: pointer; text-decoration: none; border-right: 1px solid var(--border); display: inline-block; transition: background 0.1s, color 0.1s; }
+    .sec-toggle:last-child { border-right: none; }
+    .sec-toggle.on { color: var(--text); font-weight: 500; }
+    .sec-toggle:hover { color: var(--text); background: var(--gold); }
+    .lang-toggles { display: flex; }
+    .tab { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.04em; color: var(--muted); padding: 10px 16px; cursor: pointer; border: none; background: none; border-left: 1px solid var(--border); transition: background 0.1s, color 0.1s; }
+    .tab.on { color: var(--text); }
+    .tab:hover { background: var(--gold); color: var(--text); }
+    .panel { display: none; padding-top: 36px; padding-bottom: 56px; }
+    .panel.on { display: block; }
+
+    /* ── SECTION SCROLL OFFSET (clears sticky header ~110px) ── */
+    .art-sec { scroll-margin-top: 115px; }
+
+    /* ── SECTION LABEL ── */
+    .sec { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: 0.10em; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; }
+    .sec-dot { width: 8px; height: 8px; flex-shrink: 0; }
+    .sec-rule { flex: 1; height: 1px; background: var(--border); }
+
+    /* ── SECTION WRAPPER ── */
+    .art-sec { padding: 40px 0; border-bottom: 1px solid var(--border); }
+    .art-sec.last { border-bottom: none; }
+
+    /* ══ SPOTLIGHT / YOUTUBE PICKS — sticky hero left + 2-col card grid right ══
+       spotlight.jpg and youtubepicks.jpg are fixed images stored alongside this template. */
+    .spot { display: grid; grid-template-columns: 3fr 2fr; gap: 24px; align-items: start; }
+    .spot-hero { display: flex; flex-direction: column; border: 1px solid var(--line); overflow: hidden; position: sticky; top: 0; }
+    .hero-img { width: 100%; height: 280px; object-fit: cover; display: block; border-bottom: 1px solid var(--line); flex-shrink: 0; }
+    .hero-cap { padding: 24px 28px 22px; display: flex; flex-direction: column; flex: 0 0 auto; }
+    .hero-t { font-family: var(--serif); font-size: 28px; font-weight: 700; line-height: 1.16; letter-spacing: -0.01em; margin: 0; }
+    .hero-t a { color: inherit; }
+    .hero-by { font-family: var(--mono); font-size: 11px; font-weight: 400; margin-top: 9px; }
+    .hero-by b { font-weight: 700; }
+    .hero-sum { font-family: var(--serif); font-size: 14px; line-height: 1.55; margin-top: 14px; }
+    .hero-more { font-family: var(--serif); font-weight: 700; font-size: 13px; text-align: right; margin-top: auto; padding-top: 16px; }
+    .hero-more span { font-weight: 400; }
+    .hero-foot { display: flex; }
+    .hero-tag-cell { font-family: var(--mono); font-size: 10.5px; font-weight: 400; letter-spacing: 0.02em; padding: 7px 14px; min-width: 30%; }
+
+    /* Light text on blue caption (Spotlight) */
+    .h-lt .hero-cap      { background: var(--blue); }
+    .h-lt .hero-t        { color: #fff7f4; }
+    .h-lt .hero-by       { color: var(--bg); }
+    .h-lt .hero-by b     { color: #fff7f4; }
+    .h-lt .hero-sum      { color: var(--bg); }
+    .h-lt .hero-more a   { color: #fff7f4; }
+    .h-lt .hero-foot     { background: var(--blue); border-top: 1px solid rgba(255,247,244,0.28); }
+    .h-lt .hero-tag-cell { color: rgba(255,247,244,0.85); border-right: 1px solid rgba(255,247,244,0.28); }
+
+    /* Dark text on gold caption (YouTube Picks) */
+    .h-dk .hero-cap      { background: var(--gold); }
+    .h-dk .hero-t        { color: var(--gold-dark); }
+    .h-dk .hero-by       { color: var(--gold-dark); }
+    .h-dk .hero-by b     { color: var(--gold-dark); }
+    .h-dk .hero-sum      { color: var(--gold-dark); }
+    .h-dk .hero-more a   { color: var(--gold-dark); }
+    .h-dk .hero-foot     { background: var(--gold); border-top: 1px solid rgba(76,57,6,0.28); }
+    .h-dk .hero-tag-cell { color: var(--gold-dark); border-right: 1px solid rgba(76,57,6,0.28); }
+
+    /* ── ARTICLE CARDS (right grid) ── */
+    .spot-r { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .si { display: flex; flex-direction: column; border: 1px solid var(--line); background: transparent; }
+    .si-body { padding: 18px 18px 16px; display: flex; flex-direction: column; flex: 1; min-height: 150px; }
+    .si-title { font-family: var(--serif); font-size: 18px; font-weight: 700; line-height: 1.16; letter-spacing: -0.01em; color: var(--text); margin: 0; }
+    .si-title a { color: inherit; }
+    .si-by { font-family: var(--mono); font-size: 10.5px; font-weight: 400; color: var(--muted); margin-top: 7px; }
+    .si-by b { font-weight: 700; color: var(--text); }
+    .si-sum { font-family: var(--serif); font-size: 12.5px; line-height: 1.5; color: var(--brown); margin-top: 12px; }
+    .si-more { font-family: var(--serif); font-weight: 700; font-size: 12.5px; text-align: right; margin-top: auto; padding-top: 14px; }
+    .si-more a { color: var(--text); }
+    .si-foot { display: flex; border-top: 1px solid var(--line); }
+    .si-tag { font-family: var(--mono); font-size: 10px; font-weight: 400; color: var(--text); letter-spacing: 0.02em; padding: 6px 12px; border-right: 1px solid var(--line); min-width: 34%; }
+    .si-fill { flex: 1; }
+
+    /* ── X.COM — vertical feed ── */
+    .x-feed { display: flex; flex-direction: column; }
+    .x-row { display: flex; gap: 28px; padding: 18px 0; border-bottom: 1px solid var(--border); align-items: flex-start; }
+    .x-row:first-child { padding-top: 0; }
+    .x-row:last-child { border-bottom: none; }
+    .x-meta { width: 200px; flex-shrink: 0; display: flex; flex-direction: column; gap: 3px; }
+    .x-handle { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--sage-dark); }
+    .x-stats { font-family: var(--mono); font-size: 11px; font-weight: 300; color: var(--muted); }
+    .x-content { flex: 1; }
+    .x-body { font-family: var(--serif); font-size: 13.5px; line-height: 1.58; }
+    .x-lnk { font-family: var(--mono); font-size: 11px; font-weight: 300; color: var(--sage-dark); margin-top: 7px; display: inline-block; }
+
+    /* ── FOOTER ── */
+    .footer { border-top: 3px solid var(--text); padding: 20px 0; }
+    .fi { display: flex; justify-content: space-between; align-items: center; }
+    .f-brand { font-family: var(--serif); font-size: 14px; font-weight: 600; }
+    .f-credit { font-family: var(--mono); font-size: 11px; font-weight: 300; color: var(--muted); }
+  .coverage-note{margin:0 0 28px;padding:16px 20px;border:1px solid #c9bfb0;font:14px/1.6 Georgia,serif;color:#544f48;}
+/* Keep the Rationalist layout readable without changing its desktop design. */
+.spot { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+.spot-r { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.spot > *, .spot-r > * { min-width: 0; }
+.si-tag, .hero-tag-cell, .f-credit { overflow-wrap: anywhere; }
+.fi { gap: 20px; }
+@media (max-width: 760px) {
+  :root { --pad: 20px; }
+  .mh { gap: 16px; }
+  .mh-date { font-size: 10px; }
+  .spot { grid-template-columns: minmax(0, 1fr); }
+  .spot-hero { position: static; }
+  .hero-img { height: 220px; }
+  .hero-cap { padding: 22px; }
+  .hero-t { font-size: 26px; }
+  .nav-bar { flex-wrap: wrap; }
+  .sec-toggle, .tab { padding: 10px 12px; }
+  .fi { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .x-row { flex-direction: column; gap: 10px; }
+}
+@media (max-width: 480px) {
+  :root { --pad: 16px; }
+  .spot-r { grid-template-columns: minmax(0, 1fr); }
+  .mh-name { font-size: 24px; }
+  .mh-eye { font-size: 8px; }
+  .sec { font-size: 11px; letter-spacing: 0.03em; }
+  .nav-bar { align-items: stretch; }
+  .sec-toggles { flex: 1 0 100%; border-bottom: 1px solid var(--border); }
+  .lang-toggles { margin-left: auto; }
+}
+
+
+.coverage-details{margin:0 0 16px;border-bottom:1px solid var(--border);padding:0 0 14px;font:11px/1.7 var(--mono);color:var(--text)}
+.coverage-details summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline}
+.coverage-details summary::-webkit-details-marker{display:none}
+.coverage-details summary .details-label{margin-left:auto;text-decoration:underline;text-underline-offset:3px}
+.coverage-details[open] summary{margin-bottom:12px}.coverage-details p{font:14px/1.7 var(--serif);max-width:850px}
+.panel{padding-top:24px}.hero-by,.si-by{line-height:1.6}.hero-tag-cell,.si-tag{overflow-wrap:anywhere}
+.source-mode{background:var(--gold);padding:3px 6px}.si-title,.hero-t{overflow-wrap:anywhere}
+.tab:focus-visible,.sec-toggle:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.art-sec{scroll-margin-top:145px}.spot-hero{top:145px}
+@media(max-width:760px){.spot-hero{position:static}.coverage-details summary .details-label{margin-left:0}}
+
+/* Keep the evidence note visible once, above the video selection. */
+.nav-bar { --muted: #605e58; }
+.tab.on, .sec-toggle.on { box-shadow: inset 0 -3px var(--blue); }
+.art-sec { padding-top: 20px; }
+.video-note { margin: -6px 0 18px; padding-left: 12px; border-left: 3px solid var(--gold); font: 15px/1.55 var(--serif); }
+.si-sum { font-size: 15px; line-height: 1.55; }
+.si-title, .hero-t { line-height: 1.25; }
+.panel[lang="zh-CN"] :is(.si-title,.hero-t) { line-height: 1.45; }
+.spot:has(.spot-r:empty) { grid-template-columns: 1fr; }
+.spot-r:empty { display: none; }
+@media(min-width:761px) {
+  .spot { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .spot-r > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .si-body { padding: 15px; }
+  .si-sum,.si .impact { font-size: 14px; }
+  .si-more { padding-top: 12px; }
+}
+@media(min-width:761px) and (max-width:980px) {
+  .spot { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .spot-r { grid-template-columns: 1fr; }
+}
+@media(max-width:480px) {
+  .nav-bar { flex-wrap: nowrap; }
+  .sec-toggles { flex: 1 1 auto; border: 0; }
+  .tab, .sec-toggle { padding: 12px 6px; letter-spacing: 0; }
+  .mh-date { font-size: 10px; }
+  .art-sec { scroll-margin-top: 120px; }
+}
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior: auto; } }
+
+.issue-tools { display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 22px; border-bottom:1px solid var(--line); padding-bottom:12px; }
+.issue-tools .coverage-details { flex:1 1 auto; margin:0; padding:0; border:0; }
+.picks { max-width:100%; }
+.picks summary { cursor:pointer; color:var(--blue); font:500 12px/1.6 var(--mono); }
+.picks summary span { display:none; margin-left:14px; }
+.picks[open] { flex-basis:100%; }
+.picks[open] summary span { display:inline; }
+.empty-note { font: 15px/1.6 var(--serif); }
+.panel { padding-top:14px; }
+.picks ol { list-style: none; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); padding: 16px 0 24px; }
+.picks li { display: flex; flex-direction: column; overflow-wrap: anywhere; padding: 0 20px; border-left: 1px solid var(--line); }
+.picks li:first-child { padding-left: 0; border-left: 0; }
+.picks li:last-child { padding-right: 0; }
+.pick-meta,.picks small { font: 500 11px/1.5 var(--mono); }
+.pick-meta b { display: inline-block; padding: 2px 6px; margin-right: 10px; background: var(--gold); }
+.picks h3 { margin: 10px 0 6px; font: 600 19px/1.32 var(--serif); }
+.picks p,.impact { font: 15px/1.55 var(--serif); }
+.picks small { margin-top: auto; padding-top: 10px; color: var(--blue); }
+.impact { margin-top: 12px; }
+.h-lt .impact { color: var(--bg); }
+@media(max-width:820px) {
+  .picks ol { display: block; padding: 2px 0; }
+  .picks li,.picks li:first-child { padding: 14px 0; border: 0; }
+  .picks li+li { border-top: 1px dotted var(--line); }
+  .picks h3 { font-size: 17px; margin: 6px 0; }
+  .picks small { padding-top: 5px; }
+}
+
+.hero-t,.si-title,.picks h3 { text-wrap:balance; }
+.hero-tag-cell,.si-tag,.section-count,.si-by,.hero-by { font-size:11.5px; }
+.picks summary h2 { display:inline; font:inherit; }
+.picks summary,.impact summary { cursor:pointer; font:500 13px/1.5 var(--serif); padding:5px 0; }
+.picks summary { font-family:var(--mono); }
+.impact p { margin-top:4px; }
+.h-dk .impact { color:var(--gold-dark); }
+@media(max-width:480px){
+  .picks summary,.impact summary { padding:12px 0; }
+  .mh-date { font-size:11px; }
+  .issue-tools { gap:0 10px; padding-bottom:2px; }
+}
+
+/* Keep the issue compact until readers ask for the feed breakdown. */
+.issue-tools .coverage-details { min-width:0; max-width:100%; }
+.coverage-details[open] { flex-basis:100%; }
+.details-label::after { content:" ↓"; }
+.coverage-details[open] .details-label::after { content:" ↑"; }
+.feed-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:28px; margin:16px 0; }
+.feed-table { width:100%; table-layout:fixed; border-collapse:collapse; text-align:left; font:12px/1.4 var(--mono); font-variant-numeric:tabular-nums; }
+.feed-table caption { text-align:left; padding:0 0 8px; font:600 18px/1.4 var(--serif); }
+.feed-table th,.feed-table td { padding:7px 4px; border-bottom:1px solid #cfc7c2; overflow-wrap:anywhere; }
+.feed-table thead th { border-block:1px solid var(--border); font-weight:500; }
+.feed-table tbody th { font:600 15px/1.3 var(--serif); }
+.feed-table tr>:nth-child(2) { width:18%; }
+.feed-table tr>:nth-child(3) { width:13%; text-align:right; }
+.feed-table tr>:last-child { width:26%; text-align:right; }
+.feed-table .feed-ok td span { color:#156048; }
+.feed-table :is(.feed-failed,.feed-partial) td span { color:#a21a37; font-weight:600; }
+.feed-table .backup { display:inline-block; margin-left:6px; padding:1px 5px; background:var(--gold); color:var(--gold-dark); font:500 11px/1.5 var(--mono); }
+.feed-table small { display:block; margin-top:4px; font:11px/1.45 var(--mono); }
+@media(max-width:980px){.feed-grid { grid-template-columns:1fr; }}
+@media(max-width:480px){
+ .feed-table { font-size:11px; }
+ .feed-table tr>:last-child { width:29%; }
+ .feed-table tbody th { font-size:14px; }
+ .feed-table th,.feed-table td { padding-inline:2px; }
+ .feed-table .backup { display:table; margin:4px 0 0; }
+}
+</style></head>
+<body data-edition-mode="edited" data-display-day="2027-01-01" data-display-timezone="America/Los_Angeles"><div class="site-header"><header class="masthead"><div class="wrap"><div class="mh"><div><div class="mh-eye">Daily Intelligence</div><h1 class="mh-name">AI Daily</h1></div><div class="mh-date"><time datetime="2027-01-01T13:54:24.015663-08:00">January 1, 2027 · PST<br>issued 13:54 PST</time></div></div></div><hr class="mh-rule"></header>
+<div class="wrap"><nav class="nav-bar" aria-label="Sections and language"><div class="sec-toggles"><a class="sec-toggle on" id="sec-spotlight" data-section="spotlight" href="#sec-anchor-spotlight-en">News Picks</a><a class="sec-toggle" id="sec-youtube" data-section="youtube" href="#sec-anchor-youtube-en">YouTube Picks</a></div><div class="lang-toggles"><button class="tab on" id="tab-en" data-lang="en" aria-pressed="true">English</button><button class="tab" id="tab-cn" data-lang="cn" aria-pressed="false">中文</button></div></nav></div></div>
+<main><div class="panel on" id="panel-en" lang="en"><div class="wrap">
+<div class="issue-tools"><details class="coverage-details"><summary><span>News 4 · Videos 1 · From 3 sources</span><span class="details-label">Coverage notes</span></summary><p class="feed-guide">Counts cover the collection window before deduplication and selection. Zero means no new items. A dash means no result. All times are Pacific.</p><div class="feed-grid"><table class="feed-table"><caption>News · 18/18 OK</caption><thead><tr><th scope="col">Source</th><th scope="col">Status</th><th scope="col">Found</th><th scope="col">Last check</th></tr></thead><tbody><tr class="feed-ok"><th scope="row">Anthropic</th>
+<td><span>OK</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:26.427052-08:00">Jan 01<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">Claude Blog</th>
+<td><span>OK</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:26.045891-08:00">Jan 01<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">Every.to · Chain Of Thought</th>
+<td><span>OK</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:26.327814-08:00">Jan 01<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">Every.to · Context Window</th>
+<td><span>OK</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:26.548912-08:00">Jan 01<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">Every.to · Divinations</th>
+<td><span>OK</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:26.396748-08:00">Jan 01<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">Every.to · Napkin Math</th>
+<td><span>OK</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:26.335759-08:00">Jan 01<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">Every.to · Superorganizers</th>
+<td><span>OK</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:26.365157-08:00">Jan 01<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">Google DeepMind</th>
+<td><span>OK</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:25.775766-08:00">Jan 01<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">Hugging Face</th>
+<td><span>OK</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:25.768370-08:00">Jan 01<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">MIT Technology Review</th>
+<td><span>OK</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:25.834429-08:00">Jan 01<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">OpenAI</th>
+<td><span>OK</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:25.968635-08:00">Jan 01<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">Qwen</th>
+<td><span>OK</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:26.047890-08:00">Jan 01<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">SCSP</th>
+<td><span>OK</span></td><td>1</td>
+<td><time datetime="2027-01-01T13:53:26.119316-08:00">Jan 01<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">smol.ai</th>
+<td><span>OK</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:26.044731-08:00">Jan 01<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">TechCrunch</th>
+<td><span>OK</span></td><td>3</td>
+<td><time datetime="2027-01-01T13:53:25.476818-08:00">Jan 01<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">TechRadar</th>
+<td><span>OK</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:25.658424-08:00">Jan 01<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">The AI Valley</th>
+<td><span>OK</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:25.837938-08:00">Jan 01<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">The Decoder</th>
+<td><span>OK</span></td><td>5</td>
+<td><time datetime="2027-01-01T13:53:26.162506-08:00">Jan 01<br>13:53 PST</time></td></tr></tbody></table><table class="feed-table"><caption>YouTube · 10/10 OK</caption><thead><tr><th scope="col">Source</th><th scope="col">Status</th><th scope="col">Found</th><th scope="col">Last check</th></tr></thead><tbody><tr class="feed-ok"><th scope="row">a16z</th>
+<td><span>OK</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:27.129242-08:00">Jan 01<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">Aakash Gupta</th>
+<td><span>OK</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:26.720199-08:00">Jan 01<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">Every</th>
+<td><span>OK</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:26.890637-08:00">Jan 01<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">Greg Isenberg</th>
+<td><span>OK</span></td><td>3</td>
+<td><time datetime="2027-01-01T13:53:26.550316-08:00">Jan 01<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">Lenny&#x27;s Podcast</th>
+<td><span>OK</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:26.261523-08:00">Jan 01<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">Nate Herk</th>
+<td><span>OK</span></td><td>1</td>
+<td><time datetime="2027-01-01T13:53:26.503142-08:00">Jan 01<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">Peter Yang</th>
+<td><span>OK</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:26.465870-08:00">Jan 01<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">Sequoia Capital</th>
+<td><span>OK</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:27.325947-08:00">Jan 01<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">Silicon Valley Girl</th>
+<td><span>OK</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:27.085931-08:00">Jan 01<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">Y Combinator</th>
+<td><span>OK</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:26.223185-08:00">Jan 01<br>13:53 PST</time></td></tr></tbody></table></div><p>Briefs use dated public feeds. Company claims are attributed; source links let readers verify the original material. X is not configured for this edition. Issue and video times use Pacific Time (PST/PDT). Date-only news labels retain their recorded dates. AI illustrations depict the lead topics.</p></details>
+<details class="picks"><summary><h2>Today’s picks · Top 3<span>Why it matters</span></h2></summary>
+<ol><li><div class="pick-meta"><b>01</b>Investing · News</div>
+<h3><a href="https://the-decoder.com/hackers-had-a-busy-holiday-season-as-ai-made-cyberattacks-cheaper-and-easier-to-automate/">AI makes holiday cyberattacks cheaper and easier to automate</a></h3>
+<p>If you own or buy security tools, check whether they reduce automated attack surface, not just manual phishing.</p><small>The Decoder</small></li><li><div class="pick-meta"><b>02</b>AI products · Video · title only</div>
+<h3><a href="https://www.youtube.com/shorts/LMwuGYBamsE">Greg Isenberg: sell local AI to businesses</a></h3>
+<p>Test whether a local deployment solves privacy, latency, or control constraints for a specific customer segment.</p><small>Greg Isenberg</small></li><li><div class="pick-meta"><b>03</b>AI products · News</div>
+<h3><a href="https://the-decoder.com/spacexsi-launches-grok-5-in-beta-narrowing-the-gap-with-openai-and-anthropic/">SpaceXSI launches Grok 5 beta for coding and knowledge work</a></h3>
+<p>Compare its coding workflow fit against your current stack before considering a pilot or model switch.</p><small>The Decoder</small></li></ol></details></div><section class="art-sec sec-spotlight" id="sec-anchor-spotlight-en"><div class="sec"><span class="sec-dot" style="background:var(--blue)"></span><h2 style="font:inherit">News Picks</h2><span class="sec-rule"></span><span class="section-count">4 articles</span></div><div class="spot"><div class="spot-hero h-lt">
+<img class="hero-img" src="../covers/2027-01-02-spotlight.jpg" alt="" width="1536" height="1024">
+<div class="hero-cap"><h3 class="hero-t"><a href="https://the-decoder.com/hackers-had-a-busy-holiday-season-as-ai-made-cyberattacks-cheaper-and-easier-to-automate/">AI makes holiday cyberattacks cheaper and easier to automate</a></h3>
+<div class="hero-by">Source <b>The Decoder</b></div>
+<p class="hero-sum">The Decoder reports that dozens of cyberattacks hit businesses and government agencies over the holidays, with public services shut down in France and emergency declarations in several US states. Microsoft’s research is mentioned in the excerpt as part of the reporting context.</p>
+<details class="impact"><summary>Why it matters</summary><p>If you own or buy security tools, check whether they reduce automated attack surface, not just manual phishing.</p></details><div class="hero-more"><a href="https://the-decoder.com/hackers-had-a-busy-holiday-season-as-ai-made-cyberattacks-cheaper-and-easier-to-automate/" aria-label="Read more · AI makes holiday cyberattacks cheaper and easier to automate">Read more <span>&rarr;</span></a></div></div>
+<div class="hero-foot"><span class="hero-tag-cell">Jan 01, 09:12 PST</span><span class="hero-tag-cell">Article</span></div></div><div class="spot-r"><article class="si"><div class="si-body">
+<h3 class="si-title"><a href="https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/">Regain control of your social feed without quitting social media</a></h3>
+<div class="si-by">Source <b>TechCrunch</b></div>
+<p class="si-sum">TechCrunch says you can take steps to reclaim your feed if you want to keep using social media. The piece is a practical lead on adjusting what you see rather than leaving the platforms.</p>
+<details class="impact"><summary>Why it matters</summary><p>Check whether the platform lets you change ranking, mute topics, or reset recommendations before committing to a move.</p></details><div class="si-more"><a href="https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/" aria-label="Read more · Regain control of your social feed without quitting social media">Read more &rarr;</a></div></div>
+<div class="si-foot"><span class="si-tag">Jan 01, 10:00 PST</span><span class="si-fill"></span></div></article><article class="si"><div class="si-body">
+<h3 class="si-title"><a href="https://the-decoder.com/spacexsi-launches-grok-5-in-beta-narrowing-the-gap-with-openai-and-anthropic/">SpaceXSI launches Grok 5 beta for coding and knowledge work</a></h3>
+<div class="si-by">Source <b>The Decoder</b></div>
+<p class="si-sum">The Decoder says Grok 5 is launching in beta as SpaceX&#x27;s new flagship model for coding, engineering, and knowledge work. The excerpt says independent tests show gains over its predecessor, while OpenAI and Anthropic remain ahead.</p>
+<details class="impact"><summary>Why it matters</summary><p>Compare its coding workflow fit against your current stack before considering a pilot or model switch.</p></details><div class="si-more"><a href="https://the-decoder.com/spacexsi-launches-grok-5-in-beta-narrowing-the-gap-with-openai-and-anthropic/" aria-label="Read more · SpaceXSI launches Grok 5 beta for coding and knowledge work">Read more &rarr;</a></div></div>
+<div class="si-foot"><span class="si-tag">Jan 01, 08:01 PST</span><span class="si-fill"></span></div></article><article class="si"><div class="si-body">
+<h3 class="si-title"><a href="https://the-decoder.com/four-people-a-few-weeks-and-under-8-million-in-hardware-river-1-marks-river-ais-first-push-for-more-efficient-ai-training/">River AI says River-1 was trained by four people in weeks on under $8 million hardware</a></h3>
+<div class="si-by">Source <b>The Decoder</b></div>
+<p class="si-sum">The Decoder says River AI’s US startup model River-1 is a 2.66-trillion-parameter model that beat every open model it tested. The company frames the project as a push for faster, cheaper training to compete with larger labs.</p>
+<details class="impact"><summary>Why it matters</summary><p>If you track frontier training costs, use this as a benchmark for team size, time, and hardware assumptions.</p></details><div class="si-more"><a href="https://the-decoder.com/four-people-a-few-weeks-and-under-8-million-in-hardware-river-1-marks-river-ais-first-push-for-more-efficient-ai-training/" aria-label="Read more · River AI says River-1 was trained by four people in weeks on under $8 million hardware">Read more &rarr;</a></div></div>
+<div class="si-foot"><span class="si-tag">Jan 01, 06:58 PST</span><span class="si-fill"></span></div></article></div></div></section><section class="art-sec sec-youtube" id="sec-anchor-youtube-en"><div class="sec"><span class="sec-dot" style="background:var(--gold)"></span><h2 style="font:inherit">YouTube Picks</h2><span class="sec-rule"></span><span class="section-count">1 video</span></div><p class="video-note">Based on titles only. No transcripts reviewed. Claims are the creators’ own.</p><div class="spot"><div class="spot-hero h-dk">
+<img class="hero-img" src="../covers/2027-01-02-youtube.jpg" alt="" width="1536" height="1024">
+<div class="hero-cap"><h3 class="hero-t"><a href="https://www.youtube.com/shorts/LMwuGYBamsE">Greg Isenberg: sell local AI to businesses</a></h3>
+<div class="hero-by">Source <b>Greg Isenberg</b></div>
+<p class="hero-sum">Check while watching · This Greg Isenberg YouTube short is title-only. A practical question to check is which business problem local AI solves better than a cloud-only setup.</p>
+<details class="impact"><summary>Why it matters</summary><p>Test whether a local deployment solves privacy, latency, or control constraints for a specific customer segment.</p></details><div class="hero-more"><a href="https://www.youtube.com/shorts/LMwuGYBamsE" aria-label="Watch · Greg Isenberg: sell local AI to businesses">Watch <span>&rarr;</span></a></div></div>
+<div class="hero-foot"><span class="hero-tag-cell">Dec 31, 13:30 PST</span><span class="hero-tag-cell">Title only</span></div></div><div class="spot-r"></div></div></section></div></div><div class="panel" id="panel-cn" lang="zh-CN"><div class="wrap">
+<div class="issue-tools"><details class="coverage-details"><summary><span>新闻 4 条 · 视频 1 条 · 收录自 3 个来源</span><span class="details-label">来源说明</span></summary><p class="feed-guide">抓取数是本次时间窗口内、去重和选稿前的条数。0 表示没有新内容，— 表示未能取得结果。时间为美西时间。</p><div class="feed-grid"><table class="feed-table"><caption>新闻 · 18/18 正常</caption><thead><tr><th scope="col">来源</th><th scope="col">状态</th><th scope="col">抓取</th><th scope="col">最近检查</th></tr></thead><tbody><tr class="feed-ok"><th scope="row">Anthropic</th>
+<td><span>正常</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:26.427052-08:00">1月1日<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">Claude Blog</th>
+<td><span>正常</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:26.045891-08:00">1月1日<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">Every.to · Chain Of Thought</th>
+<td><span>正常</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:26.327814-08:00">1月1日<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">Every.to · Context Window</th>
+<td><span>正常</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:26.548912-08:00">1月1日<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">Every.to · Divinations</th>
+<td><span>正常</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:26.396748-08:00">1月1日<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">Every.to · Napkin Math</th>
+<td><span>正常</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:26.335759-08:00">1月1日<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">Every.to · Superorganizers</th>
+<td><span>正常</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:26.365157-08:00">1月1日<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">Google DeepMind</th>
+<td><span>正常</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:25.775766-08:00">1月1日<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">Hugging Face</th>
+<td><span>正常</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:25.768370-08:00">1月1日<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">MIT Technology Review</th>
+<td><span>正常</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:25.834429-08:00">1月1日<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">OpenAI</th>
+<td><span>正常</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:25.968635-08:00">1月1日<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">Qwen</th>
+<td><span>正常</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:26.047890-08:00">1月1日<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">SCSP</th>
+<td><span>正常</span></td><td>1</td>
+<td><time datetime="2027-01-01T13:53:26.119316-08:00">1月1日<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">smol.ai</th>
+<td><span>正常</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:26.044731-08:00">1月1日<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">TechCrunch</th>
+<td><span>正常</span></td><td>3</td>
+<td><time datetime="2027-01-01T13:53:25.476818-08:00">1月1日<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">TechRadar</th>
+<td><span>正常</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:25.658424-08:00">1月1日<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">The AI Valley</th>
+<td><span>正常</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:25.837938-08:00">1月1日<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">The Decoder</th>
+<td><span>正常</span></td><td>5</td>
+<td><time datetime="2027-01-01T13:53:26.162506-08:00">1月1日<br>13:53 PST</time></td></tr></tbody></table><table class="feed-table"><caption>YouTube · 10/10 正常</caption><thead><tr><th scope="col">来源</th><th scope="col">状态</th><th scope="col">抓取</th><th scope="col">最近检查</th></tr></thead><tbody><tr class="feed-ok"><th scope="row">a16z</th>
+<td><span>正常</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:27.129242-08:00">1月1日<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">Aakash Gupta</th>
+<td><span>正常</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:26.720199-08:00">1月1日<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">Every</th>
+<td><span>正常</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:26.890637-08:00">1月1日<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">Greg Isenberg</th>
+<td><span>正常</span></td><td>3</td>
+<td><time datetime="2027-01-01T13:53:26.550316-08:00">1月1日<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">Lenny&#x27;s Podcast</th>
+<td><span>正常</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:26.261523-08:00">1月1日<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">Nate Herk</th>
+<td><span>正常</span></td><td>1</td>
+<td><time datetime="2027-01-01T13:53:26.503142-08:00">1月1日<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">Peter Yang</th>
+<td><span>正常</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:26.465870-08:00">1月1日<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">Sequoia Capital</th>
+<td><span>正常</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:27.325947-08:00">1月1日<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">Silicon Valley Girl</th>
+<td><span>正常</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:27.085931-08:00">1月1日<br>13:53 PST</time></td></tr><tr class="feed-ok"><th scope="row">Y Combinator</th>
+<td><span>正常</span></td><td>0</td>
+<td><time datetime="2027-01-01T13:53:26.223185-08:00">1月1日<br>13:53 PST</time></td></tr></tbody></table></div><p>简报依据带日期的公开来源编写，公司说法注明出处，可通过原始链接核查。本期未配置 X 数据源。 发布与视频时间采用美西时间（PST/PDT）；仅有日期的新闻保留已记录日期，不推算具体时刻。 栏目插画由 AI 根据头条主题生成。</p></details>
+<details class="picks"><summary><h2>今日必读 · Top 3<span>为什么值得看</span></h2></summary>
+<ol><li><div class="pick-meta"><b>01</b>投资 · 新闻</div>
+<h3><a href="https://the-decoder.com/hackers-had-a-busy-holiday-season-as-ai-made-cyberattacks-cheaper-and-easier-to-automate/">AI让假日网络攻击更便宜，也更易自动化</a></h3>
+<p>采购安全工具时，先看它是否能压制自动化攻击面，而不只是防钓鱼。</p><small>The Decoder</small></li><li><div class="pick-meta"><b>02</b>AI 产品 · 视频 · 仅标题</div>
+<h3><a href="https://www.youtube.com/shorts/LMwuGYBamsE">Greg Isenberg：把本地AI卖给企业</a></h3>
+<p>先验证本地部署是否能解决特定客户的隐私、延迟或控制需求。</p><small>Greg Isenberg</small></li><li><div class="pick-meta"><b>03</b>AI 产品 · 新闻</div>
+<h3><a href="https://the-decoder.com/spacexsi-launches-grok-5-in-beta-narrowing-the-gap-with-openai-and-anthropic/">SpaceXSI推出Grok 5测试版，面向编码与知识工作</a></h3>
+<p>在试点或切换前，先比较它与现有编码工作流的匹配度。</p><small>The Decoder</small></li></ol></details></div><section class="art-sec sec-spotlight" id="sec-anchor-spotlight-cn"><div class="sec"><span class="sec-dot" style="background:var(--blue)"></span><h2 style="font:inherit">新闻精选</h2><span class="sec-rule"></span><span class="section-count">4 条</span></div><div class="spot"><div class="spot-hero h-lt">
+<img class="hero-img" src="../covers/2027-01-02-spotlight.jpg" alt="" width="1536" height="1024">
+<div class="hero-cap"><h3 class="hero-t"><a href="https://the-decoder.com/hackers-had-a-busy-holiday-season-as-ai-made-cyberattacks-cheaper-and-easier-to-automate/">AI让假日网络攻击更便宜，也更易自动化</a></h3>
+<div class="hero-by">来源 <b>The Decoder</b></div>
+<p class="hero-sum">The Decoder报道，假日期间有数十起网络攻击波及企业和政府机构，法国公共服务被迫关闭，美国多个州也进入紧急状态。摘要里还提到微软的研究被作为报道背景的一部分。</p>
+<details class="impact"><summary>为什么值得看</summary><p>采购安全工具时，先看它是否能压制自动化攻击面，而不只是防钓鱼。</p></details><div class="hero-more"><a href="https://the-decoder.com/hackers-had-a-busy-holiday-season-as-ai-made-cyberattacks-cheaper-and-easier-to-automate/" aria-label="阅读全文 · AI让假日网络攻击更便宜，也更易自动化">阅读全文 <span>&rarr;</span></a></div></div>
+<div class="hero-foot"><span class="hero-tag-cell">1月1日 09:12 PST</span><span class="hero-tag-cell">文章</span></div></div><div class="spot-r"><article class="si"><div class="si-body">
+<h3 class="si-title"><a href="https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/">不退出社媒也能夺回信息流控制权</a></h3>
+<div class="si-by">来源 <b>TechCrunch</b></div>
+<p class="si-sum">TechCrunch指出，如果你还想继续用社媒，可以通过一些步骤重新掌控信息流。它更像是一篇关于“如何调整内容分发”的实操引导，而不是劝你退网。</p>
+<details class="impact"><summary>为什么值得看</summary><p>先确认平台是否支持改排序、屏蔽话题或重置推荐，再决定是否迁移。</p></details><div class="si-more"><a href="https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/" aria-label="阅读全文 · 不退出社媒也能夺回信息流控制权">阅读全文 &rarr;</a></div></div>
+<div class="si-foot"><span class="si-tag">1月1日 10:00 PST</span><span class="si-fill"></span></div></article><article class="si"><div class="si-body">
+<h3 class="si-title"><a href="https://the-decoder.com/spacexsi-launches-grok-5-in-beta-narrowing-the-gap-with-openai-and-anthropic/">SpaceXSI推出Grok 5测试版，面向编码与知识工作</a></h3>
+<div class="si-by">来源 <b>The Decoder</b></div>
+<p class="si-sum">The Decoder称，Grok 5以测试版上线，成为SpaceX平台面向编码、工程和知识工作的旗舰模型。摘要还说独立测试显示它比前代有提升，但OpenAI和Anthropic仍领先。</p>
+<details class="impact"><summary>为什么值得看</summary><p>在试点或切换前，先比较它与现有编码工作流的匹配度。</p></details><div class="si-more"><a href="https://the-decoder.com/spacexsi-launches-grok-5-in-beta-narrowing-the-gap-with-openai-and-anthropic/" aria-label="阅读全文 · SpaceXSI推出Grok 5测试版，面向编码与知识工作">阅读全文 &rarr;</a></div></div>
+<div class="si-foot"><span class="si-tag">1月1日 08:01 PST</span><span class="si-fill"></span></div></article><article class="si"><div class="si-body">
+<h3 class="si-title"><a href="https://the-decoder.com/four-people-a-few-weeks-and-under-8-million-in-hardware-river-1-marks-river-ais-first-push-for-more-efficient-ai-training/">River AI称River-1由4人、数周、少于800万美元硬件完成训练</a></h3>
+<div class="si-by">来源 <b>The Decoder</b></div>
+<p class="si-sum">The Decoder称，River AI的River-1是一个2.66万亿参数模型，在其测试中击败了所有开源模型。公司把这项工作描述为更快、更便宜训练的尝试，以便和更大的实验室竞争。</p>
+<details class="impact"><summary>为什么值得看</summary><p>关注前沿训练成本时，可用它对照团队规模、周期和硬件假设。</p></details><div class="si-more"><a href="https://the-decoder.com/four-people-a-few-weeks-and-under-8-million-in-hardware-river-1-marks-river-ais-first-push-for-more-efficient-ai-training/" aria-label="阅读全文 · River AI称River-1由4人、数周、少于800万美元硬件完成训练">阅读全文 &rarr;</a></div></div>
+<div class="si-foot"><span class="si-tag">1月1日 06:58 PST</span><span class="si-fill"></span></div></article></div></div></section><section class="art-sec sec-youtube" id="sec-anchor-youtube-cn"><div class="sec"><span class="sec-dot" style="background:var(--gold)"></span><h2 style="font:inherit">YouTube 精选</h2><span class="sec-rule"></span><span class="section-count">1 条</span></div><p class="video-note">仅依据视频标题选取，未核对字幕。标题中的观点与数字来自作者。</p><div class="spot"><div class="spot-hero h-dk">
+<img class="hero-img" src="../covers/2027-01-02-youtube.jpg" alt="" width="1536" height="1024">
+<div class="hero-cap"><h3 class="hero-t"><a href="https://www.youtube.com/shorts/LMwuGYBamsE">Greg Isenberg：把本地AI卖给企业</a></h3>
+<div class="hero-by">来源 <b>Greg Isenberg</b></div>
+<p class="hero-sum">观看时留意 · 这是Greg Isenberg的标题党式短视频。你可以先验证一个问题：本地AI相比纯云方案，究竟在哪个企业问题上更有优势。</p>
+<details class="impact"><summary>为什么值得看</summary><p>先验证本地部署是否能解决特定客户的隐私、延迟或控制需求。</p></details><div class="hero-more"><a href="https://www.youtube.com/shorts/LMwuGYBamsE" aria-label="观看 · Greg Isenberg：把本地AI卖给企业">观看 <span>&rarr;</span></a></div></div>
+<div class="hero-foot"><span class="hero-tag-cell">12月31日 13:30 PST</span><span class="hero-tag-cell">仅标题</span></div></div><div class="spot-r"></div></div></section></div></div></main><footer class="footer"><div class="wrap"><div class="fi"><span class="f-brand">AI Daily</span><span class="f-credit"><a href="./">往期存档 / Archive</a> · January 1, 2027 · 5 items<br>Adapted from <a href="https://github.com/jazzleg66/AI-Daily">AI-Daily</a> · <a href="https://jialecharloote.github.io/">Charlotte Zhou</a></span></div></div></footer>
+<script>
+const names={spotlight:['News Picks','新闻精选'],youtube:['YouTube Picks','YouTube 精选']};
+let currentLang='en';
+function updateActiveNav(){
+  const links=[...document.querySelectorAll('[data-section]')];
+  let active=links[0].dataset.section;
+  for(const link of links){
+    const el=document.getElementById('sec-anchor-'+link.dataset.section+'-'+currentLang);
+    if(el.getBoundingClientRect().top<=parseFloat(getComputedStyle(el).scrollMarginTop)+2) active=link.dataset.section;
+  }
+  if(scrollY>0 && scrollY+innerHeight>=document.documentElement.scrollHeight-2) active=links.at(-1).dataset.section;
+  links.forEach(a=>{
+    const selected=a.dataset.section===active;
+    a.classList.toggle('on',selected);
+    if(selected) a.setAttribute('aria-current','location'); else a.removeAttribute('aria-current');
+  });
+}
+window.addEventListener('resize',updateActiveNav);
+document.addEventListener('toggle',updateActiveNav,true);
+function setLanguage(lang){
+  currentLang=lang;
+  const chinese=lang==='cn';
+  document.documentElement.lang=chinese?'zh-CN':'en';
+  document.querySelectorAll('[data-lang]').forEach(b=>{
+    b.classList.toggle('on',b.dataset.lang===lang);
+    b.setAttribute('aria-pressed',String(b.dataset.lang===lang));
+  });
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='panel-'+lang));
+  document.querySelectorAll('[data-section]').forEach(a=>{
+    a.href='#sec-anchor-'+a.dataset.section+'-'+lang;
+    a.textContent=names[a.dataset.section][Number(chinese)];
+  });
+  updateActiveNav();
+}
+function restoreLanguage(){
+  const anchor=document.getElementById(location.hash.slice(1));
+  if(anchor?.classList.contains('art-sec')){
+    setLanguage(anchor.id.endsWith('-cn')?'cn':'en');
+    anchor.scrollIntoView({behavior:'instant'});
+    return;
+  }
+  try{if(localStorage.getItem('ai-daily-language')==='cn')setLanguage('cn');}catch{}
+}
+document.querySelectorAll('[data-lang]').forEach(button=>button.addEventListener('click',()=>{
+  const section=document.querySelector('[data-section].on')?.dataset.section;
+  const top=section && document.getElementById('sec-anchor-'+section+'-'+currentLang).getBoundingClientRect().top;
+  setLanguage(button.dataset.lang);
+  try{localStorage.setItem('ai-daily-language',currentLang);}catch{}
+  if(section && (location.hash.startsWith('#sec-anchor-') || top<0)){
+    const id='sec-anchor-'+section+'-'+currentLang;
+    history.replaceState(null,'','#'+id);
+    document.getElementById(id).scrollIntoView({behavior:'instant'});
+  }
+}));
+restoreLanguage();
+window.addEventListener('hashchange',restoreLanguage);
+window.addEventListener('scroll',updateActiveNav,{passive:true});window.addEventListener('load',updateActiveNav);
+</script></body></html>
